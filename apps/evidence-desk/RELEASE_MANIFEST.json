@@ -165,12 +165,12 @@
     {
       "path": "package-lock.json",
       "bytes": 324861,
-      "sha256": "5831acc50ad7f151b1f0fbf1fe7b274d44225662792e5d8e482f194a804dc841"
+      "sha256": "b5d7d9eaa97d115c34fdcb767f3669e50563379f1ae4a3d834ca0dff6c432bd3"
     },
     {
       "path": "package.json",
       "bytes": 2006,
-      "sha256": "5ffaba1bab9272035c8ec912380865cdc142ca46a38fe3e539a0e4febf4e6afd"
+      "sha256": "3fbd7135da4dac3c4b78c4ba345ca720c9d6103b9dfe331e967363fbdf12c287"
     },
     {
       "path": "postcss.config.mjs",
