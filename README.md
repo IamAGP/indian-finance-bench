@@ -6,7 +6,7 @@ Created and maintained by **Adithya Giridharan**. Built with AI assistance; revi
 
 - **[Browse the task library](https://india-finance-task-review.helpless-silly98.chatgpt.site/):** 2,195 catalog tasks as of release 2.1.0rc3, including 1,694 text and 501 raw-page visual tasks. Catalog size is not the number of tasks evaluated by models.
 - **[Run Evidence Desk locally](apps/evidence-desk/README.md):** an investigation workspace with original-page evidence, cited findings, calculations, follow-ups, saved investigations and expert review. The maintainer's hosted workspace remains private.
-- **[Inspect the public dataset](datasets/depth6-60/):** 60 newly reviewed development tasks, 226 answer checks and references to 23 complete official filings. This GitHub release is a 60-task subset of the larger catalog; it does not claim that all 2,195 tasks are packaged here.
+- **[Inspect the public dataset](datasets/depth6-60/):** 60 newly reviewed development tasks, 226 answer checks and references to 23 complete official filings. The [complete question catalog](datasets/catalog/) is also included; reviewed answer keys in this initial release cover the 60-task subset.
 - **[Examine judge-calibration controls](datasets/judge-calibration-controls/):** 40 synthetic candidate responses across 10 real task/field anchors and five issuers. They separate answer meaning, evidence, citations and output-contract compliance. Source-based AI review and its disagreements are documented; these are development controls, not actual model runs or measured judge performance.
 
 ## Start with a reproducible check
