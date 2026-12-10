@@ -44,7 +44,7 @@ The app accepts only `thinkingmachines/Inkling-2-Mini:peft:65536:free` for this 
 
 - Select up to three filings, ask a question, and keep the tab open while steps run.
 - Inspect original pages or search the filing's extracted text. Text search cannot recover image-only chart labels.
-- Read agent findings separately from expert/reviewer assessments. A completed run can still contain unsupported or conflicting findings.
+- Read agent findings separately from reviewer annotations. A completed run can still contain unsupported or conflicting findings.
 - Open saved investigations; full details load on demand. Follow-up questions retain the prior conversation, but evidence must be inspected again by the agent.
 - Export an attributed Markdown report, structured JSON or the exact API archive. Raw exports may contain large page-image payloads and sensitive user questions; review before sharing.
 
@@ -66,7 +66,7 @@ Owned application code is MIT licensed; see `NOTICE` for exclusions and vendored
 
 ## Review queue and editorial starters
 
-The owner-scoped review queue covers findings across saved investigations, with pagination and separate filters for unreviewed findings, expert verdicts and evidence flags. A flag indicates missing citations or agent-reported unsupported/conflicting evidence, never an independent expert judgment. Citation buttons inspect original pages; “Review this finding” opens the specific saved claim.
+The owner-scoped review queue covers findings across saved investigations, with pagination and separate filters for unreviewed findings, reviewer verdicts and evidence flags. A flag indicates missing citations or agent-reported unsupported/conflicting evidence, never an independent expert judgment. Citation buttons inspect original pages; “Review this finding” opens the specific saved claim.
 
 Five source-grounded editorial questions help start investigations. “Prepare question” selects the relevant filing and fills the composer without calling a model. These are editorial examples, not completed agent runs or verified answers.
 
@@ -76,6 +76,12 @@ React/RSC, Next, Vinext/Vite, Zod and the worker toolchain are pinned to patched
 
 Official references: [React RSC advisory](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3), [Next image-generation advisory](https://github.com/advisories/GHSA-vcvr-r3jv-pc5j), [Zod advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), [fflate advisory](https://github.com/advisories/GHSA-px8p-9vwx-vf98), [Vinext upstream](https://github.com/cloudflare/vinext).
 
-## Ten live investigations
+## Reviewer workflow in 0.3.3
 
-The [10 December 2026 product trial](docs/TRIAL_2026-12-10.md) includes frozen questions, dynamic tool-use counts, source-reviewed errors and verification limits. All ten completed; seven fully answered the requested question. This small, purposive AI-reviewed trial is not a benchmark accuracy estimate or human expert certification.
+A reviewer can record a verdict, issue categories, a proposed correction and an evidence note without changing the original agent answer. The form keeps drafts while switching between Findings, Activity and Review. Saving checks the revision that was opened; a stale form cannot silently overwrite a newer annotation. Compare the saved version with the draft before choosing what to keep. Reviewer credentials are not verified by this application.
+
+The [reviewer guide](docs/REVIEWER_GUIDE.md) explains evidence inspection, corrections and exports. The [20-minute pilot](docs/EXPERT_PILOT.md) gives a finance reviewer four concrete cases to inspect using saved records, without a new model call.
+
+Exact API exports check every expected exchange and verify SHA-256 where an archive key contains a digest. Missing objects, malformed records and digest mismatches make the export explicitly incomplete. Older archives without a stored digest remain readable with `no_stored_digest`; that status is not integrity verification. Unicode-safe chunking preserves characters when fallback archives are stored in SQLite.
+
+The semantic judge is a separate experimental library and finite CLI pilot. It is not wired into production acceptance, reviewer verdicts or benchmark scores. See [judge methods and results](docs/JUDGE_PILOT_2026-12-10.md). Automated tests, AI cross-review and a small control study do not replace human financial review. Hosted sign-in and visual layout have not been verified through a connected browser for this release.

@@ -1,3 +1,17 @@
+# Public software release 0.3.3 · 10 December 2026
+
+Reviewers can now record issue categories, proposed corrections and notes while keeping the original agent answer intact. Revision checks prevent stale saves from silently replacing newer annotations, and unsaved drafts survive navigation within an investigation. [Reviewer guide](apps/evidence-desk/docs/REVIEWER_GUIDE.md) · [Finance review pilot](apps/evidence-desk/docs/EXPERT_PILOT.md)
+
+Raw API exports report missing expected exchanges and verify content-addressed objects against SHA-256. Unicode-safe fallback storage preserves characters across SQLite chunks. All 90 retained provider objects passed independent digest checks; legacy objects without digests are explicitly labeled.
+
+A separate 24-case semantic-judge study completed. All responses passed the structured contract. On the twelve held-out candidates, review routing matched all twelve provisional AI labels, but complete multi-axis agreement was six of twelve. The study uses only three held-out question families. It does not calibrate production financial accuracy, and the judge does not automatically approve findings or alter benchmark scores. [Pilot methods and results](apps/evidence-desk/docs/JUDGE_PILOT_2026-12-10.md) · [Offline scorer and published controls](apps/evidence-desk/docs/judge-pilot/README.md)
+
+Validation: 90 application tests, four source-pipeline tests, TypeScript, a production build, independent source reconstruction, clean-package installation and build, and reproducible code-only archives. Hosted sign-in and visual layout remain unverified because the browser access host was unavailable.
+
+The hosted app remains owner-private. The open-source code is available for local use and self-hosting. No benchmark tasks, gold references, original source files or S3 archives changed in this software release.
+
+---
+
 # Public software release 0.3.2 · 10 December 2026
 
 Evidence Desk follow-ups now retain bounded findings, calculations, citations and reviewer notes. Provider-declared incomplete responses cannot execute tools or publish findings. Supported/conflicting findings cannot use uncited calculations as supporting provenance. Source inspection and keyboard navigation fixes keep the physical-page field, dialog focus and investigation tabs consistent.

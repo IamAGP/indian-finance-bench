@@ -14,7 +14,7 @@ export interface InvestigationHistory {
   summary: string;
   claimCount?: number;
   calculationCount?: number;
-  claims?: (Claim & { position?: number; review?: { verdict: 'supported' | 'needs_revision' | 'unsupported'; note: string } })[];
+  claims?: (Claim & { position?: number; review?: { verdict: 'supported' | 'needs_revision' | 'unsupported'; note: string; issueTypes?:import('./review-queue').ReviewIssue[]; correction?:string } })[];
   calculations?: Calculation[];
 }
 export interface InvestigationInput { question: string; sourceIds: string[]; history?: InvestigationHistory[]; limits?: Partial<InvestigationLimits> }

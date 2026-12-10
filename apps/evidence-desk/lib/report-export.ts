@@ -1,4 +1,5 @@
 import type { Citation, Investigation, Review } from './server-types';
+import { REVIEW_ISSUES } from './review-queue';
 
 export interface ReportSource {
   id: string;
@@ -36,8 +37,8 @@ function evidence(citations: Citation[], sources: Map<string, ReportSource>): st
   }).join('\n');
 }
 function reviewText(review?: Review): string {
-  if (!review) return '**Expert review:** Not reviewed.';
-  return `**Expert review:** ${prose(review.verdict.replace(/_/g, ' '))}\n\nReview saved: ${code(review.updatedAt)}\n\nReviewer note:\n\n${prose(review.note) || '(No note supplied.)'}`;
+  if (!review) return '**Reviewer annotation:** Not reviewed.';
+  return `**Reviewer annotation:** ${prose(review.verdict.replace(/_/g, ' '))}\n\nReview saved: ${code(review.updatedAt)}\n\nIssue categories: ${review.issueTypes?.length ? review.issueTypes.map(x=>prose(REVIEW_ISSUES[x]??x)).join(', ') : 'None selected.'}\n\nReviewer note:\n\n${prose(review.note) || '(No note supplied.)'}${review.correction ? `\n\nSuggested correction (reviewer-authored; original answer retained):\n\n${prose(review.correction)}` : ''}`;
 }
 
 /** A readable audit report. JSON/raw exports remain the machine-readable originals. */
@@ -47,7 +48,7 @@ export function renderInvestigationMarkdown(investigation: Investigation, source
   const knownClaims = new Set(investigation.turns.flatMap(turn => turn.claims.map(claim => claim.id)));
   const sections: string[] = [
     `# ${prose(investigation.title)}`,
-    'Model-generated analysis. Agent assessments are not independent verification. Expert reviews are recorded separately under their corresponding claims. Page numbers refer to physical PDF pages.',
+    'Model-generated analysis. Agent assessments are not independent verification. Reviewer annotations are recorded separately under their corresponding claims; the workspace does not verify reviewer credentials. Page numbers refer to physical PDF pages.',
     `Investigation ID: ${code(investigation.id)}\n\nStatus: **${prose(investigation.status)}**\n\nCreated: ${code(investigation.createdAt)}\n\nUpdated: ${code(investigation.updatedAt)}\n\nExported: ${code(exportedAt)}`,
   ];
   if (investigation.error) sections.push(`Investigation error: ${prose(investigation.error)}`);
@@ -77,6 +78,6 @@ export function renderInvestigationMarkdown(investigation: Investigation, source
     if (!source) { sections.push(`Source ID: ${code(id)} — source metadata unavailable.`); continue; }
     sections.push(`### ${prose(source.title)}\n\nSource ID: ${code(id)}\n\nIssuer: ${prose(source.issuer) || 'Not recorded'}\n\nPeriod: ${prose(source.period) || 'Not recorded'}\n\nOfficial source: ${link(source) ?? 'Valid HTTP(S) source URL unavailable'}\n\nPDF SHA-256: ${source.sha256 ? code(source.sha256) : 'Not recorded'}`);
   }
-  sections.push('## Audit scope\n\nThis report preserves recorded findings, statuses, calculations, citations, and expert annotations. It does not establish that a cited page semantically supports a claim. Download the structured JSON for activity records and the exact API archive for provider exchanges; raw-archive completeness is reported separately in that archive. Source links point to issuer websites and may change; use the recorded PDF hashes to identify the inspected document.');
+  sections.push('## Audit scope\n\nThis report preserves recorded findings, statuses, calculations, citations, and reviewer annotations. It does not establish that a cited page semantically supports a claim. Download the structured JSON for activity records and the exact API archive for provider exchanges; raw-archive completeness is reported separately in that archive. Source links point to issuer websites and may change; use the recorded PDF hashes to identify the inspected document.');
   return sections.join('\n\n') + '\n';
 }

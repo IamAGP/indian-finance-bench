@@ -1,0 +1,23 @@
+{
+  "scheduledCases": 24,
+  "partitions": {
+    "heldout": 12,
+    "development": 12
+  },
+  "groups": {
+    "heldout": 3,
+    "development": 3
+  },
+  "questions": 6,
+  "claimSlots": 32,
+  "requirementSlots": 36,
+  "verifiedOriginals": 6,
+  "verifiedImageAndTextPairs": 11,
+  "numericFixtures": 15,
+  "scoreContractFixtures": 3,
+  "frozenSha256": {
+    "controls.jsonl": "1af43bd21cd3fc80f06319194eb98bad95690a84b23d7d1550e418cabfdcdb24",
+    "expected.jsonl": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083"
+  },
+  "method": "offline artifact checks, no judge calls or human label verification"
+}

@@ -1,6 +1,6 @@
 {
   "name": "indian-finance-evidence-desk",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -67,6 +67,6 @@
       "fflate": "0.7.5"
     }
   },
-  "author": "Adithya Giridharan",
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Adithya Giridharan"
 }

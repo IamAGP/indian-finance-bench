@@ -17,7 +17,7 @@ test('Markdown keeps review attribution, source provenance, and calculation evid
   const text=renderInvestigationMarkdown(fixture(),sources,timestamp);
   assert.match(text,/Claim ID: ` turn-A:claim-1 `/);
   assert.match(text,/\*\*Agent assessment:\*\* supported/);
-  assert.match(text,/\*\*Expert review:\*\* needs revision/);
+  assert.match(text,/\*\*Reviewer annotation:\*\* needs revision/);
   assert(text.indexOf('Check whether 20') > text.indexOf('Claim ID:'));
   assert(text.indexOf('Check whether 20') < text.indexOf('### Calculation'));
   assert.match(text,/\[turn-A:calc-1\]\(#calculation-1-1\)/);
@@ -41,7 +41,7 @@ test('Incomplete turns and unreviewed/unsupported findings are not exported as v
   assert.match(text,/Turn error: Provider unavailable/);
   assert.match(text,/No structured findings recorded/);
   assert.match(text,/Agent assessment:\*\* unsupported/);
-  assert.match(text,/Expert review:\*\* Not reviewed/);
+  assert.match(text,/Reviewer annotation:\*\* Not reviewed/);
   assert.match(text,/No source citation provided/);
 });
 

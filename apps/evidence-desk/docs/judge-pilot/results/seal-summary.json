@@ -1,0 +1,61 @@
+{
+  "protocolVersion": "evidence-judge-0.2.0",
+  "sealRecordedAtUTC": "2026-12-10T14:45:34.028032+00:00",
+  "sealRecordedBeforeJoiningLabels": true,
+  "archiveMethod": "Local exclusive-create records and SHA-256 hashes. Owner-writable storage.",
+  "rawSealSha256": "32acbc0f8baf2a2a078f62e4f854660b5dbebedf4628587146c3bc0a89d8427f",
+  "requestFreezeSha256": "b1cfcaf91e37ad947bb671ed9a02123590d274c7e5d308c5f38ce855104ed775",
+  "sealedPredictionsJsonlSha256": "33d91ff79e91d0013ca90a4b1d1dc8572a84dbf89ee6e90cebf3ef5e7296a0d7",
+  "publicVerdictsJsonlSha256": "9f01b999ab9c70ef1b855089a725af796abb1c21113c3889e74bf1ed56007467",
+  "projection": "Original case ID, status, requirement completions, claim categories, judge evidence references and review flag. Issuer quotation in model prose makes public release of full provenance records inappropriate. Original file digest per row. Public projection omits all rationale, review reasons and usage. The four output files score identically with either input.",
+  "frozenPrimaryLabelsSha256": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083",
+  "frozenControlInputsSha256": "1af43bd21cd3fc80f06319194eb98bad95690a84b23d7d1550e418cabfdcdb24",
+  "sensitivityOverlaySha256": "a17e4b08d56e9e8e30b79980acd4fc87cdd734f2a45681a44018be60d51919cc",
+  "model": "thinkingmachines/Inkling-2-Mini:peft:65536:free",
+  "v4": {
+    "started": 24,
+    "received": 24,
+    "valid": 24,
+    "development": 12,
+    "heldout": 12,
+    "retries": 0,
+    "paidFallbacks": 0,
+    "observedUsage": {
+      "prompt_tokens": 97047,
+      "completion_tokens": 46738,
+      "total_tokens": 143785
+    }
+  },
+  "acrossProtocols": {
+    "started": 36,
+    "received": 35,
+    "uncertain": 1,
+    "uniqueCases": 24,
+    "v2": [
+      1,
+      1,
+      0
+    ],
+    "v3": [
+      11,
+      10,
+      2
+    ],
+    "v4": [
+      24,
+      24,
+      24
+    ],
+    "protocolTupleOrder": [
+      "started",
+      "received",
+      "valid"
+    ]
+  },
+  "scoreFileSha256": {
+    "development-primary.json": "fa2a4a511b31abc4146a2e512b9ce53428f66870798092c29d28028e2e32cbe0",
+    "development-sensitivity.json": "571f6090ec3268dab779fe29589fe044447d24a07c0c33013814473f5f81b382",
+    "heldout-primary.json": "a7acc5fc01a295c470da2b27f6708a9598fa46e3ec93d29f8b7189b2865dc73c",
+    "heldout-sensitivity.json": "4cfed655532ee6b3b6ba700ae93757785cfbb6ecc52392b80a002ea12cec9780"
+  }
+}

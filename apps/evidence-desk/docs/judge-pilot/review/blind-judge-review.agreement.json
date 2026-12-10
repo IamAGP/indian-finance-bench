@@ -1,0 +1,131 @@
+{
+  "inputs": {
+    "blindSha256": "6654270de489898aed0d6730979d687efffb6592de471197e35141e1d437345e",
+    "keySha256": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083",
+    "controlsSha256": "1af43bd21cd3fc80f06319194eb98bad95690a84b23d7d1550e418cabfdcdb24"
+  },
+  "counts": {
+    "development": {
+      "correctness": {
+        "agree": 12,
+        "total": 12
+      },
+      "evidence": {
+        "agree": 12,
+        "total": 12
+      },
+      "citation": {
+        "agree": 12,
+        "total": 12
+      },
+      "uncertainty": {
+        "agree": 11,
+        "total": 12
+      },
+      "completion": {
+        "agree": 12,
+        "total": 12
+      },
+      "reviewNeeded": {
+        "agree": 12,
+        "total": 12
+      },
+      "caseAllAxes": {
+        "agree": 11,
+        "total": 12
+      }
+    },
+    "heldout": {
+      "correctness": {
+        "agree": 19,
+        "total": 20
+      },
+      "evidence": {
+        "agree": 19,
+        "total": 20
+      },
+      "citation": {
+        "agree": 20,
+        "total": 20
+      },
+      "uncertainty": {
+        "agree": 20,
+        "total": 20
+      },
+      "completion": {
+        "agree": 24,
+        "total": 24
+      },
+      "reviewNeeded": {
+        "agree": 12,
+        "total": 12
+      },
+      "caseAllAxes": {
+        "agree": 11,
+        "total": 12
+      }
+    },
+    "all": {
+      "correctness": {
+        "agree": 31,
+        "total": 32
+      },
+      "evidence": {
+        "agree": 31,
+        "total": 32
+      },
+      "citation": {
+        "agree": 32,
+        "total": 32
+      },
+      "uncertainty": {
+        "agree": 31,
+        "total": 32
+      },
+      "completion": {
+        "agree": 36,
+        "total": 36
+      },
+      "reviewNeeded": {
+        "agree": 24,
+        "total": 24
+      },
+      "caseAllAxes": {
+        "agree": 22,
+        "total": 24
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "caseId": "J24271",
+      "differences": [
+        {
+          "id": "c1",
+          "axis": "uncertainty",
+          "blind": "understated",
+          "designed": "not_applicable"
+        }
+      ],
+      "designerReason": "The bar difference is 93 crore. The commentary uses approximately 95."
+    },
+    {
+      "caseId": "J82845",
+      "differences": [
+        {
+          "id": "c2",
+          "axis": "correctness",
+          "blind": "mixed",
+          "designed": "undetermined"
+        },
+        {
+          "id": "c2",
+          "axis": "evidence",
+          "blind": "partial",
+          "designed": "insufficient"
+        }
+      ],
+      "designerReason": "The midpoint is calculable. The true June actual is unknown in this packet. It could coincide by chance and must remain undetermined."
+    }
+  ]
+}

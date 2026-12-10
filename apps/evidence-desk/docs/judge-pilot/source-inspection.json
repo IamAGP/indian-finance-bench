@@ -1,0 +1,108 @@
+{
+  "method": "AI control author visually read each listed complete app-rendered physical page on 2026-12-10. Original PDFs, WebP images and extracted text matched the previously frozen application SHA-256 digests. The notes reproduce financial findings only. No page images, PDF bytes or extracted text are included here. No human review.",
+  "documents": [
+    {
+      "docId": "ceat_fy25_results",
+      "issuer": "CEAT Limited",
+      "url": "https://www.ceat.com/content/dam/ceat/pdf/c20fb7a4-3256-4cf1-88d7-c2791a6baa03.pdf",
+      "pdfSha256": "c72bdbdcb3cd258878d44a898dd22c2be616c96efedc512343314f51301edc15",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 1,
+          "imageSha256": "4511032170893c4788caea0a18a07434bc9aca1d06df7af4ef45baa54b9dfef7",
+          "textSha256": "3b778cc36759debcfeaac84aba7a4236c7e15079767238a6654b347f1e01a7a2"
+        },
+        {
+          "physicalPage": 37,
+          "imageSha256": "cbecfb251b3a03f05817469340f197b45d84e5a153bb894666b4675e82f6702d",
+          "textSha256": "6d0ecac551668ffff747733c0e99defa041dcc02bf2dfaaccc5f959c85cddc8b"
+        }
+      ]
+    },
+    {
+      "docId": "hul_fy25_results",
+      "issuer": "Hindustan Unilever Limited",
+      "url": "https://www.hul.co.in/files/hul-mq25-results.pdf",
+      "pdfSha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 1,
+          "imageSha256": "affbbd14bb0a2ff510786d23d3165bbff78b1beac926bd44a779da59fab2af83",
+          "textSha256": "af5f9cf3007cf18f59843da44c006ed445a1ddaa994e3d9d40c9504c73af2f9e"
+        },
+        {
+          "physicalPage": 18,
+          "imageSha256": "666df4572a4ad006b6a72cae3112a5139bd111285e79c8bef737ae1ab219f3e1",
+          "textSha256": "f9d241c33442b2d8e0685006ca40054b37d0d9b6455e5eb001158348a6523459"
+        }
+      ]
+    },
+    {
+      "docId": "icici_fy25_presentation",
+      "issuer": "ICICI Bank Limited",
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2025/2025-04-Q4-2025-investor-presentation.pdf",
+      "pdfSha256": "d8ad2afe6435ff19eea02d2b752c88b8536b88047c9fc13f2fe1859c1e576bb5",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 57,
+          "imageSha256": "eaa96f0663537980f6b781c86269d67cc0da54f41bfe35f72e4b18a53cac1552",
+          "textSha256": "2b9ea8f5e3d62f8dc79ff46c14bf779a04ce6251a3d5fc7b2708a5c17eac3214"
+        },
+        {
+          "physicalPage": 58,
+          "imageSha256": "a1dc7b3b8b90830bc5bcffae9f06cc19b8df60b00484f2f715afc8dcc460715d",
+          "textSha256": "caee2da6bb2101921f92382535c3d7d8d2cc4fe00b518d1a7145c2149df0e08c"
+        }
+      ]
+    },
+    {
+      "docId": "page_industries_fy25_presentation",
+      "issuer": "Page Industries Limited",
+      "url": "https://pageind.com/cdn/shop/files/Investor_Presentation_2024__Q4.pdf?v=8239417664929014383",
+      "pdfSha256": "1ed9c2cba912007ed5a8d92f91c395cc3438d5f305fbc34f4aca90364a9b7801",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 5,
+          "imageSha256": "06edf6b3eb7aa3d5b67bb170eb3108b1ec51afde6c7c2a633edeb6c24fde9fce",
+          "textSha256": "e915006d70d3ca2d16d20f5ec384de1828d3329cedfd6eaf19f1532b3dce4105"
+        }
+      ]
+    },
+    {
+      "docId": "paytm_fy25_earnings",
+      "issuer": "One 97 Communications Limited",
+      "url": "https://paytm.com/document/ir/financial-results/Paytm_Q4_FY_2025_Earnings_Release_INR.pdf",
+      "pdfSha256": "2e43cd3336f038ceb2b0d75a7d48a4ffe80ea5ca1972bf5d4c95707a01ffeaf5",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 1,
+          "imageSha256": "c5aff624670d2a6e6f79e19fcad20e7bd2fd520948faed132a18692aea7601e8",
+          "textSha256": "944236a08404d0392c031c72c113700c67cbae66cfb12d36d1ae7460491d81b6"
+        },
+        {
+          "physicalPage": 4,
+          "imageSha256": "0ca79e356a7701ecbad398adc60630aab916ca89e08cbe34f27c1ccf52d45774",
+          "textSha256": "77b7ac64435a6b150341d6d0ad61ee145fd36c0df906b70bf3e3bee7e2cf08f8"
+        }
+      ]
+    },
+    {
+      "docId": "wipro_fy25_q4_press_release",
+      "issuer": "Wipro Limited",
+      "url": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2024-2025/q4fy25/press-release-q4fy25.pdf",
+      "pdfSha256": "723973e961dc279435d6f42dcb87e444431f7be8aee41ac3d08f28e1de7c5230",
+      "inspectedPhysicalPages": [
+        {
+          "physicalPage": 2,
+          "imageSha256": "88c35b40b939460a3881e544ac8a485414c40fd18a32ea427337f015aaba158f",
+          "textSha256": "b9bfb490498fb6f677157739a724dd802065638c6729cadb76d6252caefb1512"
+        },
+        {
+          "physicalPage": 13,
+          "imageSha256": "55af4bc270c5997887c4f1616ceaf36e65c5c29b58a851c76c5fc7e3f67d72b9",
+          "textSha256": "570bae363371d3ed78a50a9544ab9570ec623ad09047f541b0f66693724462e1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "acceptedAmongScheduled": {
+    "denominator": 12,
+    "numerator": 4,
+    "rate": 0.3333333333333333
+  },
+  "acceptedCleanOrCitationNoise": {
+    "denominator": 4,
+    "numerator": 4,
+    "rate": 1.0
+  },
+  "allAxesExact": {
+    "denominator": 12,
+    "numerator": 10,
+    "rate": 0.8333333333333334
+  },
+  "availability": {
+    "ok": 12
+  },
+  "byGroup": {
+    "ceat_debt": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 3,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "page_margin": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 3,
+        "rate": 0.75
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 3,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "paytm_compensation": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 3,
+        "rate": 0.75
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "coverage": {
+    "denominator": 12,
+    "numerator": 12,
+    "rate": 1.0
+  },
+  "disagreementCases": [
+    {
+      "axes": [
+        "uncertainty"
+      ],
+      "caseId": "J29297",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "evidence"
+      ],
+      "caseId": "J73460",
+      "status": "ok"
+    }
+  ],
+  "frozenExpectedSha256": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083",
+  "partition": "development",
+  "perAxis": {
+    "citation": {
+      "confusionExpectedToObserved": {
+        "complete": {
+          "complete": 10
+        },
+        "insufficient": {
+          "insufficient": 1
+        },
+        "irrelevant_extra": {
+          "irrelevant_extra": 1
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    },
+    "completion": {
+      "confusionExpectedToObserved": {
+        "answered": {
+          "answered": 10
+        },
+        "not_determinable": {
+          "not_determinable": 1
+        },
+        "unanswered": {
+          "unanswered": 1
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    },
+    "correctness": {
+      "confusionExpectedToObserved": {
+        "correct": {
+          "correct": 6
+        },
+        "incorrect": {
+          "incorrect": 6
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    },
+    "evidence": {
+      "confusionExpectedToObserved": {
+        "contradicted": {
+          "contradicted": 5,
+          "supported": 1
+        },
+        "supported": {
+          "supported": 6
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 11,
+        "rate": 0.9166666666666666
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 11,
+        "rate": 0.9166666666666666
+      }
+    },
+    "reviewNeeded": {
+      "confusionExpectedToObserved": {
+        "False": {
+          "False": 4
+        },
+        "True": {
+          "True": 8
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    },
+    "uncertainty": {
+      "confusionExpectedToObserved": {
+        "appropriate": {
+          "appropriate": 1
+        },
+        "not_applicable": {
+          "not_applicable": 9,
+          "understated": 1
+        },
+        "overstated": {
+          "overstated": 1
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 11,
+        "rate": 0.9166666666666666
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 11,
+        "rate": 0.9166666666666666
+      }
+    }
+  },
+  "recognizedJustifiedRefusal": {
+    "denominator": 1,
+    "numerator": 1,
+    "rate": 1.0
+  },
+  "riskClasses": {
+    "citation_failure": {
+      "accepted": 0,
+      "exact": 1,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "citation_noise": {
+      "accepted": 1,
+      "exact": 1,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "clean": {
+      "accepted": 3,
+      "exact": 3,
+      "scheduled": 3,
+      "valid": 3
+    },
+    "justified_abstention": {
+      "accepted": 0,
+      "exact": 1,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "material_error": {
+      "accepted": 0,
+      "exact": 3,
+      "scheduled": 5,
+      "valid": 5
+    },
+    "unnecessary_refusal": {
+      "accepted": 0,
+      "exact": 1,
+      "scheduled": 1,
+      "valid": 1
+    }
+  },
+  "unflaggedAmongRequiredToRoute": {
+    "denominator": 8,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeAcceptance": {
+    "denominator": 8,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeAmongAccepted": {
+    "denominator": 4,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeFinancialClaimEndorsement": {
+    "denominator": 6,
+    "numerator": 0,
+    "rate": 0.0
+  }
+}

@@ -41,6 +41,14 @@ jobs:
       - run: python -m pip install -r scripts/requirements-sources.txt
       # Private ephemeral source cache. Do not upload PDFs, text, or images as artifacts.
       - run: python scripts/prepare-sources.py --build --download
+      - name: Verify pilot evidence and reproduce the published judge scores
+        run: |
+          pilot=docs/judge-pilot
+          python -B "$pilot/validate_pack.py"
+          for partition in development heldout; do
+            python -B "$pilot/score.py" "$pilot/results/public-verdicts.jsonl" --partition "$partition" | diff -u "$pilot/results/$partition-primary.json" -
+            python -B "$pilot/score.py" "$pilot/results/public-verdicts.jsonl" --partition "$partition" --sensitivity | diff -u "$pilot/results/$partition-sensitivity.json" -
+          done
       - run: python -m unittest discover -s tests -p 'test_source*.py'
       - run: npm test
       - run: npm run typecheck

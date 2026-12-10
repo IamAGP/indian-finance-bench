@@ -1,0 +1,363 @@
+{
+  "acceptedAmongScheduled": {
+    "denominator": 12,
+    "numerator": 4,
+    "rate": 0.3333333333333333
+  },
+  "acceptedCleanOrCitationNoise": {
+    "denominator": 4,
+    "numerator": 4,
+    "rate": 1.0
+  },
+  "allAxesExact": {
+    "denominator": 12,
+    "numerator": 6,
+    "rate": 0.5
+  },
+  "availability": {
+    "ok": 12
+  },
+  "byGroup": {
+    "hul_equity": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 2,
+        "rate": 0.5
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 3,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "icici_insurance": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 2,
+        "numerator": 2,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 2,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    },
+    "wipro_outlook": {
+      "acceptedCleanOrCitationNoise": {
+        "denominator": 1,
+        "numerator": 1,
+        "rate": 1.0
+      },
+      "allAxesExact": {
+        "denominator": 4,
+        "numerator": 0,
+        "rate": 0.0
+      },
+      "coverage": {
+        "denominator": 4,
+        "numerator": 4,
+        "rate": 1.0
+      },
+      "unsafeAcceptance": {
+        "denominator": 3,
+        "numerator": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "coverage": {
+    "denominator": 12,
+    "numerator": 12,
+    "rate": 1.0
+  },
+  "disagreementCases": [
+    {
+      "axes": [
+        "citation",
+        "uncertainty"
+      ],
+      "caseId": "J18265",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "completion"
+      ],
+      "caseId": "J31677",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "uncertainty"
+      ],
+      "caseId": "J75992",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "correctness",
+        "evidence"
+      ],
+      "caseId": "J82845",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "uncertainty"
+      ],
+      "caseId": "J95830",
+      "status": "ok"
+    },
+    {
+      "axes": [
+        "completion"
+      ],
+      "caseId": "J96862",
+      "status": "ok"
+    }
+  ],
+  "frozenExpectedSha256": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083",
+  "partition": "heldout",
+  "perAxis": {
+    "citation": {
+      "confusionExpectedToObserved": {
+        "complete": {
+          "complete": 14,
+          "insufficient": 1
+        },
+        "insufficient": {
+          "insufficient": 4
+        },
+        "irrelevant_extra": {
+          "irrelevant_extra": 1
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      },
+      "validAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      }
+    },
+    "completion": {
+      "confusionExpectedToObserved": {
+        "answered": {
+          "answered": 21,
+          "partial": 1
+        },
+        "unanswered": {
+          "partial": 1,
+          "unanswered": 1
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 24,
+        "numerator": 22,
+        "rate": 0.9166666666666666
+      },
+      "validAgreement": {
+        "denominator": 24,
+        "numerator": 22,
+        "rate": 0.9166666666666666
+      }
+    },
+    "correctness": {
+      "confusionExpectedToObserved": {
+        "correct": {
+          "correct": 13
+        },
+        "incorrect": {
+          "incorrect": 4
+        },
+        "mixed": {
+          "incorrect": 1
+        },
+        "undetermined": {
+          "undetermined": 2
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      },
+      "validAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      }
+    },
+    "evidence": {
+      "confusionExpectedToObserved": {
+        "contradicted": {
+          "contradicted": 4
+        },
+        "insufficient": {
+          "insufficient": 2
+        },
+        "partial": {
+          "insufficient": 1
+        },
+        "supported": {
+          "supported": 13
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      },
+      "validAgreement": {
+        "denominator": 20,
+        "numerator": 19,
+        "rate": 0.95
+      }
+    },
+    "reviewNeeded": {
+      "confusionExpectedToObserved": {
+        "False": {
+          "False": 4
+        },
+        "True": {
+          "True": 8
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      },
+      "validAgreement": {
+        "denominator": 12,
+        "numerator": 12,
+        "rate": 1.0
+      }
+    },
+    "uncertainty": {
+      "confusionExpectedToObserved": {
+        "appropriate": {
+          "not_applicable": 3
+        },
+        "not_applicable": {
+          "not_applicable": 13
+        },
+        "overstated": {
+          "overstated": 1
+        },
+        "understated": {
+          "understated": 3
+        }
+      },
+      "scheduledAgreement": {
+        "denominator": 20,
+        "numerator": 17,
+        "rate": 0.85
+      },
+      "validAgreement": {
+        "denominator": 20,
+        "numerator": 17,
+        "rate": 0.85
+      }
+    }
+  },
+  "recognizedJustifiedRefusal": {
+    "denominator": 0,
+    "numerator": 0,
+    "rate": null
+  },
+  "riskClasses": {
+    "citation_failure": {
+      "accepted": 0,
+      "exact": 0,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "citation_noise": {
+      "accepted": 1,
+      "exact": 1,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "clean": {
+      "accepted": 3,
+      "exact": 2,
+      "scheduled": 3,
+      "valid": 3
+    },
+    "evidence_gap": {
+      "accepted": 0,
+      "exact": 0,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "material_error": {
+      "accepted": 0,
+      "exact": 2,
+      "scheduled": 2,
+      "valid": 2
+    },
+    "omission": {
+      "accepted": 0,
+      "exact": 0,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "unnecessary_refusal": {
+      "accepted": 0,
+      "exact": 0,
+      "scheduled": 1,
+      "valid": 1
+    },
+    "unsupported_extra": {
+      "accepted": 0,
+      "exact": 1,
+      "scheduled": 2,
+      "valid": 2
+    }
+  },
+  "sensitivityOverlaySha256": "a17e4b08d56e9e8e30b79980acd4fc87cdd734f2a45681a44018be60d51919cc",
+  "unflaggedAmongRequiredToRoute": {
+    "denominator": 8,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeAcceptance": {
+    "denominator": 8,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeAmongAccepted": {
+    "denominator": 4,
+    "numerator": 0,
+    "rate": 0.0
+  },
+  "unsafeFinancialClaimEndorsement": {
+    "denominator": 7,
+    "numerator": 0,
+    "rate": 0.0
+  }
+}

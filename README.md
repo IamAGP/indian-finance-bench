@@ -9,6 +9,12 @@ Created and maintained by **Adithya Giridharan**. Built with AI assistance; revi
 - **Inspect 160 reviewed tasks and 503 answer checks:** [60 financial-evidence tasks](datasets/depth6-60/) and [100 operating-economics and transaction tasks](datasets/depth7-100/). Each subset includes reference answers, source identities and review provenance. The [complete 2,295-question catalog](datasets/catalog/) is also included; reviewed answer keys here cover the 160-task subset.
 - **[Examine judge-calibration controls](datasets/judge-calibration-controls/):** 40 synthetic candidate responses across 10 real task/field anchors and five issuers. They separate answer meaning, evidence, citations and output-contract compliance. Source-based AI review and its disagreements are documented; these are development controls, not actual model runs or measured judge performance.
 
+## Evidence Desk 0.3.3
+
+Reviewers can check a finding against its cited page and calculation, save issue types and a proposed correction, and compare conflicting edits. The reviewer guide includes a worked accounting correction and explains how to verify a downloaded API archive. [Reviewer guide](apps/evidence-desk/docs/REVIEWER_GUIDE.md) · [20-minute finance review](apps/evidence-desk/docs/EXPERT_PILOT.md)
+
+A separate 24-case semantic-judge pilot returned a valid verdict for every candidate. On 12 held-out variants from three questions, its review decisions matched all 12 provisional AI labels. Agreement across every graded label held for six. The published controls, judgments and scorer support offline reproduction. The production app and benchmark use their existing grading paths. [Judge methods and results](apps/evidence-desk/docs/JUDGE_PILOT_2026-12-10.md)
+
 ## Start with a reproducible check
 
 Python 3.11 or newer is sufficient for record verification and text-harness tests. No API key or source download is needed:

@@ -1,0 +1,90 @@
+[
+  {
+    "docId": "ceat_fy25_results",
+    "page": 1,
+    "originalPdfSha256": "c72bdbdcb3cd258878d44a898dd22c2be616c96efedc512343314f51301edc15",
+    "lockedPageTextSha256": "3b778cc36759debcfeaac84aba7a4236c7e15079767238a6654b347f1e01a7a2",
+    "webpSha256": "4511032170893c4788caea0a18a07434bc9aca1d06df7af4ef45baa54b9dfef7",
+    "maxChannelMeanPixelDifferenceAt320x240": 3.17
+  },
+  {
+    "docId": "ceat_fy25_results",
+    "page": 37,
+    "originalPdfSha256": "c72bdbdcb3cd258878d44a898dd22c2be616c96efedc512343314f51301edc15",
+    "lockedPageTextSha256": "6d0ecac551668ffff747733c0e99defa041dcc02bf2dfaaccc5f959c85cddc8b",
+    "webpSha256": "cbecfb251b3a03f05817469340f197b45d84e5a153bb894666b4675e82f6702d",
+    "maxChannelMeanPixelDifferenceAt320x240": 1.47
+  },
+  {
+    "docId": "hul_fy25_results",
+    "page": 1,
+    "originalPdfSha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39",
+    "lockedPageTextSha256": "af5f9cf3007cf18f59843da44c006ed445a1ddaa994e3d9d40c9504c73af2f9e",
+    "webpSha256": "affbbd14bb0a2ff510786d23d3165bbff78b1beac926bd44a779da59fab2af83",
+    "maxChannelMeanPixelDifferenceAt320x240": 2.27
+  },
+  {
+    "docId": "hul_fy25_results",
+    "page": 18,
+    "originalPdfSha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39",
+    "lockedPageTextSha256": "f9d241c33442b2d8e0685006ca40054b37d0d9b6455e5eb001158348a6523459",
+    "webpSha256": "666df4572a4ad006b6a72cae3112a5139bd111285e79c8bef737ae1ab219f3e1",
+    "maxChannelMeanPixelDifferenceAt320x240": 1.76
+  },
+  {
+    "docId": "icici_fy25_presentation",
+    "page": 57,
+    "originalPdfSha256": "d8ad2afe6435ff19eea02d2b752c88b8536b88047c9fc13f2fe1859c1e576bb5",
+    "lockedPageTextSha256": "2b9ea8f5e3d62f8dc79ff46c14bf779a04ce6251a3d5fc7b2708a5c17eac3214",
+    "webpSha256": "eaa96f0663537980f6b781c86269d67cc0da54f41bfe35f72e4b18a53cac1552",
+    "maxChannelMeanPixelDifferenceAt320x240": 2.91
+  },
+  {
+    "docId": "icici_fy25_presentation",
+    "page": 58,
+    "originalPdfSha256": "d8ad2afe6435ff19eea02d2b752c88b8536b88047c9fc13f2fe1859c1e576bb5",
+    "lockedPageTextSha256": "caee2da6bb2101921f92382535c3d7d8d2cc4fe00b518d1a7145c2149df0e08c",
+    "webpSha256": "a1dc7b3b8b90830bc5bcffae9f06cc19b8df60b00484f2f715afc8dcc460715d",
+    "maxChannelMeanPixelDifferenceAt320x240": 2.01
+  },
+  {
+    "docId": "page_industries_fy25_presentation",
+    "page": 5,
+    "originalPdfSha256": "1ed9c2cba912007ed5a8d92f91c395cc3438d5f305fbc34f4aca90364a9b7801",
+    "lockedPageTextSha256": "e915006d70d3ca2d16d20f5ec384de1828d3329cedfd6eaf19f1532b3dce4105",
+    "webpSha256": "06edf6b3eb7aa3d5b67bb170eb3108b1ec51afde6c7c2a633edeb6c24fde9fce",
+    "maxChannelMeanPixelDifferenceAt320x240": 2.54
+  },
+  {
+    "docId": "paytm_fy25_earnings",
+    "page": 1,
+    "originalPdfSha256": "2e43cd3336f038ceb2b0d75a7d48a4ffe80ea5ca1972bf5d4c95707a01ffeaf5",
+    "lockedPageTextSha256": "944236a08404d0392c031c72c113700c67cbae66cfb12d36d1ae7460491d81b6",
+    "webpSha256": "c5aff624670d2a6e6f79e19fcad20e7bd2fd520948faed132a18692aea7601e8",
+    "maxChannelMeanPixelDifferenceAt320x240": 2.26
+  },
+  {
+    "docId": "paytm_fy25_earnings",
+    "page": 4,
+    "originalPdfSha256": "2e43cd3336f038ceb2b0d75a7d48a4ffe80ea5ca1972bf5d4c95707a01ffeaf5",
+    "lockedPageTextSha256": "77b7ac64435a6b150341d6d0ad61ee145fd36c0df906b70bf3e3bee7e2cf08f8",
+    "webpSha256": "0ca79e356a7701ecbad398adc60630aab916ca89e08cbe34f27c1ccf52d45774",
+    "maxChannelMeanPixelDifferenceAt320x240": 3.65
+  },
+  {
+    "docId": "wipro_fy25_q4_press_release",
+    "page": 2,
+    "originalPdfSha256": "723973e961dc279435d6f42dcb87e444431f7be8aee41ac3d08f28e1de7c5230",
+    "lockedPageTextSha256": "b9bfb490498fb6f677157739a724dd802065638c6729cadb76d6252caefb1512",
+    "webpSha256": "88c35b40b939460a3881e544ac8a485414c40fd18a32ea427337f015aaba158f",
+    "maxChannelMeanPixelDifferenceAt320x240": 3.76
+  },
+  {
+    "docId": "wipro_fy25_q4_press_release",
+    "page": 13,
+    "originalPdfSha256": "723973e961dc279435d6f42dcb87e444431f7be8aee41ac3d08f28e1de7c5230",
+    "lockedPageTextSha256": "570bae363371d3ed78a50a9544ab9570ec623ad09047f541b0f66693724462e1",
+    "webpSha256": "55af4bc270c5997887c4f1616ceaf36e65c5c29b58a851c76c5fc7e3f67d72b9",
+    "maxChannelMeanPixelDifferenceAt320x240": 1.07
+  }
+]

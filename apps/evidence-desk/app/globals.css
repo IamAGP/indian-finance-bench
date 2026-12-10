@@ -28,3 +28,26 @@ body{font-size:1rem}
 /* Expert review queue: distinguish human verdicts from model evidence flags. */
 .review-queue-link{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 22px 0;padding:10px;border:1px solid var(--line,#dce3dc);border-radius:8px;background:transparent;color:inherit;font-size:12px;font-weight:600;cursor:pointer}.review-queue-link.selected{background:#e7eedf;border-color:#789477}.review-queue{padding-bottom:40px}.queue-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:20px 0}.queue-toolbar label{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#52675d}.queue-toolbar select{min-width:190px;padding:10px;border:1px solid #dce3dc;border-radius:7px;background:white;color:#213f34}.queue-count{font-size:12px;color:#617469}.queue-context{display:flex;align-items:start;justify-content:space-between;gap:16px;font-size:12px}.queue-context strong{max-width:70%;font-weight:600}.queue-context>span{white-space:nowrap;color:#617469}.queue-review-note{font-size:13px!important;color:#52675d}.evidence-flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.evidence-flags>span{padding:5px 8px;font-size:11px;background:#faf0db;color:#795823;border:1px solid #ebdbb7;border-radius:5px}.queue-pagination{display:flex;justify-content:space-between;gap:12px;margin:24px 0}.claim-card.review-focused{outline:2px solid #5b7b56;outline-offset:3px;scroll-margin-top:100px}.review-queue .claim-card>.button{margin-top:14px}
 .investigation-starters{margin:34px 0 0;text-align:left}.starter-disclosure{font-size:12px;line-height:1.7;color:#65736b;margin:10px 0 18px}.starter-card{padding:20px;margin:12px 0;border:1px solid #dce3dc;border-radius:10px;background:#fff}.starter-card h3{margin:7px 0 12px;font-size:17px;line-height:1.35}.starter-card>p,.starter-card details p{font-size:13px;line-height:1.7;color:#52675d}.starter-card summary{font-size:12px;font-weight:600;color:#365646;cursor:pointer}.starter-card>.button{margin-top:14px}.starter-card .citations{margin-top:13px}
+
+.claim-review-action,.review-conflict>div{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.claim-review-action .review-mark{margin:0}
+.review-issues-toggle,.review-calculations{margin-bottom:14px}
+.review-calculations{margin-top:12px;font-size:.875rem}
+.review-calculations summary{cursor:pointer;color:var(--forest)}
+.review-issues{border:0;margin:0 0 14px;padding:0;min-width:0}
+.review-issues legend,.review-details dt{color:var(--forest);font-size:.875rem;font-weight:600}
+.review-issues>div{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.review-issues label{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;margin:0;color:var(--ink)}
+.review-issues input{accent-color:var(--forest)}
+.review-details{margin:12px 0 0;overflow-wrap:anywhere}
+.review-details dd{margin:3px 0 10px;white-space:pre-wrap}
+.review-error{color:#8e3325;font-size:.875rem;margin:8px 0}
+.review-conflict{padding:12px;border:1px solid var(--line);border-radius:6px;margin:12px 0}
+.review-conflict h4{margin:0 0 5px}
+.review-queue .queue-context{margin-bottom:8px}
+.review-queue .queue-question{font-size:.875rem;margin:0 0 12px}
+
+.review-editor>label,.review-editor>div>label{color:var(--forest)}
+.queue-toolbar label{min-width:0}
+.queue-toolbar select{min-width:0;max-width:100%}
+.queue-context strong:only-child{max-width:100%}

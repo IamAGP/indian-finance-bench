@@ -1,10 +1,12 @@
+import type { ReviewAnnotation } from '../lib/review-queue';
+
 export type Source = { id: string; title: string; issuer?: string; period?: string; pageCount: number; description?: string; url: string; sha256?: string; examples?: string[] };
 export type Citation = { docId: string; page: number; quote?: string };
 export type Claim = { id: string; text: string; status?: string; citations: Citation[]; calculationIds?: string[] };
 export type Calculation = { id: string; expression: string; result: unknown; label?: string; citations?: Citation[] };
 export type Activity = { id: string; type: string; tool?: string; message?: string; arguments?: unknown; result?: unknown; at?: string; turn?: number };
 export type Turn = { id: string; question: string; status: string; summary?: string; claims: Claim[]; calculations: Calculation[]; events: Activity[]; error?: string; startedAt?: string; completedAt?: string; rawResponses?: unknown[]; rawResponseCount?: number };
-export type Review = { claimId: string; verdict: string; note: string; updatedAt?: string };
+export type Review = ReviewAnnotation & { claimId: string; updatedAt?: string };
 export type Investigation = { id: string; title: string; question: string; sourceIds: string[]; status: string; createdAt: string; updatedAt: string; turns: Turn[]; reviews: Review[]; error?: string; provider?: string; model?: string; summaryOnly?: boolean; revision?: number; turnCount?: number; reviewCount?: number };
 export type Capabilities = { canInvestigate: boolean; provider?: string; model?: string; reason?: string; inputMode?: string; maxSources?: number };
 

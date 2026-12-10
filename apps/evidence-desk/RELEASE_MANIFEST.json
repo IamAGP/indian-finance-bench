@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "files": [
     {
       "path": ".gitignore",
@@ -15,7 +15,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 618,
-      "sha256": "fcc3f306d0e7cc4becbc79ea6d3d3b56514e74f5cf06387003283e2b2a599b21"
+      "sha256": "cf493de84bbec7ed7db1681cfe510969a30d2475e368cfef0f522855ececa28d"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7803,
-      "sha256": "884164d05c3d1c2e0680e2ab2954cb219cd107f3915cc169a04f7bae6f3f10ac"
+      "bytes": 9002,
+      "sha256": "e1169a0d58e25d4139f281758a4a2b2193358c0e8484168f97f5923b69791b51"
     },
     {
       "path": "SECURITY.md",
@@ -49,8 +49,8 @@
     },
     {
       "path": "app/globals.css",
-      "bytes": 37341,
-      "sha256": "3d88219000090c6c63b6acaea2c440b0e24eff0624320c3008de4d8a759e503e"
+      "bytes": 38712,
+      "sha256": "617f21845ff42a1ca9e1a70b8f741918ea6ddb7377feb0658eb6f2f70b1f929c"
     },
     {
       "path": "app/layout.tsx",
@@ -63,9 +63,14 @@
       "sha256": "c8fa5b508bf29aff07d4548693902b79040da54ae7b77922ad06eb66764d8cec"
     },
     {
+      "path": "components/claim-review.tsx",
+      "bytes": 7271,
+      "sha256": "184e66b9d12c6b1c624a3a618eae5c8600c2c7466734623a47e9847d3d9dc867"
+    },
+    {
       "path": "components/evidence-desk.tsx",
-      "bytes": 44665,
-      "sha256": "0af3c85c15ef2053f4121cd09dcafc3c23910216f6965488a711a110ae559f57"
+      "bytes": 46570,
+      "sha256": "9bf167516ab0edcb94fb11dfac1de5271295d4339f6948f6a4871384b049d849"
     },
     {
       "path": "components/investigation-state.ts",
@@ -74,13 +79,13 @@
     },
     {
       "path": "components/review-queue.tsx",
-      "bytes": 4408,
-      "sha256": "038b8b3dbdc8a719ffbbe65339394315cee930468ecfc681049e5c2e6b83fd9d"
+      "bytes": 5314,
+      "sha256": "fc7d4a0187b540e96afc5bb6cfd4cb3b5e4886b792804a011adedf811f8e13c9"
     },
     {
       "path": "components/ui-types.ts",
-      "bytes": 5954,
-      "sha256": "bde204aa52c1fd5da57fbf00113afa1abb4f0df0103b3fe613505c0db2ce6ca9"
+      "bytes": 6004,
+      "sha256": "7e574a28bd84880e2734c8333116005e175bd425fd81051eab701ee5b843569a"
     },
     {
       "path": "data/source-lock.json",
@@ -93,9 +98,139 @@
       "sha256": "cece3befaadbb0553c8266d9e09c4b31ddcf109a91291e3db4401fb39c5f94fb"
     },
     {
+      "path": "docs/EXPERT_PILOT.md",
+      "bytes": 5673,
+      "sha256": "3cb8bc11868396eea9fcd1ce341302595789034aaa21406b602f2a5b8ee86fea"
+    },
+    {
+      "path": "docs/JUDGE_PILOT_2026-12-10.md",
+      "bytes": 11900,
+      "sha256": "4d53ca0ba2edf7847a63c3a6a4f1aa68d440797e679cc11e75a176fed2761597"
+    },
+    {
+      "path": "docs/REVIEWER_GUIDE.md",
+      "bytes": 6080,
+      "sha256": "4dad5a4af2d1c942b8dea8dae805cf4b59ac605b6edd1401330b9c443e63dd9e"
+    },
+    {
       "path": "docs/TRIAL_2026-12-10.md",
       "bytes": 9285,
       "sha256": "fb5659e93181cab8524bd563016da19a4308ef8c612a07044f8472c1c4eee2ff"
+    },
+    {
+      "path": "docs/judge-pilot/ADJUDICATION.md",
+      "bytes": 9254,
+      "sha256": "aad517c2324c6652794ffab268f7475a4b222f6769d5cd21f313d5748e352d01"
+    },
+    {
+      "path": "docs/judge-pilot/README.md",
+      "bytes": 19235,
+      "sha256": "a91d571fb819712caa14effd4c9fb8b3af1d008c51c18ca7f6259f83705898e6"
+    },
+    {
+      "path": "docs/judge-pilot/RUBRIC.md",
+      "bytes": 7268,
+      "sha256": "2f8b827bff7f227d8502ef6e0364e6a8b9f731239573c0790f2383475dda7275"
+    },
+    {
+      "path": "docs/judge-pilot/adjudication-sensitivity.json",
+      "bytes": 1139,
+      "sha256": "a17e4b08d56e9e8e30b79980acd4fc87cdd734f2a45681a44018be60d51919cc"
+    },
+    {
+      "path": "docs/judge-pilot/controls.jsonl",
+      "bytes": 16448,
+      "sha256": "1af43bd21cd3fc80f06319194eb98bad95690a84b23d7d1550e418cabfdcdb24"
+    },
+    {
+      "path": "docs/judge-pilot/expected.jsonl",
+      "bytes": 10060,
+      "sha256": "383ca9d96040b0b291860e13ea2465a9ea50f87e7f3f7a58e821426f84b2d083"
+    },
+    {
+      "path": "docs/judge-pilot/numeric.py",
+      "bytes": 3061,
+      "sha256": "1b88a69e74eac470a33c1be8326c5c886bba14628b75269745985b7041dcabe2"
+    },
+    {
+      "path": "docs/judge-pilot/operate.py",
+      "bytes": 6608,
+      "sha256": "acc8240ab6df58fb62218dd03eda52f637453c6e824b7d3560b869cd1953a2ed"
+    },
+    {
+      "path": "docs/judge-pilot/protocol-freeze.json",
+      "bytes": 18912,
+      "sha256": "b1cfcaf91e37ad947bb671ed9a02123590d274c7e5d308c5f38ce855104ed775"
+    },
+    {
+      "path": "docs/judge-pilot/results/development-primary.json",
+      "bytes": 6140,
+      "sha256": "fa2a4a511b31abc4146a2e512b9ce53428f66870798092c29d28028e2e32cbe0"
+    },
+    {
+      "path": "docs/judge-pilot/results/development-sensitivity.json",
+      "bytes": 6397,
+      "sha256": "571f6090ec3268dab779fe29589fe044447d24a07c0c33013814473f5f81b382"
+    },
+    {
+      "path": "docs/judge-pilot/results/heldout-primary.json",
+      "bytes": 6926,
+      "sha256": "a7acc5fc01a295c470da2b27f6708a9598fa46e3ec93d29f8b7189b2865dc73c"
+    },
+    {
+      "path": "docs/judge-pilot/results/heldout-sensitivity.json",
+      "bytes": 7135,
+      "sha256": "4cfed655532ee6b3b6ba700ae93757785cfbb6ecc52392b80a002ea12cec9780"
+    },
+    {
+      "path": "docs/judge-pilot/results/public-verdicts.jsonl",
+      "bytes": 11678,
+      "sha256": "9f01b999ab9c70ef1b855089a725af796abb1c21113c3889e74bf1ed56007467"
+    },
+    {
+      "path": "docs/judge-pilot/results/seal-summary.json",
+      "bytes": 2403,
+      "sha256": "b7b5b1aef61f15a7471801652817e0e97dc7d3d037291fb05b25a0f99796fc61"
+    },
+    {
+      "path": "docs/judge-pilot/review/blind-judge-review.agreement.json",
+      "bytes": 2736,
+      "sha256": "c04ac7f9c8312bd60e3b63e3e0515e564a1805ce2de56fc2d1ccf9d96040649c"
+    },
+    {
+      "path": "docs/judge-pilot/review/blind-judge-review.jsonl",
+      "bytes": 14838,
+      "sha256": "6654270de489898aed0d6730979d687efffb6592de471197e35141e1d437345e"
+    },
+    {
+      "path": "docs/judge-pilot/review/blind-judge-review.pages.json",
+      "bytes": 4282,
+      "sha256": "9937030d02e2c3a8276f1b522c60a90e8870229a647901edf2098f0c6610960f"
+    },
+    {
+      "path": "docs/judge-pilot/review/blind-judge-review.sha256",
+      "bytes": 91,
+      "sha256": "2594d3efff1f2e8f548e613a8713da2b71fe36e5064ade20322007ff6c656bdb"
+    },
+    {
+      "path": "docs/judge-pilot/score.py",
+      "bytes": 10115,
+      "sha256": "ebdd7240827529c817038d4601db88f8c02d7d7d18e73bc306ea073d9d03c822"
+    },
+    {
+      "path": "docs/judge-pilot/source-inspection.json",
+      "bytes": 4931,
+      "sha256": "0c4af7af901d0f7c096a13df3a95e6b2ffc2e84fd7c1abdd5fbcd5ebf15ade36"
+    },
+    {
+      "path": "docs/judge-pilot/validate_pack.py",
+      "bytes": 8491,
+      "sha256": "05d5b2246ef5adefd10ed942fd44a063ab8318cc4a45d287cd73d93b9360bf89"
+    },
+    {
+      "path": "docs/judge-pilot/validation.json",
+      "bytes": 616,
+      "sha256": "7265d91c1535ae1f6cae699a90e024b90a6ef12a1a0f9b086e01ab36afe5d33f"
     },
     {
       "path": "docs/trials/2026-12-10-questions.json",
@@ -124,8 +259,8 @@
     },
     {
       "path": "lib/agent-types.ts",
-      "bytes": 3525,
-      "sha256": "3dcfbc7374320ab9f68f9c0932b83ac4ea190fbc871070d1daa34a759bdecf4f"
+      "bytes": 3597,
+      "sha256": "ed0443603f4a61038ae8213c7806a873c23d550f5feccdb0845af396223f8603"
     },
     {
       "path": "lib/agent.ts",
@@ -144,28 +279,33 @@
     },
     {
       "path": "lib/raw-export.ts",
-      "bytes": 4262,
-      "sha256": "e760739486ac5858e3b8cc872126e4f151f4a40788b0d5c733d938caf61bb343"
+      "bytes": 6758,
+      "sha256": "dbffec83b5cc4dff5bddc2281617bc726065fcea305fc1bcdfc1e6aa198ecfca"
     },
     {
       "path": "lib/report-export.ts",
-      "bytes": 6295,
-      "sha256": "74d78b1531aa0f13efae87bd6a422357a303b91542b42cec322cf29bd324c63b"
+      "bytes": 6682,
+      "sha256": "fdb0de5c2f0ec603bb93d14c4cd701488cfdeec666e5df4a88ddb412d6941aaa"
     },
     {
       "path": "lib/review-queue.ts",
-      "bytes": 1673,
-      "sha256": "06999389b75806cd54e89fadb2dbe3de782a688f2e391c88f06c8040f7d3a132"
+      "bytes": 2120,
+      "sha256": "e38c337f44295d7c2bb4a232ab96b6f3b517aa885f3629d5820f0af517cd3c42"
+    },
+    {
+      "path": "lib/semantic-judge.ts",
+      "bytes": 16500,
+      "sha256": "8884d173ab7534a6f977205ff64bebb91d82f77ab7f3ee543697f098dc29594d"
     },
     {
       "path": "lib/server-types.ts",
-      "bytes": 1083,
-      "sha256": "7856eba79fc301d6fa4efec886f9b83295529b17514bb675bd59d7b79220ad46"
+      "bytes": 1153,
+      "sha256": "f213257db2d657e53c6177e2e78668ba941bfaa0c6472b841fc58f3e93217a2a"
     },
     {
       "path": "lib/server.ts",
-      "bytes": 26504,
-      "sha256": "e0f76297114d41fa071b2d839d8de9bc7424198eefd9d2324658bda0a6ebf6e9"
+      "bytes": 29232,
+      "sha256": "6a1bdf40389dad6539dd127b43f3de46fb4121b864ee2762ada2ba1f44a4a2ab"
     },
     {
       "path": "lib/utils.ts",
@@ -175,12 +315,12 @@
     {
       "path": "package-lock.json",
       "bytes": 345593,
-      "sha256": "202b8e100e086832375c3e1d17be2442cc486cf3ac7e7166f9ec50609ca962b9"
+      "sha256": "b13702b3bd2f7471065924eaaa8f7e972e68a0624db298b28b8d134ed25e6259"
     },
     {
       "path": "package.json",
       "bytes": 2059,
-      "sha256": "27b84e16f48d85b1ac5ef2e235dce115e79afb231e229e161269e6faa3fd3a4b"
+      "sha256": "72a6ef7891e6767ce3455c4f1bac3cfc3182f99b0f664749d1238d9a985baf24"
     },
     {
       "path": "postcss.config.mjs",
@@ -223,6 +363,11 @@
       "sha256": "9715c6a32d1d4a0289ef6376a0e819c3b6a6416b8a9877733d9fb4339ce626b6"
     },
     {
+      "path": "scripts/package-open-source.py",
+      "bytes": 5691,
+      "sha256": "45e3d0fa7ce2d18cd7798eee03fc876a176649e364eb9c79173b1b03b9d12078"
+    },
+    {
       "path": "scripts/pnpm-install.mjs",
       "bytes": 10633,
       "sha256": "a83164e344c1947053def83b546be8115deaa827314bbaead7afe6b6451c5cdf"
@@ -241,6 +386,11 @@
       "path": "scripts/run-framework.mjs",
       "bytes": 993,
       "sha256": "9bf9f41a29314cabe0238b8e9c540ec3f7b5a6adafc7c8fb6c3940722d061dca"
+    },
+    {
+      "path": "scripts/run-judge-pilot.ts",
+      "bytes": 10575,
+      "sha256": "1b52c1ee649dd13d113ce417b33a65442cc9ba740a14e1ed58ccd82c8038b943"
     },
     {
       "path": "scripts/setup-local-db.mjs",
@@ -279,8 +429,8 @@
     },
     {
       "path": "tests/engine-raw-export.test.ts",
-      "bytes": 2879,
-      "sha256": "ce45066cf0c815f10e429a5bca1271b6dbe8175096c7a92bab36684b16b8e6ec"
+      "bytes": 6195,
+      "sha256": "9a70f32851ba2946a7f8e2623f318df93e2a66505a5f5c9204b3e513bd9249b8"
     },
     {
       "path": "tests/engine.test.ts",
@@ -289,8 +439,8 @@
     },
     {
       "path": "tests/evidence-desk-dom.test.ts",
-      "bytes": 10440,
-      "sha256": "f7160e555708c909db58092c11e2497281d5dcb4badb2dfecfa8aa3d000c8e37"
+      "bytes": 24369,
+      "sha256": "e4a82a7bd2772edec38137418f34d1b3878749694a4b9e4ba623fdd6b5b926a8"
     },
     {
       "path": "tests/investigation-starters.test.ts",
@@ -299,8 +449,8 @@
     },
     {
       "path": "tests/report-export.test.ts",
-      "bytes": 4398,
-      "sha256": "df42b0ad0b850f6d0e744949dffef7792efbd6331f73c355e4604b4a635f3ae7"
+      "bytes": 4410,
+      "sha256": "ac2a7a471d4726d481e98c1f522089175569784a2405cd01274811cd4ab0de3f"
     },
     {
       "path": "tests/review-queue.test.ts",
@@ -308,9 +458,14 @@
       "sha256": "400c2ddaa3e551d9218f42d97d88e7a5d0589cf2b5ab9530054756e3cfdcc6ab"
     },
     {
+      "path": "tests/semantic-judge.test.ts",
+      "bytes": 9871,
+      "sha256": "f64511c9174433dbd55bdf7197939f78164707cd6377c7606d42ecf618329c24"
+    },
+    {
       "path": "tests/server.test.ts",
-      "bytes": 27175,
-      "sha256": "320b014c7e4ecd746881ae33be783e094ffee5b7bfaff7ed027797ef29bb9d4a"
+      "bytes": 35979,
+      "sha256": "2117997ede898374c9ea282077748d3e055db1c9916041b177ef4373c5c2351f"
     },
     {
       "path": "tests/test_source_reproduction.py",

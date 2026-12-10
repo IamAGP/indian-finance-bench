@@ -4,6 +4,7 @@ import { createInvestigationState, MAX_HISTORY_CHARS, MAX_HISTORY_TURNS, stepInv
 import type { Calculation, InvestigationHistory, InvestigationState, RawProviderExchange } from './agent-types';
 import { exportRawTrace } from './raw-export';
 import { renderInvestigationMarkdown } from './report-export';
+import { REVIEW_ISSUES } from './review-queue';
 import type { DeskEnv, StoredRow, Investigation, DeskTurn } from './server-types';
 
 class ApiError extends Error { constructor(public status:number, message:string){super(message);} }
@@ -12,7 +13,13 @@ const active=(s:string)=>s==='queued'||s==='running';
 const json=(v:unknown,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}});
 function owner(req:Request){const id=req.headers.get('oai-authenticated-user-id');if(!id)throw new ApiError(401,'Sign in to open your private investigations.');return id;}
 function mutation(req:Request){const u=new URL(req.url),origin=req.headers.get('origin');if(origin!==u.origin||req.headers.get('sec-fetch-site')==='cross-site')throw new ApiError(403,'A same-origin request is required.');}
-async function body(req:Request){if(Number(req.headers.get('content-length')||0)>16000)throw new ApiError(413,'Request too large.');const text=await req.text();if(text.length>16000)throw new ApiError(413,'Request too large.');try{const parsed=JSON.parse(text);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error();return parsed;}catch{throw new ApiError(400,'Expected a JSON object.');}}
+async function body(req:Request,maxBytes=16000){
+ if(Number(req.headers.get('content-length')||0)>maxBytes)throw new ApiError(413,'Request too large.');
+ const reader=req.body?.getReader(),chunks:Uint8Array[]=[];let total=0;
+ if(reader)while(true){const part=await reader.read();if(part.done)break;total+=part.value.byteLength;if(total>maxBytes){await reader.cancel();throw new ApiError(413,'Request too large.');}chunks.push(part.value);}
+ const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+ try{const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes),parsed=JSON.parse(text);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error();return parsed;}catch{throw new ApiError(400,'Expected a JSON object.');}
+}
 function question(v:unknown){if(typeof v!=='string'||v.trim().length<8||v.length>4000)throw new ApiError(400,'Use a question between 8 and 4,000 characters.');return v.trim();}
 function selected(v:unknown){if(!Array.isArray(v)||!v.length||v.length>3||v.some(x=>typeof x!=='string'||!sources.some(s=>s.id===x)))throw new ApiError(400,'Select one to three available filings.');return [...new Set(v)] as string[];}
 function enabled(env:DeskEnv){return env.DESK_LIVE_ENABLED==='true'&&!!env.TINKER_API_KEY;}
@@ -67,7 +74,9 @@ function followUpHistory(investigation:Investigation):InvestigationHistory[] {
       const review = reviews.get(claim.id);
       const item = {id:claim.id, position, text:historyExcerpt(claim.text, 1200), status:claim.status,
         citations:claim.citations.map(({docId,page}) => ({docId,page})), calculationIds:claim.calculationIds,
-        ...(review ? {review:{verdict:review.verdict, note:historyExcerpt(review.note, 1200)}} : {})};
+        ...(review ? {review:{verdict:review.verdict, note:historyExcerpt(review.note, 1200),
+          ...(review.issueTypes ? {issueTypes:review.issueTypes} : {}),
+          ...(review.correction !== undefined ? {correction:historyExcerpt(review.correction, 1200)} : {})}} : {})};
       if (append(entry.claims, item)) claim.calculationIds.forEach(includeCalculation);
     }
     calculations.forEach(calc => includeCalculation(calc.id));
@@ -94,7 +103,15 @@ interface RawRow {id:string;owner_id:string;investigation_id:string;turn_id:stri
 async function rawRows(env:DeskEnv,id:string,user:string){return (await env.DB.prepare('SELECT * FROM raw_exchanges WHERE investigation_id=? AND owner_id=? ORDER BY turn_id,provider_turn').bind(id,user).all<RawRow>()).results;}
 /** The durable ledger is written before network I/O. Chunking avoids D1's per-value size limit. */
 async function recordRaw(env:DeskEnv,raw:RawProviderExchange,record:RawRow){
- const text=JSON.stringify(raw),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(b=>b.toString(16).padStart(2,'0')).join(''),archiveKey=record.archive_key.replace(/\.json$/,`-${digest}.json`),chunks:string[]=[];for(let i=0;i<text.length;i+=64000)chunks.push(text.slice(i,i+64000));
+ const text=JSON.stringify(raw),digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))).map(b=>b.toString(16).padStart(2,'0')).join(''),archiveKey=record.archive_key.replace(/\.json$/,`-${digest}.json`),chunks:string[]=[];
+ for(let start=0;start<text.length;){
+   let end=Math.min(start+64000,text.length);
+   // D1 encodes each TEXT value separately. Keep both UTF-16 halves in one chunk.
+   const last=text.charCodeAt(end-1),next=text.charCodeAt(end);
+   if(last>=0xd800&&last<=0xdbff&&next>=0xdc00&&next<=0xdfff)end--;
+   chunks.push(text.slice(start,end));
+   start=end;
+ }
  const statements=[env.DB.prepare('INSERT INTO raw_exchanges (id,owner_id,investigation_id,turn_id,provider_turn,archive_key,status,byte_count,created_at) VALUES (?,?,?,?,?,?,?, ?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,byte_count=excluded.byte_count,archive_key=excluded.archive_key,revision=raw_exchanges.revision+1').bind(record.id,record.owner_id,record.investigation_id,record.turn_id,raw.turn,archiveKey,'pending',new TextEncoder().encode(text).length,record.created_at),env.DB.prepare('DELETE FROM raw_exchange_chunks WHERE exchange_id=?').bind(record.id),...chunks.map((chunk,i)=>env.DB.prepare('INSERT INTO raw_exchange_chunks (exchange_id,chunk_index,content) VALUES (?,?,?)').bind(record.id,i,chunk))];
  await env.DB.batch(statements);
 }
@@ -223,8 +240,22 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
    return json(publicRecord(await row(env,r.id,user)));
  }
  if(path[2]==='reviews'&&method==='PUT'){
-   const b=await body(req);if(!d.turns.some(t=>t.claims.some(c=>c.id===b.claimId))||!['supported','needs_revision','unsupported'].includes(b.verdict)||typeof b.note!=='string'||b.note.length>4000)throw new ApiError(400,'Choose an existing claim, a review verdict, and a note of at most 4,000 characters.');
-   d.reviews=d.reviews.filter(x=>x.claimId!==b.claimId);d.reviews.push({claimId:b.claimId,verdict:b.verdict,note:b.note,updatedAt:now()});d.updatedAt=now();
+   // Two 4,000-character Unicode/JSON-escaped text fields can exceed the normal mutation wire limit.
+   const b=await body(req,64000),claims=d.turns.flatMap(t=>t.claims).filter(c=>c.id===b.claimId);
+   if(claims.length!==1||!['supported','needs_revision','unsupported'].includes(b.verdict)||typeof b.note!=='string'||b.note.length>4000)throw new ApiError(400,'Choose one uniquely identified claim, a review verdict, and a note of at most 4,000 characters.');
+   if(Object.hasOwn(b,'issueTypes')&&(!Array.isArray(b.issueTypes)||b.issueTypes.length>Object.keys(REVIEW_ISSUES).length||b.issueTypes.some((x:unknown)=>typeof x!=='string'||!Object.hasOwn(REVIEW_ISSUES,x))||new Set(b.issueTypes).size!==b.issueTypes.length))throw new ApiError(400,'Choose valid, distinct review issue categories.');
+   if(Object.hasOwn(b,'correction')&&(typeof b.correction!=='string'||b.correction.length>4000))throw new ApiError(400,'Use a suggested correction of at most 4,000 characters.');
+   const previous=d.reviews.find(x=>x.claimId===b.claimId);
+   if(Object.hasOwn(b,'expectedUpdatedAt')&&b.expectedUpdatedAt!==null&&typeof b.expectedUpdatedAt!=='string')throw new ApiError(400,'Invalid saved review revision.');
+   if((previous&&(!Object.hasOwn(b,'expectedUpdatedAt')||b.expectedUpdatedAt!==(previous.updatedAt??null)))||(!previous&&b.expectedUpdatedAt!=null))throw new ApiError(409,'This finding has a newer saved review. Reload it before saving; keep your draft to reconcile the changes.');
+   // Legacy clients may omit the new optional fields, but cannot overwrite a review without its revision.
+   // Advance the token even when two saves occur in the same millisecond.
+   const previousTime=previous ? Date.parse(previous.updatedAt) : NaN;
+   const updatedAt=new Date(Math.max(Date.now(),Number.isFinite(previousTime)?previousTime+1:0)).toISOString();
+   const review={claimId:b.claimId,verdict:b.verdict,note:b.note,updatedAt,
+    ...(Object.hasOwn(b,'issueTypes')?{issueTypes:b.issueTypes}:previous?.issueTypes?{issueTypes:previous.issueTypes}:{}),
+    ...(Object.hasOwn(b,'correction')?{correction:b.correction}:previous?.correction!==undefined?{correction:previous.correction}:{})};
+   d.reviews=d.reviews.filter(x=>x.claimId!==b.claimId);d.reviews.push(review);d.updatedAt=now();
    const result=await env.DB.prepare('UPDATE investigations SET payload=?,updated_at=?,version=version+1 WHERE id=? AND owner_id=? AND version=?').bind(JSON.stringify(d),d.updatedAt,r.id,user,r.version).run();if(!result.meta.changes)throw new ApiError(409,'The investigation changed; retry saving your review.');return json(publicRecord(await row(env,r.id,user)));
  }
  if(path[2]==='export'&&method==='GET'){

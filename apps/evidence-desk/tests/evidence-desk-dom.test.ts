@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { after, afterEach, test } from 'node:test';
 import { JSDOM } from 'jsdom';
 import { act, createElement } from 'react';
+import type { Review } from '../components/ui-types';
+import type { ReviewSubmission } from '../components/claim-review';
 
 const dom = new JSDOM('<!doctype html><body></body>', {url: 'https://desk.test', pretendToBeVisual: true});
 const { window } = dom;
+window.HTMLElement.prototype.scrollIntoView = () => {}; // JSDOM has no layout engine.
 // Install the DOM before React DOM and Radix choose their effect implementations.
 Object.assign(globalThis, {window, document: window.document, IS_REACT_ACT_ENVIRONMENT: true});
 for (const key of ['Element','HTMLElement','HTMLInputElement','HTMLTextAreaElement','Event','CustomEvent',
@@ -18,6 +21,7 @@ Object.assign(globalThis, {
 });
 const { createRoot } = await import('react-dom/client');
 const { default: EvidenceDesk } = await import('../components/evidence-desk');
+const { default: ClaimReview } = await import('../components/claim-review');
 
 let width = 1600;
 const mediaListeners = new Set<() => void>();
@@ -31,10 +35,12 @@ const source = {id:'hul_fy25_results', title:'Test filing', issuer:'Test issuer'
 const saved = {id:'saved', status:'completed', title:'Completed example', sourceIds:[source.id]};
 let root: ReturnType<typeof createRoot>;
 const unexpectedRequests: string[] = [];
-async function mount(viewportWidth: number) {
+async function mount(viewportWidth: number, fixture?: (path: string, options?: RequestInit) => Response | undefined) {
   width = viewportWidth;
   globalThis.fetch = async (url, options) => {
     const path = String(url);
+    const response = fixture?.(path, options);
+    if (response) return response;
     if (!options?.method || options.method === 'GET') {
       if (path === '/api/bootstrap') return Response.json({sources:[source], investigations:[{...saved,summaryOnly:true}], capabilities:{canInvestigate:false}});
       if (path === '/api/sources/hul_fy25_results/search?q=cash') return Response.json({
@@ -204,4 +210,224 @@ test('saved investigation tabs have linked panels and support wrapping arrow, Ho
     await key(document.activeElement as HTMLElement,press);
     selected(index);
   }
+});
+
+const reviewClaim = {id:'claim-2', status:'supported', text:'Margin rose in Q4.',
+  citations:[{docId:source.id, page:8}], calculationIds:['calc-2']};
+const reviewTurn = {id:'first', question:'Which quarter does the margin describe?', status:'completed',
+  claims:[{id:'claim-1', status:'unsupported', text:'No margin breakdown.', citations:[]}, reviewClaim],
+  calculations:[{id:'calc-2', expression:'20 / 100 * 100', result:20, citations:reviewClaim.citations}]};
+// Older records can reuse calculation IDs across different turns.
+const detail = (reviews: Review[]) => ({...saved, turns:[reviewTurn, {id:'follow-up', status:'completed',
+  question:'A different quarter?', claims:[], calculations:[{id:'calc-2', expression:'999 / 100', result:9.99}]}], reviews});
+function queue(reviews: Review[]) {
+  const item = {investigationId:saved.id, investigationTitle:saved.title, turnId:reviewTurn.id,
+    investigation:saved, question:reviewTurn.question, claim:reviewClaim,
+    review:reviews.find(review => review.claimId === reviewClaim.id)};
+  return Response.json({items:[item], total:1, limit:25});
+}
+function button(label: string, parent: Pick<ParentNode, 'querySelectorAll'> = document) {
+  const candidate = Array.from(parent.querySelectorAll('button')).find(node => node.textContent === label);
+  assert.ok(candidate, label);
+  return candidate;
+}
+async function selectOption(control: HTMLSelectElement, value: string) {
+  await act(async () => { control.value = value; control.dispatchEvent(new window.Event('change',{bubbles:true})); });
+}
+async function fillArea(control: HTMLTextAreaElement, value: string) {
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')!.set!.call(control, value);
+    control.dispatchEvent(new window.Event('input', {bubbles:true}));
+  });
+}
+
+test('reviewer edits a legacy note alongside its cited page and calculation and reopens structured annotations from the queue', async () => {
+  let review: Review = {claimId:reviewClaim.id, verdict:'supported', note:'Prior reviewer note', updatedAt:'2026-12-01T00:00:00.000Z'};
+  const writes: ReviewSubmission[] = [];
+  await mount(1600, (path, options) => {
+    if (path === '/api/investigations/saved') return Response.json(detail([review]));
+    if (path === '/api/investigations/saved/reviews' && options?.method === 'PUT') {
+      const submission = JSON.parse(String(options.body)) as ReviewSubmission;
+      writes.push(submission);
+      review = {claimId:submission.claimId, verdict:submission.verdict, issueTypes:submission.issueTypes,
+        note:submission.note, correction:submission.correction, updatedAt:`2026-12-01T00:00:00.00${writes.length}Z`};
+      return Response.json(detail([review]));
+    }
+    if (path === '/api/review-queue?filter=unreviewed&offset=0') return Response.json({items:[], total:0, limit:25});
+    if (path === '/api/review-queue?filter=all&offset=0') return queue([review]);
+  });
+  await click(element('.segmented button:nth-child(2)'));
+  await click(element('.saved-card'));
+  await click(button('Edit review'));
+  const target = element('#review-claim-2');
+  assert.ok(document.activeElement === target, 'Focus should move to the selected claim (active ' + document.activeElement?.tagName + ' ' + document.activeElement?.id + ')');
+  assert.equal(element('#source-inspector').tagName, 'ASIDE');
+  assert.match(element<HTMLImageElement>('#source-inspector img').src, /pages\/8\/image$/);
+  const calc = target.querySelector<HTMLDetailsElement>('.review-calculations')!;
+  await click(calc.querySelector('summary')!);
+  assert(calc.open);
+  assert.match(calc.textContent, /20 \/ 100 \* 100/);
+  assert.doesNotMatch(calc.textContent, /999/);
+  const editor = target.querySelector('form')!;
+  const verdict = editor.querySelector('select')!;
+  const [correction, note] = editor.querySelectorAll('textarea');
+  assert.equal(note.value, 'Prior reviewer note');
+  assert.equal(verdict.value, 'supported');
+  await selectOption(verdict, 'needs_revision');
+  assert.equal(editor.querySelector('[aria-expanded]')!.getAttribute('aria-expanded'), 'true');
+  for (const label of ['Period or reporting scope', 'Calculation']) {
+    const checkbox = Array.from(editor.querySelectorAll('fieldset label')).find(node => node.textContent === label)!;
+    await click(checkbox.querySelector('input')!);
+  }
+  await fillArea(correction, 'The table reports the full year.');
+  await click(button('Save review', editor));
+  assert.match(editor.querySelector('[role=status]')!.textContent, /Review saved/);
+  assert.deepEqual(writes, [{claimId:'claim-2', verdict:'needs_revision', note:'Prior reviewer note',
+    issueTypes:['period_or_scope','calculation'], correction:'The table reports the full year.', expectedUpdatedAt:'2026-12-01T00:00:00.000Z'}]);
+  assert.match(target.querySelector('.claim-assessment')!.textContent, /Agent: Supported/);
+  await click(element('.review-queue-link'));
+  await selectOption(element('.queue-toolbar').querySelector('select')!, 'all');
+  const card = element('.review-queue .claim-card');
+  assert.match(card.textContent, /Agent: Supported/);
+  assert.match(card.textContent, /Reviewer verdict · Needs Revision/);
+  assert.match(card.textContent, /Period or reporting scope, Calculation/);
+  assert.match(card.textContent, /The table reports the full year\./);
+  assert.match(card.textContent, /Prior reviewer note/);
+  await click(button('Edit review', card));
+  const reopened = element('#review-claim-2 form');
+  assert.equal(reopened.querySelectorAll('input:checked').length, 2);
+  assert.equal(reopened.querySelector('textarea')!.value, review.correction);
+  for (const issue of reopened.querySelectorAll<HTMLInputElement>('input:checked')) await click(issue);
+  await fillArea(reopened.querySelector('textarea')!, '');
+  await click(button('Save review', reopened));
+  assert.equal(writes[1].expectedUpdatedAt, '2026-12-01T00:00:00.001Z');
+  assert.deepEqual(writes[1].issueTypes, []);
+  assert.equal(writes[1].correction, '');
+});
+
+test('a mobile queue review keeps its draft through page inspection and concurrent review conflict', async () => {
+  let review: Review | undefined;
+  const writes: ReviewSubmission[] = [];
+  await mount(720, (path, options) => {
+    if (path === '/api/review-queue?filter=unreviewed&offset=0') return queue([]);
+    if (path === '/api/investigations/saved') return Response.json(detail(review ? [review] : []));
+    if (path === '/api/investigations/saved/reviews' && options?.method === 'PUT') {
+      const submission = JSON.parse(String(options.body)) as ReviewSubmission;
+      writes.push(submission);
+      if (writes.length === 1) {
+        review = {claimId:'claim-2', verdict:'needs_revision', note:'Saved in another tab',
+          issueTypes:['citation'], correction:'See page nine.', updatedAt:'2026-12-01T10:00:00.000Z'};
+        return Response.json({error:'Stale review'}, {status:409});
+      }
+      review = {...submission, updatedAt:'2026-12-01T10:00:01.000Z'};
+      return Response.json(detail([review]));
+    }
+  });
+  await click(element('[aria-label="Open navigation"]'));
+  await click(element('.review-queue-link'));
+  await click(button('Review this finding'));
+  assert.ok(!document.querySelector('#source-inspector'), 'Reviewing a queue entry should keep the mobile editor visible');
+  const target = element('#review-claim-2');
+  assert.ok(document.activeElement === target, 'Focus should move to the selected claim (active ' + document.activeElement?.tagName + ' ' + document.activeElement?.id + ')');
+  const editor = target.querySelector('form')!;
+  const note = editor.querySelectorAll('textarea')[1];
+  await selectOption(element('.queue-toolbar').querySelector('select')!, 'unreviewed');
+  await selectOption(editor.querySelector('select')!, 'unsupported');
+  await fillArea(note, 'I could not verify the quarter.');
+  const citation = target.querySelector<HTMLButtonElement>('.citation')!;
+  await click(citation);
+  assert(element('#source-inspector[role=dialog]').contains(document.activeElement));
+  await key(document.activeElement as HTMLElement, 'Escape');
+  assert.ok(document.activeElement === citation, 'Focus should return to the citation');
+  assert.equal(note.value, 'I could not verify the quarter.');
+  await click(button('Save review', editor));
+  assert.equal(writes[0].expectedUpdatedAt, null);
+  assert.match(editor.querySelector('[role=alert]')!.textContent, /Compare the latest/);
+  assert.equal(button('Save review', editor).disabled, true);
+  await click(button('Compare saved review', editor));
+  assert.match(element('.queue-toolbar').textContent, /1 unsaved draft outside this filter/);
+  assert.match(editor.querySelector('.review-conflict')!.textContent, /Saved in another tab/);
+  assert.match(editor.querySelector('.review-conflict')!.textContent, /See page nine/);
+  assert.equal(note.value, 'I could not verify the quarter.');
+  await click(button('Keep my draft', editor));
+  await click(button('Save review', editor));
+  assert.equal(writes[1].expectedUpdatedAt, '2026-12-01T10:00:00.000Z');
+  assert.equal(writes[1].verdict, 'unsupported');
+  assert.equal(writes[1].note, 'I could not verify the quarter.');
+  assert.ok(!document.getElementById('review-claim-2'));
+  assert.match(document.body.textContent, /Review saved. This finding is outside the selected filter/);
+  await selectOption(element('.queue-toolbar').querySelector('select')!, 'all');
+  assert.match(element('#review-claim-2 .claim-assessment').textContent, /Agent: Supported/);
+});
+
+test('a clean annotation refreshes while a dirty review keeps its original version until explicitly reconciled', async () => {
+  root = createRoot(document.body.appendChild(document.createElement('div')));
+  const original: Review = {claimId:'c1', verdict:'supported', note:'First note', updatedAt:'2026-12-01T00:00:00.000Z'};
+  const second: Review = {...original, verdict:'needs_revision', note:'Checked the annual column',
+    issueTypes:['period_or_scope'], correction:'Use the quarter.', updatedAt:'2026-12-01T00:00:01.000Z'};
+  const third: Review = {...second, note:'Another reviewer edit', updatedAt:'2026-12-01T00:00:02.000Z'};
+  const writes: ReviewSubmission[] = [];
+  const callbacks = {
+    onDraftChange() {},
+    onLoadLatest: async () => third,
+    onSave: async (submission: ReviewSubmission): Promise<Review> => {
+      writes.push(submission);
+      throw Object.assign(new Error('Stale version'), {status:409});
+    },
+  };
+  async function render(saved: Review) {
+    await act(async () => root.render(createElement(ClaimReview, {...callbacks, claimId:'c1', saved})));
+  }
+  await render(original);
+  const editor = element('.review-editor');
+  const [correction, note] = editor.querySelectorAll('textarea');
+  await render(second);
+  assert.equal(editor.querySelector('select')!.value, 'needs_revision');
+  assert.equal(correction.value, 'Use the quarter.');
+  assert.equal(note.value, 'Checked the annual column');
+  assert.equal(editor.querySelectorAll('input:checked').length, 1);
+  assert.equal(button('Save review').disabled, true);
+  await fillArea(note, 'My pending assessment');
+  await render(third);
+  assert.equal(note.value, 'My pending assessment');
+  await click(button('Save review'));
+  assert.equal(writes[0].expectedUpdatedAt, second.updatedAt);
+  await click(button('Compare saved review'));
+  assert.match(element('.review-conflict').textContent, /Another reviewer edit/);
+  await click(button('Use saved review'));
+  assert.equal(note.value, third.note);
+  assert.equal(button('Save review').disabled, true);
+});
+
+test('switching investigation tabs preserves unsaved fields and excludes the inactive editor from keyboard interaction', async () => {
+  await mount(1600, path => path === '/api/investigations/saved' ? Response.json(detail([])) : undefined);
+  await click(element('.segmented button:nth-child(2)'));
+  await click(element('.saved-card'));
+  const finding = Array.from(document.querySelectorAll('article.claim-card')).find(card => card.textContent.includes(reviewClaim.text))!;
+  await click(button('Review finding', finding));
+  const panel = element('#review-claim-2').closest('[role=tabpanel]')!;
+  const editor = element('#review-claim-2 form');
+  await selectOption(editor.querySelector('select')!, 'needs_revision');
+  const issue = editor.querySelectorAll('input')[0];
+  await click(issue);
+  const [correction, note] = editor.querySelectorAll('textarea');
+  await fillArea(correction, 'Use the cited quarter.');
+  await fillArea(note, 'Check which column the agent read.');
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role=tab]'));
+  for (const tab of [tabs[1], tabs[0]]) {
+    await click(tab);
+    assert.equal(tab.getAttribute('aria-selected'), 'true');
+    assert(panel.hasAttribute('hidden'));
+    assert(panel.hasAttribute('inert'));
+    assert.ok(!panel.contains(document.activeElement));
+  }
+  await click(tabs[2]);
+  assert.ok(!panel.hasAttribute('hidden'));
+  assert.ok(!panel.hasAttribute('inert'));
+  const reopened = element('#review-claim-2 form');
+  assert.equal(reopened.querySelector('select')!.value, 'needs_revision');
+  assert.equal(reopened.querySelectorAll('input:checked').length, 1);
+  assert.deepEqual(Array.from(reopened.querySelectorAll('textarea'), area => area.value),
+    ['Use the cited quarter.', 'Check which column the agent read.']);
+  assert.equal(button('Save review', reopened).disabled, false);
 });
