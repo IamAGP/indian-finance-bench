@@ -1,0 +1,890 @@
+{
+  "checks": {
+    "d7o_apl_capacity_distribution_limits.unallocated_share": {
+      "expected": "10.0",
+      "recomputed_decimal": "10",
+      "rounded_decimal": "10.00"
+    },
+    "d7o_apl_capacity_target_status.implied_utilisation": {
+      "expected": "73.53",
+      "recomputed_decimal": "73.529411764705882352941176470588235294117647058824",
+      "rounded_decimal": "73.53"
+    },
+    "d7o_apl_capacity_target_status.utilisation_increase": {
+      "expected": "3.53",
+      "recomputed_decimal": "3.529411764705882352941176470588235294117647058824",
+      "rounded_decimal": "3.53"
+    },
+    "d7o_apl_dubai_increment_attribution.dubai_volume_share": {
+      "expected": "5.17",
+      "recomputed_decimal": "5.1668122763676043304285863786926169414437348829498",
+      "rounded_decimal": "5.17"
+    },
+    "d7o_apl_inventory_spread_bridge.adjusted_minus_q3": {
+      "expected": "122.0",
+      "recomputed_decimal": "122",
+      "rounded_decimal": "122.00"
+    },
+    "d7o_apl_inventory_spread_bridge.adjusted_spread": {
+      "expected": "4295.0",
+      "recomputed_decimal": "4295",
+      "rounded_decimal": "4295.00"
+    },
+    "d7o_apl_new_mill_sensitivity.scenario_ebitda": {
+      "expected": "500.0",
+      "recomputed_decimal": "500",
+      "rounded_decimal": "500.00"
+    },
+    "d7o_apl_new_mill_sensitivity.scenario_share": {
+      "expected": "4.17",
+      "recomputed_decimal": "4.1701417848206839032527105921601334445371142618849",
+      "rounded_decimal": "4.17"
+    },
+    "d7o_apl_volume_realisation.realisation_change": {
+      "expected": "-5.34",
+      "recomputed_decimal": "-5.3374758470807888539397628176727287888116602263770",
+      "rounded_decimal": "-5.34"
+    },
+    "d7o_apl_volume_realisation.value_added_volume_increase": {
+      "expected": "313.2",
+      "recomputed_decimal": "313.20",
+      "rounded_decimal": "313.20"
+    },
+    "d7o_iex_certificate_scope.blended_certificate_fee": {
+      "expected": "19.67",
+      "recomputed_decimal": "19.668770949720670391061452513966480446927374301676",
+      "rounded_decimal": "19.67"
+    },
+    "d7o_iex_certificate_scope.non_rec_certificate_volume": {
+      "expected": "1.0",
+      "recomputed_decimal": "1",
+      "rounded_decimal": "1.00"
+    },
+    "d7o_iex_delivery_cutoff.deferred_fees": {
+      "expected": "9.0",
+      "recomputed_decimal": "9",
+      "rounded_decimal": "9.00"
+    },
+    "d7o_iex_delivery_cutoff.recognizable_fees": {
+      "expected": "19.0",
+      "recomputed_decimal": "19",
+      "rounded_decimal": "19.00"
+    },
+    "d7o_iex_discount_drag.discount_rate_increase": {
+      "expected": "8.31",
+      "recomputed_decimal": "8.3093275618951842807344263287676271354507309554500",
+      "rounded_decimal": "8.31"
+    },
+    "d7o_iex_discount_drag.incremental_discount_drag": {
+      "expected": "252.36",
+      "recomputed_decimal": "252.36",
+      "rounded_decimal": "252.36"
+    },
+    "d7o_iex_electricity_fee_yield.fee_yield_change": {
+      "expected": "-0.24",
+      "recomputed_decimal": "-0.24376814727749626416225611630818725421867895870300",
+      "rounded_decimal": "-0.24"
+    },
+    "d7o_iex_electricity_fee_yield.fee_yield_fy24": {
+      "expected": "3.96",
+      "recomputed_decimal": "3.9628676470588235294117647058823529411764705882353",
+      "rounded_decimal": "3.96"
+    },
+    "d7o_iex_electricity_fee_yield.fee_yield_fy25": {
+      "expected": "3.95",
+      "recomputed_decimal": "3.9532074380165289256198347107438016528925619834711",
+      "rounded_decimal": "3.95"
+    },
+    "d7o_iex_margin_unit_audit.label_scale_factor": {
+      "expected": "100.0",
+      "recomputed_decimal": "100",
+      "rounded_decimal": "100.00"
+    },
+    "d7o_iex_margin_unit_audit.margin_change_bps": {
+      "expected": "138.0",
+      "recomputed_decimal": "138.00",
+      "rounded_decimal": "138.00"
+    },
+    "d7o_iex_market_growth_composition.dam_green_growth_share": {
+      "expected": "71.05",
+      "recomputed_decimal": "71.052631578947368421052631578947368421052631578947",
+      "rounded_decimal": "71.05"
+    },
+    "d7o_iex_market_growth_composition.tam_change": {
+      "expected": "-3.2",
+      "recomputed_decimal": "-3.2",
+      "rounded_decimal": "-3.20"
+    },
+    "d7o_igl_group_debt_scope.consolidated_cash_less_borrowings": {
+      "expected": "137.16",
+      "recomputed_decimal": "137.16",
+      "rounded_decimal": "137.16"
+    },
+    "d7o_igl_group_debt_scope.group_borrowing_difference": {
+      "expected": "7.46",
+      "recomputed_decimal": "7.46",
+      "rounded_decimal": "7.46"
+    },
+    "d7o_igl_household_disclosure_conflict.household_discrepancy": {
+      "expected": "63000.0",
+      "recomputed_decimal": "63000.00",
+      "rounded_decimal": "63000.00"
+    },
+    "d7o_igl_leap_year_volume_growth.annual_volume_growth": {
+      "expected": "6.37",
+      "recomputed_decimal": "6.3673824028115040833595398885383874701326321864000",
+      "rounded_decimal": "6.37"
+    },
+    "d7o_igl_leap_year_volume_growth.daily_volume_growth": {
+      "expected": "6.66",
+      "recomputed_decimal": "6.6587998888466040945468262991919172988179270691100",
+      "rounded_decimal": "6.66"
+    },
+    "d7o_igl_leap_year_volume_growth.growth_rate_difference": {
+      "expected": "0.29",
+      "recomputed_decimal": "0.2914174860351000111872864106535298286852948827100",
+      "rounded_decimal": "0.29"
+    },
+    "d7o_igl_msme_scope_residual.msme_scope_difference": {
+      "expected": "8.73",
+      "recomputed_decimal": "8.73",
+      "rounded_decimal": "8.73"
+    },
+    "d7o_igl_png_mix_rounding.png_share": {
+      "expected": "25.86",
+      "recomputed_decimal": "25.858080326254926284796410708135342150100430678448",
+      "rounded_decimal": "25.86"
+    },
+    "d7o_igl_png_mix_rounding.png_volume": {
+      "expected": "848.37",
+      "recomputed_decimal": "848.37",
+      "rounded_decimal": "848.37"
+    },
+    "d7o_igl_take_or_pay_exposure.annual_purchase_scenario": {
+      "expected": "7387.6",
+      "recomputed_decimal": "7387.60",
+      "rounded_decimal": "7387.60"
+    },
+    "d7o_igl_take_or_pay_exposure.contracted_to_daily_sales": {
+      "expected": "53.17",
+      "recomputed_decimal": "53.170189098998887652947719688542825361512791991101",
+      "rounded_decimal": "53.17"
+    },
+    "d7o_jfs_aum_stock_flow_boundary.q4_aum_increase": {
+      "expected": "5854.0",
+      "recomputed_decimal": "5854",
+      "rounded_decimal": "5854.00"
+    },
+    "d7o_jfs_aum_stock_flow_boundary.q4_share_of_h2_increase": {
+      "expected": "66.17",
+      "recomputed_decimal": "66.169322934328020798010625070645416525375833615915",
+      "rounded_decimal": "66.17"
+    },
+    "d7o_jfs_deposit_customer_scope.deposit_per_casa_proxy": {
+      "expected": "1277.06",
+      "recomputed_decimal": "1277.0562770562770562770562770562770562770562770563",
+      "rounded_decimal": "1277.06"
+    },
+    "d7o_jfs_deposit_customer_scope.proxy_growth": {
+      "expected": "10.29",
+      "recomputed_decimal": "10.291223927587563951200314836678473042109405745770",
+      "rounded_decimal": "10.29"
+    },
+    "d7o_jfs_income_growth_composition.fair_value_gain_increase": {
+      "expected": "247.0",
+      "recomputed_decimal": "247",
+      "rounded_decimal": "247.00"
+    },
+    "d7o_jfs_income_growth_composition.fair_value_share_of_growth": {
+      "expected": "110.27",
+      "recomputed_decimal": "110.26785714285714285714285714285714285714285714286",
+      "rounded_decimal": "110.27"
+    },
+    "d7o_jfs_income_growth_composition.other_income_categories_change": {
+      "expected": "-23.0",
+      "recomputed_decimal": "-23",
+      "rounded_decimal": "-23.00"
+    },
+    "d7o_jfs_payments_bank_control_cutoff.remaining_stake": {
+      "expected": "14.96",
+      "recomputed_decimal": "14.96",
+      "rounded_decimal": "14.96"
+    },
+    "d7o_route_adjusted_ebitda_direction.adjusted_ebitda": {
+      "expected": "5239.3",
+      "recomputed_decimal": "5239.3",
+      "rounded_decimal": "5239.30"
+    },
+    "d7o_route_adjusted_ebitda_direction.net_adjustment": {
+      "expected": "-38.3",
+      "recomputed_decimal": "-38.3",
+      "rounded_decimal": "-38.30"
+    },
+    "d7o_route_cash_conversion_driver.share_of_cfo_improvement": {
+      "expected": "98.92",
+      "recomputed_decimal": "98.924393274958218463867898924393274958218463867899",
+      "rounded_decimal": "98.92"
+    },
+    "d7o_route_cash_conversion_driver.working_capital_swing": {
+      "expected": "6925.4",
+      "recomputed_decimal": "6925.4",
+      "rounded_decimal": "6925.40"
+    },
+    "d7o_route_customer_concentration.rank6to10_revenue_increase": {
+      "expected": "2035.44",
+      "recomputed_decimal": "2035.44",
+      "rounded_decimal": "2035.44"
+    },
+    "d7o_route_receivables_cash_residual.balance_decline_minus_cashflow_release": {
+      "expected": "108.1",
+      "recomputed_decimal": "108.1",
+      "rounded_decimal": "108.10"
+    },
+    "d7o_route_recurring_revenue_retention.recurring_revenue_proxy": {
+      "expected": "41180.4",
+      "recomputed_decimal": "41180.4",
+      "rounded_decimal": "41180.40"
+    },
+    "d7o_route_transaction_yield.gross_profit_yield_change": {
+      "expected": "-10.75",
+      "recomputed_decimal": "-10.745541500916283019711259106959281276538685022125",
+      "rounded_decimal": "-10.75"
+    },
+    "d7o_route_transaction_yield.revenue_per_thousand_fy24": {
+      "expected": "319.31",
+      "recomputed_decimal": "319.30952380952380952380952380952380952380952380952",
+      "rounded_decimal": "319.31"
+    },
+    "d7o_route_transaction_yield.revenue_per_thousand_fy25": {
+      "expected": "293.31",
+      "recomputed_decimal": "293.30769230769230769230769230769230769230769230769",
+      "rounded_decimal": "293.31"
+    },
+    "d7o_shakti_cash_profit_conversion.cash_profit_cfo_gap": {
+      "expected": "4079.0",
+      "recomputed_decimal": "4079",
+      "rounded_decimal": "4079.00"
+    },
+    "d7o_shakti_cash_profit_conversion.cash_profit_conversion": {
+      "expected": "4.79",
+      "recomputed_decimal": "4.7852474323062558356676003734827264239028944911298",
+      "rounded_decimal": "4.79"
+    },
+    "d7o_shakti_cash_profit_conversion.working_capital_and_tax_absorption": {
+      "expected": "5987.0",
+      "recomputed_decimal": "5987",
+      "rounded_decimal": "5987.00"
+    },
+    "d7o_shakti_dcr_cost_exposure.lower_total_cost_increase": {
+      "expected": "8.0",
+      "recomputed_decimal": "8",
+      "rounded_decimal": "8.00"
+    },
+    "d7o_shakti_dcr_cost_exposure.upper_total_cost_increase": {
+      "expected": "10.0",
+      "recomputed_decimal": "10",
+      "rounded_decimal": "10.00"
+    },
+    "d7o_shakti_domestic_growth_contribution.domestic_growth_contribution": {
+      "expected": "86.84",
+      "recomputed_decimal": "86.844172850283718900043649061545176778699257965954",
+      "rounded_decimal": "86.84"
+    },
+    "d7o_shakti_domestic_growth_contribution.domestic_revenue_increase": {
+      "expected": "9948.0",
+      "recomputed_decimal": "9948",
+      "rounded_decimal": "9948.00"
+    },
+    "d7o_shakti_integrated_capacity_constraint.maximum_bundles": {
+      "expected": "100000.0",
+      "recomputed_decimal": "100000",
+      "rounded_decimal": "100000.00"
+    },
+    "d7o_shakti_integrated_capacity_constraint.pump_capacity_utilised": {
+      "expected": "20.0",
+      "recomputed_decimal": "20.0",
+      "rounded_decimal": "20.00"
+    },
+    "d7o_shakti_state_order_concentration.maharashtra_order_share": {
+      "expected": "51.8",
+      "recomputed_decimal": "51.801039526169466940650308231596760546355614650066",
+      "rounded_decimal": "51.80"
+    },
+    "d7o_shakti_state_order_concentration.maharashtra_order_value": {
+      "expected": "8571.0",
+      "recomputed_decimal": "8571",
+      "rounded_decimal": "8571.00"
+    },
+    "d7o_shakti_tax_inclusive_backlog_cover.headline_orderbook_revenue_ratio": {
+      "expected": "0.66",
+      "recomputed_decimal": "0.65757888880057229155075113266036086161672363087195",
+      "rounded_decimal": "0.66"
+    },
+    "d7o_usha_nested_value_added_share.selected_industry_share": {
+      "expected": "54.0",
+      "recomputed_decimal": "54",
+      "rounded_decimal": "54.00"
+    },
+    "d7o_usha_nested_value_added_share.value_added_wire_rope_share": {
+      "expected": "50.4",
+      "recomputed_decimal": "50.4",
+      "rounded_decimal": "50.40"
+    },
+    "d7o_usha_other_income_ebitda_bridge.operating_ebitda_change": {
+      "expected": "-9.4",
+      "recomputed_decimal": "-9.4",
+      "rounded_decimal": "-9.40"
+    },
+    "d7o_usha_other_income_ebitda_bridge.other_income_change": {
+      "expected": "10.5",
+      "recomputed_decimal": "10.5",
+      "rounded_decimal": "10.50"
+    },
+    "d7o_usha_other_income_ebitda_bridge.total_ebitda_change": {
+      "expected": "1.1",
+      "recomputed_decimal": "1.1",
+      "rounded_decimal": "1.10"
+    },
+    "d7o_usha_per_tonne_reconciliation_limits.proxy_minus_operating_ebitda": {
+      "expected": "0.76",
+      "recomputed_decimal": "0.7602",
+      "rounded_decimal": "0.76"
+    },
+    "d7o_usha_per_tonne_reconciliation_limits.volume_times_spread_proxy": {
+      "expected": "145.36",
+      "recomputed_decimal": "145.3602",
+      "rounded_decimal": "145.36"
+    },
+    "d7o_usha_steel_cost_profit_attribution.ebitda_per_tonne_change": {
+      "expected": "-12.65",
+      "recomputed_decimal": "-12.645580483020718401373053818805933554002697070001",
+      "rounded_decimal": "-12.65"
+    },
+    "d7o_usha_steel_cost_profit_attribution.steel_price_change": {
+      "expected": "3.28",
+      "recomputed_decimal": "3.2843411091634080095544468630208233005220272378800",
+      "rounded_decimal": "3.28"
+    },
+    "d7o_wabag_contract_revenue_timing.two_contract_concentration": {
+      "expected": "31.92",
+      "recomputed_decimal": "31.924829978291692366846367663433116784286709869670",
+      "rounded_decimal": "31.92"
+    },
+    "d7o_wabag_framework_backlog_boundary.backlog_excluding_framework": {
+      "expected": "124837.0",
+      "recomputed_decimal": "124837",
+      "rounded_decimal": "124837.00"
+    },
+    "d7o_wabag_framework_backlog_boundary.revenue_cover": {
+      "expected": "3.81",
+      "recomputed_decimal": "3.8106532356532356532356532356532356532356532356532",
+      "rounded_decimal": "3.81"
+    },
+    "d7o_wabag_geographic_pipeline_drivers.india_backlog_increase": {
+      "expected": "8472.0",
+      "recomputed_decimal": "8472",
+      "rounded_decimal": "8472.00"
+    },
+    "d7o_wabag_geographic_pipeline_drivers.outside_growth_share": {
+      "expected": "61.54",
+      "recomputed_decimal": "61.536366112775810405883955325524380277853445927540",
+      "rounded_decimal": "61.54"
+    },
+    "d7o_wabag_geographic_pipeline_drivers.outside_india_backlog_increase": {
+      "expected": "13554.0",
+      "recomputed_decimal": "13554",
+      "rounded_decimal": "13554.00"
+    },
+    "d7o_wabag_industrial_om_pipeline.industrial_backlog_growth_share": {
+      "expected": "92.59",
+      "recomputed_decimal": "92.591750937393478013862061129417111691853198500170",
+      "rounded_decimal": "92.59"
+    },
+    "d7o_wabag_industrial_om_pipeline.industrial_revenue_share": {
+      "expected": "13.14",
+      "recomputed_decimal": "13.140758056436800801469360494239438971447654032393",
+      "rounded_decimal": "13.14"
+    },
+    "d7o_wabag_om_mix_target.required_om_growth": {
+      "expected": "11.75",
+      "recomputed_decimal": "11.750709634329604274503255969277007847720821506090",
+      "rounded_decimal": "11.75"
+    },
+    "d7o_wabag_om_mix_target.required_om_revenue": {
+      "expected": "6692.75",
+      "recomputed_decimal": "6692.75",
+      "rounded_decimal": "6692.75"
+    },
+    "d7o_wabag_orderbook_bridge_residual.unexplained_bridge_adjustment": {
+      "expected": "-1975.0",
+      "recomputed_decimal": "-1975",
+      "rounded_decimal": "-1975.00"
+    },
+    "d7o_wel_customer_revenue_boundary.excluded_amount": {
+      "expected": "880.81",
+      "recomputed_decimal": "880.81",
+      "rounded_decimal": "880.81"
+    },
+    "d7o_wel_customer_revenue_boundary.excluded_share": {
+      "expected": "8.35",
+      "recomputed_decimal": "8.3527973682538508443266012902687411866565387303475",
+      "rounded_decimal": "8.35"
+    },
+    "d7o_wel_export_scope_residual.outside_india_scope_difference": {
+      "expected": "653.7",
+      "recomputed_decimal": "653.70",
+      "rounded_decimal": "653.70"
+    },
+    "d7o_wel_export_scope_residual.remaining_residual": {
+      "expected": "3.56",
+      "recomputed_decimal": "3.56",
+      "rounded_decimal": "3.56"
+    },
+    "d7o_wel_flooring_capacity_denominator.effective_utilisation": {
+      "expected": "58.89",
+      "recomputed_decimal": "58.888888888888888888888888888888888888888888888889",
+      "rounded_decimal": "58.89"
+    },
+    "d7o_wel_flooring_capacity_denominator.extra_output": {
+      "expected": "2.0",
+      "recomputed_decimal": "2.0",
+      "rounded_decimal": "2.00"
+    },
+    "d7o_wel_flooring_capacity_denominator.installed_utilisation": {
+      "expected": "39.26",
+      "recomputed_decimal": "39.259259259259259259259259259259259259259259259259",
+      "rounded_decimal": "39.26"
+    },
+    "d7o_wel_flooring_profit_bridge.flooring_pbt": {
+      "expected": "-39.69",
+      "recomputed_decimal": "-39.69",
+      "rounded_decimal": "-39.69"
+    },
+    "d7o_wel_flooring_profit_bridge.loss_increase": {
+      "expected": "18.32",
+      "recomputed_decimal": "18.32",
+      "rounded_decimal": "18.32"
+    },
+    "d7o_wel_linen_capacity_tradeoff.bath_growth": {
+      "expected": "3.75",
+      "recomputed_decimal": "3.7472917708293270771636988320962014281501993513100",
+      "rounded_decimal": "3.75"
+    },
+    "d7o_wel_linen_capacity_tradeoff.bed_growth": {
+      "expected": "14.63",
+      "recomputed_decimal": "14.630872483221476510067114093959731543624161073830",
+      "rounded_decimal": "14.63"
+    },
+    "d7o_wel_linen_capacity_tradeoff.utilisation_gap_change": {
+      "expected": "-7.0",
+      "recomputed_decimal": "-7",
+      "rounded_decimal": "-7.00"
+    },
+    "d7o_wel_ohio_ramp_utilisation.annual_nameplate_ratio": {
+      "expected": "5.19",
+      "recomputed_decimal": "5.1851851851851851851851851851851851851851851851852",
+      "rounded_decimal": "5.19"
+    },
+    "d7t_001.cash_settlement": {
+      "expected": "21496.0",
+      "recomputed_decimal": "21496",
+      "rounded_decimal": "21496.00"
+    },
+    "d7t_001.cash_share_percent": {
+      "expected": "55.41",
+      "recomputed_decimal": "55.406345851483362115627496971415315617186895894012",
+      "rounded_decimal": "55.41"
+    },
+    "d7t_001.noncash_release": {
+      "expected": "17301.0",
+      "recomputed_decimal": "17301",
+      "rounded_decimal": "17301.00"
+    },
+    "d7t_002.profit_restatement_delta": {
+      "expected": "719.0",
+      "recomputed_decimal": "719",
+      "rounded_decimal": "719.00"
+    },
+    "d7t_002.tax_restatement_delta": {
+      "expected": "319.0",
+      "recomputed_decimal": "319",
+      "rounded_decimal": "319.00"
+    },
+    "d7t_003.combined_goodwill": {
+      "expected": "18767.0",
+      "recomputed_decimal": "18767",
+      "rounded_decimal": "18767.00"
+    },
+    "d7t_003.combined_net_consideration": {
+      "expected": "22395.0",
+      "recomputed_decimal": "22395",
+      "rounded_decimal": "22395.00"
+    },
+    "d7t_004.goodwill_allocated_to_biz_india": {
+      "expected": "1032.0",
+      "recomputed_decimal": "1032",
+      "rounded_decimal": "1032.00"
+    },
+    "d7t_004.terminal_growth_percent": {
+      "expected": "2.0",
+      "recomputed_decimal": "2",
+      "rounded_decimal": "2.00"
+    },
+    "d7t_005.north_america_release": {
+      "expected": "17301.0",
+      "recomputed_decimal": "17301",
+      "rounded_decimal": "17301.00"
+    },
+    "d7t_006.cash_paid_per_rollforward": {
+      "expected": "0.0",
+      "recomputed_decimal": "0",
+      "rounded_decimal": "0.00"
+    },
+    "d7t_006.release_exceeds_opening": {
+      "expected": "2.27",
+      "recomputed_decimal": "2.27",
+      "rounded_decimal": "2.27"
+    },
+    "d7t_007.agreed_consideration_inr": {
+      "expected": "125.02",
+      "recomputed_decimal": "125.02",
+      "rounded_decimal": "125.02"
+    },
+    "d7t_007.years_to_pay": {
+      "expected": "3.0",
+      "recomputed_decimal": "3",
+      "rounded_decimal": "3.00"
+    },
+    "d7t_008.consolidation_to_completion_days": {
+      "expected": "30.0",
+      "recomputed_decimal": "30",
+      "rounded_decimal": "30.00"
+    },
+    "d7t_009.reported_paid_to_date": {
+      "expected": "783.93",
+      "recomputed_decimal": "783.93",
+      "rounded_decimal": "783.93"
+    },
+    "d7t_009.retained_liability": {
+      "expected": "425.36",
+      "recomputed_decimal": "425.36",
+      "rounded_decimal": "425.36"
+    },
+    "d7t_010.growth_minus_discount_pp": {
+      "expected": "8.3",
+      "recomputed_decimal": "8.30",
+      "rounded_decimal": "8.30"
+    },
+    "d7t_011.net_proceeds_proxy": {
+      "expected": "5883.78",
+      "recomputed_decimal": "5883.78",
+      "rounded_decimal": "5883.78"
+    },
+    "d7t_012.goodwill_increase": {
+      "expected": "43.97",
+      "recomputed_decimal": "43.97",
+      "rounded_decimal": "43.97"
+    },
+    "d7t_012.unexplained_residual": {
+      "expected": "0.0",
+      "recomputed_decimal": "0.00",
+      "rounded_decimal": "0.00"
+    },
+    "d7t_013.net_decline": {
+      "expected": "233.7",
+      "recomputed_decimal": "233.70",
+      "rounded_decimal": "233.70"
+    },
+    "d7t_013.reconstructed_closing_net": {
+      "expected": "1434.12",
+      "recomputed_decimal": "1434.12",
+      "rounded_decimal": "1434.12"
+    },
+    "d7t_015.martech_goodwill_share_percent": {
+      "expected": "93.88",
+      "recomputed_decimal": "93.882782868691342986074582652750477561529304282827",
+      "rounded_decimal": "93.88"
+    },
+    "d7t_016.equity_component": {
+      "expected": "99.28",
+      "recomputed_decimal": "99.28",
+      "rounded_decimal": "99.28"
+    },
+    "d7t_016.total_liability_increase": {
+      "expected": "134.85",
+      "recomputed_decimal": "134.85",
+      "rounded_decimal": "134.85"
+    },
+    "d7t_017.goodwill": {
+      "expected": "2448.82",
+      "recomputed_decimal": "2448.82",
+      "rounded_decimal": "2448.82"
+    },
+    "d7t_017.identifiable_intangibles": {
+      "expected": "1325.0",
+      "recomputed_decimal": "1325.00",
+      "rounded_decimal": "1325.00"
+    },
+    "d7t_018.proforma_minus_actual_profit": {
+      "expected": "-29.45",
+      "recomputed_decimal": "-29.45",
+      "rounded_decimal": "-29.45"
+    },
+    "d7t_018.proforma_minus_actual_revenue": {
+      "expected": "150.72",
+      "recomputed_decimal": "150.72",
+      "rounded_decimal": "150.72"
+    },
+    "d7t_019.liability_increase_percent": {
+      "expected": "24.88",
+      "recomputed_decimal": "24.880073800738007380073800738007380073800738007380",
+      "rounded_decimal": "24.88"
+    },
+    "d7t_020.note_minus_cashflow_payment": {
+      "expected": "3.01",
+      "recomputed_decimal": "3.01",
+      "rounded_decimal": "3.01"
+    },
+    "d7t_021.disposal_gain": {
+      "expected": "35776.97",
+      "recomputed_decimal": "35776.97",
+      "rounded_decimal": "35776.97"
+    },
+    "d7t_021.simple_cash_less_net_assets": {
+      "expected": "31930.58",
+      "recomputed_decimal": "31930.58",
+      "rounded_decimal": "31930.58"
+    },
+    "d7t_022.days_between_transfers": {
+      "expected": "6.0",
+      "recomputed_decimal": "6",
+      "rounded_decimal": "6.00"
+    },
+    "d7t_022.first_tranche_percent": {
+      "expected": "55.0",
+      "recomputed_decimal": "55",
+      "rounded_decimal": "55.00"
+    },
+    "d7t_023.fy24_discontinued_eps": {
+      "expected": "14.08",
+      "recomputed_decimal": "14.081120619728076396756170920127064634813071536082",
+      "rounded_decimal": "14.08"
+    },
+    "d7t_023.total_change_minus_continuing_change": {
+      "expected": "-14.08",
+      "recomputed_decimal": "-14.08",
+      "rounded_decimal": "-14.08"
+    },
+    "d7t_024.headline_minus_net_cash": {
+      "expected": "2018.91",
+      "recomputed_decimal": "2018.91",
+      "rounded_decimal": "2018.91"
+    },
+    "d7t_025.mechanical_sum": {
+      "expected": "14444.7",
+      "recomputed_decimal": "14444.70",
+      "rounded_decimal": "14444.70"
+    },
+    "d7t_026.carrying_increase": {
+      "expected": "107.79",
+      "recomputed_decimal": "107.79",
+      "rounded_decimal": "107.79"
+    },
+    "d7t_026.reported_new_investment": {
+      "expected": "100.0",
+      "recomputed_decimal": "100.00",
+      "rounded_decimal": "100.00"
+    },
+    "d7t_026.residual_after_current_share_of_profit": {
+      "expected": "-0.08",
+      "recomputed_decimal": "-0.08",
+      "rounded_decimal": "-0.08"
+    },
+    "d7t_027.fitwel_nci_percent": {
+      "expected": "30.0",
+      "recomputed_decimal": "30",
+      "rounded_decimal": "30.00"
+    },
+    "d7t_027.mmrfic_stake_change_pp": {
+      "expected": "8.23",
+      "recomputed_decimal": "8.23",
+      "rounded_decimal": "8.23"
+    },
+    "d7t_028.disclosed_cost_after_further_investment": {
+      "expected": "400.0",
+      "recomputed_decimal": "400",
+      "rounded_decimal": "400.00"
+    },
+    "d7t_029.flow_difference": {
+      "expected": "0.42",
+      "recomputed_decimal": "0.42",
+      "rounded_decimal": "0.42"
+    },
+    "d7t_030.arithmetic_complement_percent": {
+      "expected": "75.0",
+      "recomputed_decimal": "75.00",
+      "rounded_decimal": "75.00"
+    },
+    "d7t_030.closing_creditor_share_percent": {
+      "expected": "25.0",
+      "recomputed_decimal": "25.00",
+      "rounded_decimal": "25.00"
+    },
+    "d7t_031.deferred_consideration_share_percent": {
+      "expected": "24.07",
+      "recomputed_decimal": "24.069302863970725514357193532728426869795750718793",
+      "rounded_decimal": "24.07"
+    },
+    "d7t_031.net_cash_inflow": {
+      "expected": "40.85",
+      "recomputed_decimal": "40.85",
+      "rounded_decimal": "40.85"
+    },
+    "d7t_032.intercompany_buyback_consideration": {
+      "expected": "8.5",
+      "recomputed_decimal": "8.50",
+      "rounded_decimal": "8.50"
+    },
+    "d7t_033.isolated_sensitivity_sum": {
+      "expected": "276.0",
+      "recomputed_decimal": "276",
+      "rounded_decimal": "276.00"
+    },
+    "d7t_034.march_ownership_percent": {
+      "expected": "61.5",
+      "recomputed_decimal": "61.5",
+      "rounded_decimal": "61.50"
+    },
+    "d7t_034.remaining_stake_percent": {
+      "expected": "38.5",
+      "recomputed_decimal": "38.5",
+      "rounded_decimal": "38.50"
+    },
+    "d7t_035.proportional_price_proxy": {
+      "expected": "25.16",
+      "recomputed_decimal": "25.160",
+      "rounded_decimal": "25.16"
+    },
+    "d7t_036.cash_fraction_percent": {
+      "expected": "31.37",
+      "recomputed_decimal": "31.372549019607843137254901960784313725490196078431",
+      "rounded_decimal": "31.37"
+    },
+    "d7t_036.debt_instrument_fraction_percent": {
+      "expected": "68.63",
+      "recomputed_decimal": "68.627450980392156862745098039215686274509803921569",
+      "rounded_decimal": "68.63"
+    },
+    "d7t_037.profit_after_tax_revision": {
+      "expected": "0.07",
+      "recomputed_decimal": "0.07",
+      "rounded_decimal": "0.07"
+    },
+    "d7t_037.total_assets_revision": {
+      "expected": "-8.38",
+      "recomputed_decimal": "-8.38",
+      "rounded_decimal": "-8.38"
+    },
+    "d7t_038.goodwill_using_ppa": {
+      "expected": "3.34",
+      "recomputed_decimal": "3.34",
+      "rounded_decimal": "3.34"
+    },
+    "d7t_038.narrative_minus_ppa_consideration": {
+      "expected": "3294.0",
+      "recomputed_decimal": "3294.00",
+      "rounded_decimal": "3294.00"
+    },
+    "d7t_039.reported_revenue_increase": {
+      "expected": "884.49",
+      "recomputed_decimal": "884.49",
+      "rounded_decimal": "884.49"
+    },
+    "d7t_041.acquisition_cost_expensed": {
+      "expected": "39.04",
+      "recomputed_decimal": "39.04",
+      "rounded_decimal": "39.04"
+    },
+    "d7t_041.combined_goodwill_including_niche": {
+      "expected": "52.43",
+      "recomputed_decimal": "52.43",
+      "rounded_decimal": "52.43"
+    },
+    "d7t_042.current_cash_payment": {
+      "expected": "27.2",
+      "recomputed_decimal": "27.20",
+      "rounded_decimal": "27.20"
+    },
+    "d7t_042.total_cost_of_converted_shares": {
+      "expected": "36.27",
+      "recomputed_decimal": "36.27",
+      "rounded_decimal": "36.27"
+    },
+    "d7t_043.gross_preference_investment": {
+      "expected": "130.0",
+      "recomputed_decimal": "130.00",
+      "rounded_decimal": "130.00"
+    },
+    "d7t_043.krebs_equity_percent": {
+      "expected": "49.65",
+      "recomputed_decimal": "49.65",
+      "rounded_decimal": "49.65"
+    },
+    "d7t_044.carrying_value_discrepancy": {
+      "expected": "21.1",
+      "recomputed_decimal": "21.10",
+      "rounded_decimal": "21.10"
+    },
+    "d7t_044.directly_reported_pre_impairment_carrying_amount": {
+      "expected": "344.05",
+      "recomputed_decimal": "344.05",
+      "rounded_decimal": "344.05"
+    },
+    "d7t_044.mechanical_consideration_plus_impairment": {
+      "expected": "365.15",
+      "recomputed_decimal": "365.15",
+      "rounded_decimal": "365.15"
+    },
+    "d7t_045.midpoint_of_disclosed_closure_range": {
+      "expected": "3.5",
+      "recomputed_decimal": "3.50",
+      "rounded_decimal": "3.50"
+    },
+    "d7t_045.range_width": {
+      "expected": "1.0",
+      "recomputed_decimal": "1.00",
+      "rounded_decimal": "1.00"
+    },
+    "d7t_046.goodwill": {
+      "expected": "113.45",
+      "recomputed_decimal": "113.44872",
+      "rounded_decimal": "113.45"
+    },
+    "d7t_046.group_net_assets": {
+      "expected": "205.93",
+      "recomputed_decimal": "205.93128",
+      "rounded_decimal": "205.93"
+    },
+    "d7t_048.proforma_minus_postacquisition_pbt": {
+      "expected": "-1.82",
+      "recomputed_decimal": "-1.82",
+      "rounded_decimal": "-1.82"
+    },
+    "d7t_048.proforma_minus_postacquisition_revenue": {
+      "expected": "27.44",
+      "recomputed_decimal": "27.44",
+      "rounded_decimal": "27.44"
+    },
+    "d7t_049.hypothetical_goodwill_if_added": {
+      "expected": "114.09",
+      "recomputed_decimal": "114.09",
+      "rounded_decimal": "114.09"
+    },
+    "d7t_050.announced_consideration_usd": {
+      "expected": "36.0",
+      "recomputed_decimal": "36",
+      "rounded_decimal": "36.00"
+    }
+  },
+  "meaning": "Recomputed authored expressions; not independent source entailment."
+}

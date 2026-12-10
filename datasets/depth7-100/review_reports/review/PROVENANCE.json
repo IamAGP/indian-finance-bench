@@ -1,0 +1,900 @@
+{
+  "answer_checks": 277,
+  "authorship": "AI-authored; independently AI source-reviewed; maintainer accepted. Not human expert certification.",
+  "dataset_version": "depth7-20261210",
+  "evidence_dependency_annotations_retained_privately": 50,
+  "export_correction": "Private repository-relative source-review seal paths replaced with abstract artifact roles; hashes retained. Authored task, key and source records unchanged.",
+  "held_out": false,
+  "human_expert_reviewed": false,
+  "input_hashes": {
+    "operating/FINAL_ACCEPTANCE.json": "4ec364435710081fbd23e67b188e096ea0c3219d87509ceea47640eb1501a4cf",
+    "operating/original/FREEZE.json": "4945d0271acf744eb22dd007938524cfbdc0376f88579bb8298dcaa183298932",
+    "operating/private/evidence-dependencies.json": "8e31dd71df909aa717c2163191f25ab38d636e3421ee9215bf0400114a9eecbe",
+    "operating/private_key.jsonl": "fa446562e509cbf73a37d94e23af765c2c14950b30a50230e8742e58a255df27",
+    "operating/public/FREEZE.json": "32cdb677246ccc491c8b278c78836ab4d79c86343b5d886cfe10775044ca7ab0",
+    "transactions/FINAL_ACCEPTANCE.json": "1b68b7b25c41ad70a4978e45c5804306e8b16f33c57cffe6c0b1035fd11c1c62",
+    "transactions/original/FREEZE.json": "6ed808c2f12c1d28363bcde014a566def1ac6e018db618972a0ebebfeeb027ba",
+    "transactions/private_key.jsonl": "50f7e55326d1e69698e5d2af598fe044e7472cc2e6fd7b9d8f258fe5b90aef51",
+    "transactions/public/FREEZE.json": "764bd2fe9abbba1edc420755fdcb7c9c82501c36673db84a85714aff3d927e7f"
+  },
+  "lanes": [
+    {
+      "acceptance_sha256": "4ec364435710081fbd23e67b188e096ea0c3219d87509ceea47640eb1501a4cf",
+      "adjudication": "Original APL capacity sufficiency claim accepted as CONTRADICTED after literal-claim review. Original blind answer remains unchanged. Dubai reference fixed using source-derived upper bound. Revised underlying-fact wording resolves JFS scope ambiguity.",
+      "blind_provenance": null,
+      "candidate_gold_sha256": "fa446562e509cbf73a37d94e23af765c2c14950b30a50230e8742e58a255df27",
+      "candidate_public_freeze_sha256": "32cdb677246ccc491c8b278c78836ab4d79c86343b5d886cfe10775044ca7ab0",
+      "counts": {
+        "accept": 50,
+        "hold": 0,
+        "revise": 0
+      },
+      "independent_original_solve": {
+        "artifact_role": "original_source_solve_seal",
+        "author_key_access_before_seal": false,
+        "fields": 147,
+        "seal_sha256": "ac2dd549eda649cd0df11c56a680d1aae0e6d3afcf09a6e7a9d8b894a6205775",
+        "tasks": 50
+      },
+      "lane": "operating",
+      "limits": [
+        "All50 tasks use one source report; multiple pages do not establish multi-document reasoning.",
+        "19 raw-page visual tasks require original-page inspection by protocol; text impossibility not established.",
+        "Repeated verdict/share/residual/scope formats do not represent50 independent capabilities.",
+        "Contains simpler concentration and prescribed capacity-minimum calibration tasks alongside deeper source reconciliation.",
+        "Source PDF redistribution rights unestablished; source originals and full text remain private.",
+        "Quote locators preserve exact extracted text and can interleave adjacent columns; original PDF layout governs interpretation."
+      ],
+      "original_freeze_sha256": "4945d0271acf744eb22dd007938524cfbdc0376f88579bb8298dcaa183298932",
+      "reviewed_at": "2026-12-10T07:15:32.849566+00:00",
+      "stage": "candidate_v2 targeted source re-solve and final schema checks complete",
+      "targeted_revised_solve": {
+        "artifact_role": "targeted_revised_source_solve_seal",
+        "fields": 35,
+        "revised_key_access_before_seal": false,
+        "seal_sha256": "35da8224d517ad5247debc2326a1078740d1880c68957b61182757d62d2fb335",
+        "tasks": 14
+      },
+      "tasks": [
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_apl_volume_realisation",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_apl_inventory_spread_bridge",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_apl_capacity_distribution_limits",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_apl_capacity_target_status",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_apl_dubai_increment_attribution",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_apl_new_mill_sensitivity",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_route_transaction_yield",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_route_adjusted_ebitda_direction",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_route_cash_conversion_driver",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_route_recurring_revenue_retention",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_route_customer_concentration",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_route_receivables_cash_residual",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_iex_market_growth_composition",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_iex_electricity_fee_yield",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_iex_discount_drag",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_iex_delivery_cutoff",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_iex_margin_unit_audit",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_iex_certificate_scope",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wel_flooring_capacity_denominator",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wel_linen_capacity_tradeoff",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_wel_customer_revenue_boundary",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wel_flooring_profit_bridge",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wel_export_scope_residual",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_wel_ohio_ramp_utilisation",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_igl_leap_year_volume_growth",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_igl_png_mix_rounding",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_igl_take_or_pay_exposure",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_igl_group_debt_scope",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_igl_household_disclosure_conflict",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_igl_msme_scope_residual",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wabag_framework_backlog_boundary",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_wabag_orderbook_bridge_residual",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wabag_industrial_om_pipeline",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wabag_geographic_pipeline_drivers",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wabag_om_mix_target",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_wabag_contract_revenue_timing",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_shakti_state_order_concentration",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_shakti_integrated_capacity_constraint",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_shakti_domestic_growth_contribution",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_shakti_cash_profit_conversion",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_shakti_tax_inclusive_backlog_cover",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_shakti_dcr_cost_exposure",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_jfs_aum_stock_flow_boundary",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_jfs_deposit_customer_scope",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_jfs_income_growth_composition",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_jfs_payments_bank_control_cutoff",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_usha_nested_value_added_share",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_usha_other_income_ebitda_bridge",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "revise",
+          "resolution": "Targeted revised prompt/evidence source solve sealed and matched final key.",
+          "task_id": "d7o_usha_per_tonne_reconciliation_limits",
+          "verdict": "accept"
+        },
+        {
+          "human_expert_review_pending": true,
+          "multi_document_required": false,
+          "previous_disposition": "accept",
+          "resolution": "Original independently solved values, adjudicated claim and supporting evidence accepted.",
+          "task_id": "d7o_usha_steel_cost_profit_attribution",
+          "verdict": "accept"
+        }
+      ]
+    },
+    {
+      "acceptance_sha256": "1b68b7b25c41ad70a4978e45c5804306e8b16f33c57cffe6c0b1035fd11c1c62",
+      "adjudication": null,
+      "blind_provenance": "Original50-task solve sealed before original key access; revised3-task solve sealed before revised key access. The targeted solve is not falsely represented as a new full blind run.",
+      "candidate_gold_sha256": "50f7e55326d1e69698e5d2af598fe044e7472cc2e6fd7b9d8f258fe5b90aef51",
+      "candidate_public_freeze_sha256": "764bd2fe9abbba1edc420755fdcb7c9c82501c36673db84a85714aff3d927e7f",
+      "counts": {
+        "accept": 50,
+        "hold": 0,
+        "revise": 0
+      },
+      "independent_original_solve": null,
+      "lane": "transactions",
+      "limits": [
+        "All50 tasks use one source report each.",
+        "Four tasks are thinner calibration cases; the lane is not50 novel reasoning mechanisms.",
+        "Arithmetic and source matching do not substitute for human financial-expert review.",
+        "Source PDF redistribution rights remain unestablished."
+      ],
+      "original_freeze_sha256": "6ed808c2f12c1d28363bcde014a566def1ac6e018db618972a0ebebfeeb027ba",
+      "reviewed_at": "2026-12-10T07:08:30.412248+00:00",
+      "stage": "candidate_v2 targeted source re-solve complete",
+      "targeted_revised_solve": null,
+      "tasks": [
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_001",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_002",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_003",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_004",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_005",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_006",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "calibration_thin",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_007",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "calibration_thin",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Revised public prompt freshly source-solved and matched updated key.",
+          "task_id": "d7t_008",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_009",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_010",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_011",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_012",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_013",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_014",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_015",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_016",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_017",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_018",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_019",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_020",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_021",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_022",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_023",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_024",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_025",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_026",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_027",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_028",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_029",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_030",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_031",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_032",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_033",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_034",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_035",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_036",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_037",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_038",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Revised public prompt freshly source-solved and matched updated key.",
+          "task_id": "d7t_039",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_040",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_041",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_042",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_043",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "hold",
+          "resolution": "Source-conflict rewritten with separately identified reported and mechanical values; fresh source solve passed.",
+          "task_id": "d7t_044",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_045",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_046",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "calibration_thin",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_047",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "revise",
+          "resolution": "Additional sufficient evidence routes present and checked.",
+          "task_id": "d7t_048",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "calibration_thin",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_049",
+          "verdict": "accept"
+        },
+        {
+          "depth_label": "transaction_accounting_slice",
+          "human_expert_review_pending": true,
+          "previous_disposition": "accept",
+          "resolution": "Original independently sealed solution matches source and key; no required correction.",
+          "task_id": "d7t_050",
+          "verdict": "accept"
+        }
+      ]
+    }
+  ],
+  "model_evaluation_performed": false,
+  "no_calibrated_semantic_judge": true,
+  "numeric_derivations_recomputed": 177,
+  "packaging_normalizations": [],
+  "physical_pages": 4558,
+  "public_dev": true,
+  "public_export_revision": "1.0.1",
+  "source_bytes_copied": false,
+  "sources": 19,
+  "tasks": 100,
+  "text_tasks": 81,
+  "visual_tasks": 19
+}

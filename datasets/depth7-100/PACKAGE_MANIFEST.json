@@ -1,0 +1,30 @@
+{
+  "dataset_license": "CC-BY-4.0 (owned task and annotation content only; third-party source materials excluded)",
+  "dataset_version": "depth7-20261210-public-v1.0.1",
+  "evidence_quotes_removed": true,
+  "files": {
+    "FETCH_SOURCES.md": "63384896d7efc394bcd9f4b11867c00a95cbffb68d690ea6ee3ce1a2b1159e2a",
+    "PUBLIC_RELEASE.json": "613ee9fd744c0a0e4847a6962d7bd93953000d9da844275bbfc7004cf782d704",
+    "README.md": "53fea97acbdec2bb1ab8bd7ca49bb78d42c6b9ce6d70b289e9f318d5978f1625",
+    "data/gold/dev.jsonl": "2d417befcb61a15feffff30e095ffffce25a6566a4efdf7261bb09b044ac95d7",
+    "data/sources/manifest.json": "b12db2ac2e963cb83e0d21ea8b04cde7a26cc0192deae6a6c55f55e3e1f5c3a7",
+    "data/tasks/dev.jsonl": "dd8844e152cdfbcb055bebde56761d2d93363d0359897ab43b41bcf027664d78",
+    "review_reports/review/ARITHMETIC.json": "6c64e3bce2c7ece02004574ff44f33df6dbffecb53264e85e359d9344b5382f9",
+    "review_reports/review/PROVENANCE.json": "05ef321b14e57d738e1ebaa306c87bbe5eea5e2000520e42b660614eda522797"
+  },
+  "held_out": false,
+  "human_expert_review_certified": false,
+  "input_files_sha256": {
+    "PUBLIC_RELEASE.json": "613ee9fd744c0a0e4847a6962d7bd93953000d9da844275bbfc7004cf782d704",
+    "data/gold/dev.jsonl": "e8945f113789e503d4ec4189e83819caa54db8143e9bc6a71787f8074bc2e8b6",
+    "data/sources/manifest.json": "d6ce586b7fc1db80aa1c558f60b9983586081cd7026e594652086c56fdf6dfc6",
+    "data/tasks/dev.jsonl": "dd8844e152cdfbcb055bebde56761d2d93363d0359897ab43b41bcf027664d78",
+    "review/ARITHMETIC.json": "6c64e3bce2c7ece02004574ff44f33df6dbffecb53264e85e359d9344b5382f9",
+    "review/PROVENANCE.json": "05ef321b14e57d738e1ebaa306c87bbe5eea5e2000520e42b660614eda522797"
+  },
+  "public_dev": true,
+  "schema_version": 1,
+  "source_bytes_included": false,
+  "sources": 19,
+  "tasks": 100
+}

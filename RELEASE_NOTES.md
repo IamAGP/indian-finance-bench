@@ -1,0 +1,30 @@
+# Public software release 0.3.1 · 10 December 2026
+
+Created and maintained by Adithya Giridharan. The software version is separate from the task-library catalog version, 2.1.0rc4.
+
+## Benchmark records
+
+- Complete public question catalog: 2,295 tasks, including 1,775 text and 520 raw-page visual tasks. Historical review status is mixed; this release does not claim a fresh independent re-audit of all historical keys.
+- Reviewed public reference subsets: 160 tasks, 503 answer fields and 349 explicit numeric derivations. Source originals and extraction artifacts are obtained separately.
+- Latest batch: 100 tasks, 277 fields, 19 companies and 19 complete reports. Independent AI reviewers solved the original prompts before key access, then separately re-solved revised prompts before reading revised keys. Exact final acceptance hashes and review limits accompany the records.
+- Judge development controls: 40 synthetic candidate responses anchored to real source material, with separate expected labels and independent AI review. They are not actual model responses or measured judge agreement.
+
+## Corrections found during review
+
+An APL Apollo contribution claim was initially marked indeterminate. The current segment contribution places an upper bound on its possible increase; that bound is too small to explain half of the reported overall increase. The revised verdict records that constraint.
+
+An Ipca transaction task initially conflated a directly reported carrying value with a mechanically reconstructed amount. The two source disclosures do not reconcile. The corrected task asks for both amounts and their discrepancy, and distinguishes a pending sale from a completed disposal.
+
+Operating EBITDA and revenue questions now specify the intended denominator or reporting measure where multiple plausible measures appeared in the source. Field-specific alternative citation routes were added when the source supported them. A schema field that exposed the dates needed for a transaction calculation was renamed.
+
+## Evidence Desk
+
+The application includes an owner-scoped review queue, separate finding/evidence review states, five editorial starter investigations, and an authenticated source workspace covering 11 filings and 321 pages. Reviewers can inspect cited original pages, findings, calculations and saved runs. Starters do not make a model call until an investigation is explicitly submitted to a configured provider.
+
+Dependency updates address published upstream advisories. Clean Linux CI installs dependencies, fetches the pinned official sources, verifies source identities, runs application and harness tests, type-checks and builds the application. Local HTTP checks cover authentication, origin rejection, source hashes and disabled-provider behavior. These checks do not constitute a security certification or a fresh manual browser walkthrough.
+
+## Interpretation limits
+
+The new 100 tasks each use one report. Many provide formulas, and four transaction cases are intentionally thinner calibration examples. Raw-page input labels describe access, not proven visual indispensability. All review in this release is AI-assisted; human financial-expert certification, new solving-model evaluation and empirical semantic-judge calibration remain pending. Public references are development material with no hidden-test or contamination-resistance claim.
+
+The hosted investigation workspace remains maintainer-private. The application source is available for self-hosting; the public task library is independently accessible. Original filings, extracted text, page images, credentials and private user investigations are excluded from this repository's redistribution grant.
