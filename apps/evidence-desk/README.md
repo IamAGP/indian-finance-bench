@@ -75,3 +75,7 @@ Five source-grounded editorial questions help start investigations. “Prepare q
 React/RSC, Next, Vinext/Vite, Zod and the worker toolchain are pinned to patched versions. Narrow overrides use sharp 0.35.6 under Miniflare and fflate 0.7.5 under Satori. These address published upstream advisories; they do not constitute a security certification. Run `npm audit` on the lockfile when adopting the app because advisories change. The clean install, 60 TypeScript tests, typecheck and production build passed on the release host.
 
 Official references: [React RSC advisory](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3), [Next image-generation advisory](https://github.com/advisories/GHSA-vcvr-r3jv-pc5j), [Zod advisory](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), [fflate advisory](https://github.com/advisories/GHSA-px8p-9vwx-vf98), [Vinext upstream](https://github.com/cloudflare/vinext).
+
+## Ten live investigations
+
+The [10 December 2026 product trial](docs/TRIAL_2026-12-10.md) includes frozen questions, dynamic tool-use counts, source-reviewed errors and verification limits. All ten completed; seven fully answered the requested question. This small, purposive AI-reviewed trial is not a benchmark accuracy estimate or human expert certification.

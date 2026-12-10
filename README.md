@@ -50,3 +50,7 @@ Useful contributions include reproducible source corrections, independent expert
 ## License and citation
 
 Owned software is [MIT](LICENSE). Owned task/annotation content in the public dataset is CC BY 4.0 as declared in its [release record](datasets/depth6-60/PUBLIC_RELEASE.json). Third-party filings, trademarks, source quotes and provider outputs are excluded. See [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
+
+## Ten live investigations
+
+Read the [Evidence Desk trial report](apps/evidence-desk/docs/TRIAL_2026-12-10.md) and its frozen questions. The v0.3.2 software update fixes follow-up context, partial-response handling, calculation provenance and keyboard/page navigation. The trial preserves model errors as well as successful tool execution. No benchmark tasks or references changed in this release.

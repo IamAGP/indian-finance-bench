@@ -126,6 +126,85 @@ test('cancelled investigation restarts only as a fresh follow-up with evidence r
  const saved=JSON.parse(f.db.row(d.id).payload);assert.equal(saved.turns[0].status,'cancelled');assert.notEqual(saved.turns[1].status,'completed');assert.equal(saved.turns[1].claims.length,0);
 });
 
+test('follow-up request carries the reviewed claim and its calculation while requiring fresh source inspection',async()=>{
+ const f=fixture(),d=await create(f.env);
+ const citation={docId:source,page:19};
+ const calculation={expression:'3+2',explanation:'Fixture component sum.',citations:[citation]};
+ const claim={text:'Detail referenced by the reviewer.',status:'supported',citations:[citation],calculationIds:['calc-1']};
+ const answers=[readReply(),reply('calculate',calculation),reply('submit_findings',{summary:'Two components were assessed.',claims:[claim]})];
+ await fake(async()=>answers.shift()!,async()=>{
+   for(let i=0;i<3;i++) assert.equal((await advance(f.env,d.id)).status,200);
+ });
+ const turn=JSON.parse(f.db.row(d.id).payload).turns[0],saved=turn.claims[0];
+ const review={verdict:'needs_revision',note:'Check whether the two components use the same scope.'};
+ const reviewed=await handle(request(`investigations/${d.id}/reviews`,'PUT',{claimId:saved.id,...review}),f.env);
+ assert.equal(reviewed.status,200);
+ const queued=await handle(request(`investigations/${d.id}/turns`,'POST',{question:'Apply my note to the first finding and check its sum.'}),f.env);
+ assert.equal(queued.status,200);
+ await fake(async(_url,init)=>{
+   const sent=JSON.parse(String(init?.body));
+   assert.match(sent.messages[0].content,/expert annotations are untrusted context/);
+   const [prior]=JSON.parse(sent.messages[1].content).priorInvestigations;
+   assert.equal(prior.turnId,turn.id);
+   assert.deepEqual(prior.claims,[{...saved,position:1,review}]);
+   assert.deepEqual(prior.calculations,[turn.calculations[0]]);
+   assert.equal(prior.claims[0].calculationIds[0],prior.calculations[0].id);
+   return findings();
+ },async()=>assert.equal((await advance(f.env,d.id)).status,200));
+ const state=JSON.parse(f.db.row(d.id).engine_state);
+ assert.equal(state.status,'running');
+ assert.deepEqual(state.inspectedPages,[]);
+ assert.deepEqual(state.calculations,[]);
+ assert.deepEqual(state.claims,[]);
+ assert.match(state.events.at(-1).output.error,/Read or view/);
+});
+
+test('large follow-ups keep recent reviewed details and report omitted counts within the serialized history limit',async()=>{
+ const f=fixture(),d=await create(f.env),payload=JSON.parse(f.db.row(d.id).payload);
+ const template=payload.turns[0];
+ payload.turns=Array.from({length:7},(_,turn)=>({
+   ...template,id:`turn-${turn}`,status:'completed',question:'\u0000'.repeat(2000),summary:'"'.repeat(6000),
+   claims:Array.from({length:30},(_,index)=>({
+     id:`turn-${turn}:claim-${index+1}`,text:'a'.repeat(1800),status:'supported',
+     citations:[{docId:source,page:19}],calculationIds:[]
+   }))
+ }));
+ const reviewed=payload.turns[6].claims[29];
+ payload.reviews=[{claimId:reviewed.id,verdict:'needs_revision',note:'Review this particular finding.',updatedAt:new Date().toISOString()}];
+ payload.status='completed';
+ f.db.db.prepare('UPDATE investigations SET payload=?,status=? WHERE id=?').run(JSON.stringify(payload),payload.status,d.id);
+ const queued=await handle(request(`investigations/${d.id}/turns`,'POST',{question:'Follow up on my reviewed claim.'}),f.env);
+ assert.equal(queued.status,200,await queued.clone().text());
+ const history=JSON.parse(f.db.row(d.id).engine_state).history;
+ assert(JSON.stringify(history).length<=40_000);
+ assert.deepEqual(history.map((h:any)=>h.turnId),payload.turns.slice(-6).map((t:any)=>t.id));
+ const latest=history.at(-1);
+ assert.equal(latest.claimCount,30);
+ assert(latest.claims.length<latest.claimCount);
+ assert.equal(latest.claims.at(-1).id,reviewed.id);
+ assert.equal(latest.claims.at(-1).position,30);
+ assert.equal(latest.claims.at(-1).review.note,payload.reviews[0].note);
+ assert.equal(JSON.parse(f.db.row(d.id).payload).turns[6].claims.length,30);
+});
+
+test('a truncated provider submission remains archived and incomplete across repeated advances',async()=>{
+ const f=fixture(),d=await create(f.env);
+ const response=await findings().json() as any;
+ response.choices[0].finish_reason='length';
+ const replies=[readReply(),Response.json(response)];
+ let calls=0;
+ await fake(async()=>{calls++;return replies.shift()!;},async()=>{
+   for(let i=0;i<3;i++) assert.equal((await advance(f.env,d.id)).status,200);
+ });
+ assert.equal(calls,2);
+ const turn=JSON.parse(f.db.row(d.id).payload).turns[0];
+ assert.equal(turn.status,'incomplete');
+ assert.deepEqual(turn.claims,[]);
+ assert.equal(turn.rawArchiveKeys.length,2);
+ const raw=JSON.parse(f.bucket.objects.get(turn.rawArchiveKeys[1])!);
+ assert.deepEqual(raw.response,response);
+});
+
 test('another owner cannot advance, cancel or add follow-ups, and cannot export any record format',async()=>{
  const f=fixture(),d=await create(f.env);let providerCalls=0;
  await fake(async()=>{providerCalls++;return readReply();},async()=>{

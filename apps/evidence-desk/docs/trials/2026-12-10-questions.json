@@ -1,0 +1,54 @@
+[
+  {
+    "id": "PT01",
+    "question": "Paytm gives two year-on-year operating revenue growth rates for the March 2026 quarter. Reconcile the reported March 2025 revenue to its original release, rebuild both growth rates from the two quarters, and explain which incentives account for the difference. Show the amounts in INR crore.",
+    "sourceIds": ["paytm_fy25_earnings", "paytm_fy26_earnings"]
+  },
+  {
+    "id": "PT02",
+    "parentId": "PT01",
+    "question": "Using the same two quarters and incentive adjustments, how much did EBITDA improve on each basis? The earlier release highlighted a positive March 2025 EBITDA figure. Can I use that headline as the starting point for this comparison? Reconcile it to the figure you use.",
+    "sourceIds": ["paytm_fy25_earnings", "paytm_fy26_earnings"]
+  },
+  {
+    "id": "PT03",
+    "question": "How much of ICICI Bank Canada's March 2025 asset base was in residential mortgages? Use the original asset-profile chart to identify the relevant slices, estimate their combined Canadian-dollar balance, and compare it with the amount in the subsidiary's financial table. Explain any gap that the displayed precision could produce.",
+    "sourceIds": ["icici_fy25_presentation"]
+  },
+  {
+    "id": "PT04",
+    "parentId": "PT03",
+    "question": "For that same subsidiary and date, how much of chart-implied total borrowings can be traced to proceeds from securitising the mortgages? Give the estimated total borrowings, the disclosed proceeds and their approximate percentage of borrowings. Explain how to read the amounts on the two sides of the balance sheet.",
+    "sourceIds": ["icici_fy25_presentation"]
+  },
+  {
+    "id": "PT05",
+    "question": "A colleague wants to reconstruct Vodafone Idea's Q4 FY25 reported revenue by multiplying customer ARPU by the closing subscriber base and three months. Calculate the implied figure and its difference from reported revenue. Does that difference measure a disclosed revenue stream? Test the denominator, revenue scope and period against the company's definitions.",
+    "sourceIds": ["vodafone_idea_fy25_quarterly"]
+  },
+  {
+    "id": "PT06",
+    "question": "A worksheet divides Vedanta's Q4 FY25 EBITDA by total revenue from operations in the audited consolidated results and flags a difference from the presentation's EBITDA margin. Reproduce the worksheet percentage, reconcile the two published revenue figures, and assess whether the difference establishes an error. Identify the scope of the issuer's margin.",
+    "sourceIds": ["vedanta_fy25_presentation", "vedanta_fy25_results"]
+  },
+  {
+    "id": "PT07",
+    "question": "Why did Hindustan Unilever's consolidated March-quarter profit after tax fall year on year even though profit before exceptional items and tax rose? Bridge the change in INR crore, identify the largest swing within exceptional items, and test whether the Minimalist acquisition affected the quarter.",
+    "sourceIds": ["hul_fy25_results"]
+  },
+  {
+    "id": "PT08",
+    "question": "Read eClerx's original headcount and attrition charts. Which function accounted for the largest share of the net increase in headcount from Q3 to Q4 FY25, and how large was its contribution? How did offshore voluntary attrition move? Could the year-on-year movement in Tech Services headcount establish how many people that function hired?",
+    "sourceIds": ["eclerx_fy25_presentation"]
+  },
+  {
+    "id": "PT09",
+    "question": "Page Industries and CEAT both grew annual revenue in FY25. Did both retain more gross profit per rupee of revenue? Compute FY24 and FY25 gross profit margins from revenue and cost of goods sold for each issuer, quantify both changes, and check how each issuer's EBITDA margin moved. Account for differences in units and the issuers' presentation of costs.",
+    "sourceIds": ["page_industries_fy25_presentation", "ceat_fy25_results"]
+  },
+  {
+    "id": "PT10",
+    "question": "For Wipro, what proportion of net income turned into free cash flow in the March 2025 quarter versus the preceding nine months of FY25? Reconstruct free cash flow using the company's treatment of property, plant and equipment purchases and sales, derive the nine-month amounts, and explain how the quarter and the preceding period produce the full-year conversion.",
+    "sourceIds": ["wipro_fy25_q4_press_release"]
+  }
+]

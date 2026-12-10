@@ -1,7 +1,7 @@
 import sources from '../data/sources.json';
 import pages from '../data/pages.json';
-import { createInvestigationState, stepInvestigation } from './agent';
-import type { InvestigationState, RawProviderExchange } from './agent-types';
+import { createInvestigationState, MAX_HISTORY_CHARS, MAX_HISTORY_TURNS, stepInvestigation } from './agent';
+import type { Calculation, InvestigationHistory, InvestigationState, RawProviderExchange } from './agent-types';
 import { exportRawTrace } from './raw-export';
 import { renderInvestigationMarkdown } from './report-export';
 import type { DeskEnv, StoredRow, Investigation, DeskTurn } from './server-types';
@@ -21,6 +21,61 @@ async function row(env:DeskEnv,id:string,user:string){const r=await env.DB.prepa
 function parse(r:StoredRow):Investigation{return JSON.parse(r.payload);}
 function publicRecord(r:StoredRow){const d=parse(r);return {...d,revision:r.version,turns:d.turns.map(({rawArchiveKeys,...t})=>({...t,rawResponseCount:rawArchiveKeys.length}))};}
 function newTurn(q:string):DeskTurn{return {id:crypto.randomUUID(),question:q,status:'queued',summary:'',claims:[],calculations:[],events:[],startedAt:now(),rawArchiveKeys:[]};}
+function historyExcerpt(text:string, maxChars:number):string {
+  // The history cap applies to serialized JSON. Control characters can expand sixfold.
+  if (JSON.stringify(text).length <= maxChars) return text;
+  let remaining = maxChars - 3, prefix = '';
+  for (const character of text) {
+    remaining -= JSON.stringify(character).length - 2;
+    if (remaining < 0) break;
+    prefix += character;
+  }
+  return prefix + '…';
+}
+
+function followUpHistory(investigation:Investigation):InvestigationHistory[] {
+  const turns = investigation.turns.slice(-MAX_HISTORY_TURNS);
+  const history:Required<InvestigationHistory>[] = turns.map(turn => ({
+    turnId: turn.id, status: turn.status, question: historyExcerpt(turn.question, 2000), summary: historyExcerpt(turn.summary, 3000),
+    claimCount: turn.claims.length, calculationCount: turn.calculations.length, claims: [], calculations: []
+  }));
+  let remaining = MAX_HISTORY_CHARS - JSON.stringify(history).length;
+  function append<T>(list:T[], item:T):boolean {
+    const size = JSON.stringify(item).length + (list.length ? 1 : 0);
+    if (size > remaining) return false;
+    list.push(item);
+    remaining -= size;
+    return true;
+  }
+  const reviews = new Map(investigation.reviews.map(review => [review.claimId, review]));
+  for (let i = turns.length - 1; i >= 0; i--) {
+    const turn = turns[i], entry = history[i];
+    const calculations: Calculation[] = turn.calculations;
+    const byId = new Map(calculations.map(calc => [calc.id, calc]));
+    const included = new Set<string>();
+    const includeCalculation = (id:string) => {
+      const calc = byId.get(id);
+      if (!calc || included.has(id)) return;
+      const item = {id, expression:calc.expression, result:calc.result, explanation:historyExcerpt(calc.explanation ?? '', 600),
+        citations:(calc.citations ?? []).map(({docId,page}) => ({docId,page}))};
+      if (append(entry.calculations, item)) included.add(id);
+    };
+    // Reviewed findings and their arithmetic get first use of the remaining space.
+    const priority = turn.claims.map((claim,index) => ({claim,position:index+1}))
+      .sort((a,b) => Number(reviews.has(b.claim.id)) - Number(reviews.has(a.claim.id)));
+    for (const {claim,position} of priority) {
+      const review = reviews.get(claim.id);
+      const item = {id:claim.id, position, text:historyExcerpt(claim.text, 1200), status:claim.status,
+        citations:claim.citations.map(({docId,page}) => ({docId,page})), calculationIds:claim.calculationIds,
+        ...(review ? {review:{verdict:review.verdict, note:historyExcerpt(review.note, 1200)}} : {})};
+      if (append(entry.claims, item)) claim.calculationIds.forEach(includeCalculation);
+    }
+    calculations.forEach(calc => includeCalculation(calc.id));
+    // Preserve visible finding order for references such as “the second finding.”
+    entry.claims.sort((a,b) => a.position! - b.position!);
+  }
+  return history;
+}
 function eventView(e:any){
  let truncated=false;const trim=(v:any,depth=0):any=>{if(depth>8){truncated=true;return '[Nested data omitted from display; see raw export]';}if(typeof v==='string'&&v.length>2000){truncated=true;return v.slice(0,2000)+'…';}if(Array.isArray(v))return v.map(x=>trim(x,depth+1));if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,trim(x,depth+1)]));return v;};
  let result=trim(e);if(JSON.stringify(result).length>8000){truncated=true;result={...e,input:{preview:JSON.stringify(e.input??null).slice(0,2000)},output:{preview:JSON.stringify(e.output??null).slice(0,2000)}};}
@@ -163,7 +218,7 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
  }
  if(path[2]==='turns'&&method==='POST'){
    requireEnabled(env);if(active(r.status)||r.lease_until>Date.now())throw new ApiError(409,'Wait for the current step to finish or expire before continuing.');if(d.turns.length>=10)throw new ApiError(429,'An investigation supports up to ten questions. Start another investigation.');
-   const q=question((await body(req)).question);const history=d.turns.slice(-6).map(t=>({question:t.question.slice(0,2000),summary:t.summary.slice(0,3000)}));d.turns.push(newTurn(q));d.status='queued';d.error=undefined;
+   const q=question((await body(req)).question);const history=followUpHistory(d);d.turns.push(newTurn(q));d.status='queued';d.error=undefined;
    try{await save(env,r,d,createInvestigationState({question:q,sourceIds:d.sourceIds,history}));}catch(e){if(String(e).includes('UNIQUE'))throw new ApiError(409,'Another investigation is already running.');throw e;}
    return json(publicRecord(await row(env,r.id,user)));
  }

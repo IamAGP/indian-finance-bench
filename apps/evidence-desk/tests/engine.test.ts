@@ -40,6 +40,33 @@ test('real tool loop records search, read, arithmetic and cited structured findi
  assert(!JSON.stringify(publicInvestigation(state)).includes('provider private reasoning'));
  assert(!('messages' in publicInvestigation(state))); assert(!('rawResponses' in publicInvestigation(state)));
 });
+test('uncited exploratory calculations cannot support factual findings even alongside a sourced calculation',async()=>{
+ const input = {expression:'(120-100)/100*100', explanation:'Revenue growth in percent.'};
+ const submission = (status:'supported'|'conflicting', calculationIds:string[]) => ({
+   summary:'Growth estimate', claims:[{text:'Revenue grew by 20%.',status,citations:cite,calculationIds}]
+ });
+ const {cfg} = config([
+   reply([call('read_page',cite[0])]),
+   reply([call('calculate',{...input,citations:[]}),call('calculate',{...input,citations:cite},'b')]),
+   reply([call('submit_findings',submission('supported',['calc-2','calc-1']))]),
+   reply([call('submit_findings',submission('conflicting',['calc-1']))]),
+   reply([call('submit_findings',submission('supported',['calc-2']))]),
+ ]);
+ let state = await stepInvestigation(initial(),cfg);
+ state = await stepInvestigation(state,cfg);
+ assert.equal(state.calculations.length,2);
+ assert.deepEqual(state.calculations[0].citations,[]);
+ assert.equal(state.calculations[0].result,20);
+ for (let i=0;i<2;i++) {
+   state = await stepInvestigation(state,cfg);
+   assert.equal(state.status,'running');
+   assert.deepEqual(state.claims,[]);
+   assert.match(JSON.stringify(state.events.at(-1)?.output),/calc-1 has no input source citations/);
+ }
+ state = await stepInvestigation(state,cfg);
+ assert.equal(state.status,'completed');
+ assert.deepEqual(state.claims[0].calculationIds,['calc-2']);
+});
 test('page outside selected scope and fabricated citation are rejected',async()=>{
  const {cfg}=config([reply([call('read_page',{docId:'secret-document',page:1})]),reply([call('submit_findings',{summary:'Guess',claims:[{text:'Guess',status:'supported',citations:[{docId:'secret-document',page:1}],calculationIds:[]}]})])]);
  let state=await stepInvestigation(initial(),cfg); assert.deepEqual(state.inspectedPages,[]);
@@ -94,6 +121,46 @@ test('turn limit ends incomplete instead of publishing unstructured answer',asyn
  const {cfg}=config([reply([])]);
  const state=await runInvestigation({question:'test',sourceIds:['filing'],limits:{maxTurns:1},...cfg});
  assert.equal(state.status,'incomplete'); assert.equal(state.claims.length,0);
+});
+test('Tinker length finish preserves raw response and usage without executing a parseable submission',async()=>{
+ const truncated = reply([call('submit_findings',{summary:'Finding',claims:[{text:'FY2025 revenue was 120 crore.',status:'supported',citations:cite,calculationIds:[]}]})]);
+ const partial = {...truncated,choices:[{...truncated.choices[0],finish_reason:'length'}]};
+ const {cfg,requests} = config([reply([call('read_page',cite[0])]),partial]);
+ const state = await runInvestigation({question:'How much was revenue?',sourceIds:['filing'],...cfg});
+ assert.equal(state.status,'incomplete');
+ assert.equal(state.toolCalls,1);
+ assert.deepEqual(state.claims,[]);
+ assert.equal(state.summary,'');
+ assert.equal(requests.length,2);
+ assert.equal(state.usage.outputTokens,100);
+ assert.deepEqual(state.rawResponses[1].response,partial);
+ assert(!state.events.some(e => e.tool === 'submit_findings'));
+});
+test('partial Responses API outputs do not execute tools or lose the exchange',async()=>{
+ const functionCall = {type:'function_call',call_id:'c1',name:'read_page',arguments:JSON.stringify(cite[0])};
+ for (const response of [
+   {status:'incomplete',incomplete_details:{reason:'max_output_tokens'},output:[functionCall]},
+   {status:'completed',output:[{...functionCall,status:'incomplete'}]},
+ ]) {
+   const {cfg,requests} = config([response]);
+   cfg.provider = {...cfg.provider,kind:'openai',model:'mock',allowPaid:true,reservePaidRequest:async()=>true};
+   const state = await stepInvestigation(initial(),cfg);
+   assert.equal(requests.length,1);
+   assert.equal(state.status,'incomplete');
+   assert.equal(state.toolCalls,0);
+   assert.deepEqual(state.inspectedPages,[]);
+   assert.deepEqual(state.rawResponses[0].response,response);
+ }
+});
+test('Tinker filters, unknown finish reasons and explicitly unfinished choices never execute tools',async()=>{
+ for (const finish_reason of ['content_filter','unknown',null]) {
+   const valid=reply([call('read_page',cite[0])]);
+   const {cfg}=config([{...valid,choices:[{...valid.choices[0],finish_reason}]}]);
+   const state=await stepInvestigation(initial(),cfg);
+   assert.equal(state.status,'incomplete');
+   assert.equal(state.toolCalls,0);
+   assert.deepEqual(state.inspectedPages,[]);
+ }
 });
 test('schema rejects additional tool properties and arbitrary tool names',async()=>{
  const {cfg}=config([reply([call('read_page',{docId:'filing',page:1,execute:'evil'}),call('__proto__',{},'b')])]);

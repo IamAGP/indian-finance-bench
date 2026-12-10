@@ -7,7 +7,16 @@ export interface InvestigationEvent { id: string; at: string; type: 'status' | '
 export type InvestigationStatus = 'running' | 'completed' | 'incomplete' | 'cancelled' | 'error';
 export interface InvestigationUsage { inputTokens: number; outputTokens: number; requests: number }
 export interface RawProviderExchange { turn: number; requestedAt: string; receivedAt?: string; provider: string; model: string; request: unknown; response?: unknown; httpStatus?: number; requestId?: string; error?: string }
-export interface InvestigationHistory { question: string; summary: string; claims?: Claim[] }
+export interface InvestigationHistory {
+  turnId?: string;
+  status?: string;
+  question: string;
+  summary: string;
+  claimCount?: number;
+  calculationCount?: number;
+  claims?: (Claim & { position?: number; review?: { verdict: 'supported' | 'needs_revision' | 'unsupported'; note: string } })[];
+  calculations?: Calculation[];
+}
 export interface InvestigationInput { question: string; sourceIds: string[]; history?: InvestigationHistory[]; limits?: Partial<InvestigationLimits> }
 export interface InvestigationLimits { maxTurns: number; maxToolCalls: number; maxDurationMs: number; requestTimeoutMs: number; maxPageChars: number; maxContextChars: number; maxImages: number }
 export interface InvestigationState { version: 1; provider?: { kind:'tinker'|'openai'; model:string }; question: string; sourceIds: string[]; history: InvestigationHistory[]; messages: Record<string, unknown>[]; claims: Claim[]; summary: string; calculations: Calculation[]; events: InvestigationEvent[]; rawResponses: RawProviderExchange[]; usage: InvestigationUsage; status: InvestigationStatus; turns: number; toolCalls: number; startedAt: string; elapsedMs: number; limits: InvestigationLimits; inspectedPages: string[]; imagePages: Citation[]; error?: string }

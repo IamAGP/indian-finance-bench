@@ -1,3 +1,13 @@
+# Public software release 0.3.2 · 10 December 2026
+
+Evidence Desk follow-ups now retain bounded findings, calculations, citations and reviewer notes. Provider-declared incomplete responses cannot execute tools or publish findings. Supported/conflicting findings cannot use uncited calculations as supporting provenance. Source inspection and keyboard navigation fixes keep the physical-page field, dialog focus and investigation tabs consistent.
+
+The [ten-question live product trial](apps/evidence-desk/docs/TRIAL_2026-12-10.md) completed 90 actual free-model exchanges through the local HTTP application. Seven questions were fully answered; three were partly correct. Four cases had no remaining issue across the full review rubric. The report records errors, original-page image checks and a review-rubric adjudication. It is AI review of a small purposive sample, not human certification or general model accuracy.
+
+Validation: 71 application tests, TypeScript, dependency audit (zero reported vulnerabilities), local persistence/review/export roundtrips and verified complete provider archives. Hosted browser access was unavailable. Fresh GitHub CI status is reported on the commit; issuer downloads can fail independently of local tests. No benchmark tasks, gold references, original source files or S3 archives were changed.
+
+---
+
 # Public software release 0.3.1 · 10 December 2026
 
 Created and maintained by Adithya Giridharan. The software version is separate from the task-library catalog version, 2.1.0rc4.

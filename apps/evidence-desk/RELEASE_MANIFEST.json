@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "files": [
     {
       "path": ".gitignore",
@@ -15,7 +15,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 618,
-      "sha256": "d601251b1c72b78a49f1a9dfa5038744604a0cfe46c1d963cdf7a62668d02857"
+      "sha256": "fcc3f306d0e7cc4becbc79ea6d3d3b56514e74f5cf06387003283e2b2a599b21"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7439,
-      "sha256": "4011d264c4779bf5092a9528ca8a3601f23e9aa906d5d00fd935af79919c75cc"
+      "bytes": 7803,
+      "sha256": "884164d05c3d1c2e0680e2ab2954cb219cd107f3915cc169a04f7bae6f3f10ac"
     },
     {
       "path": "SECURITY.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "components/evidence-desk.tsx",
-      "bytes": 39401,
-      "sha256": "12f4bfea65954a1c8f20d5b8b39ddb57b6ba88e4fd558b4c9e3237038c589d08"
+      "bytes": 44665,
+      "sha256": "0af3c85c15ef2053f4121cd09dcafc3c23910216f6965488a711a110ae559f57"
     },
     {
       "path": "components/investigation-state.ts",
@@ -93,6 +93,16 @@
       "sha256": "cece3befaadbb0553c8266d9e09c4b31ddcf109a91291e3db4401fb39c5f94fb"
     },
     {
+      "path": "docs/TRIAL_2026-12-10.md",
+      "bytes": 9285,
+      "sha256": "fb5659e93181cab8524bd563016da19a4308ef8c612a07044f8472c1c4eee2ff"
+    },
+    {
+      "path": "docs/trials/2026-12-10-questions.json",
+      "bytes": 4347,
+      "sha256": "e1e8b0ccd2a79fe8dc2b82b0bb39617762d465edb772bea0d4e6c27fbf5717f1"
+    },
+    {
       "path": "drizzle/0000_investigations.sql",
       "bytes": 343,
       "sha256": "dc39b351c82f1377bbcd174b0641ae301d656db60a12769fcf9ba8e6ec55eb71"
@@ -114,13 +124,13 @@
     },
     {
       "path": "lib/agent-types.ts",
-      "bytes": 3286,
-      "sha256": "4476adf7bf455165e6e1a490709749663d035356a81e2856f34b650b1aa33615"
+      "bytes": 3525,
+      "sha256": "3dcfbc7374320ab9f68f9c0932b83ac4ea190fbc871070d1daa34a759bdecf4f"
     },
     {
       "path": "lib/agent.ts",
-      "bytes": 27671,
-      "sha256": "35da7580c8cd330273c48d7bf96d8df7fbe64c76f1c3a1554d77b2159f7970b2"
+      "bytes": 29585,
+      "sha256": "696ccf279291006388e793761b1f6afee01823f2b371ac1b89bf97f2de81d54c"
     },
     {
       "path": "lib/calculator.ts",
@@ -154,8 +164,8 @@
     },
     {
       "path": "lib/server.ts",
-      "bytes": 23571,
-      "sha256": "675de0044f7690f63f96c70cd7049b2b7333ebb96802184c3b478bdf21e2bef2"
+      "bytes": 26504,
+      "sha256": "e0f76297114d41fa071b2d839d8de9bc7424198eefd9d2324658bda0a6ebf6e9"
     },
     {
       "path": "lib/utils.ts",
@@ -164,13 +174,13 @@
     },
     {
       "path": "package-lock.json",
-      "bytes": 324861,
-      "sha256": "b5d7d9eaa97d115c34fdcb767f3669e50563379f1ae4a3d834ca0dff6c432bd3"
+      "bytes": 345593,
+      "sha256": "202b8e100e086832375c3e1d17be2442cc486cf3ac7e7166f9ec50609ca962b9"
     },
     {
       "path": "package.json",
-      "bytes": 2006,
-      "sha256": "3fbd7135da4dac3c4b78c4ba345ca720c9d6103b9dfe331e967363fbdf12c287"
+      "bytes": 2059,
+      "sha256": "27b84e16f48d85b1ac5ef2e235dce115e79afb231e229e161269e6faa3fd3a4b"
     },
     {
       "path": "postcss.config.mjs",
@@ -274,8 +284,13 @@
     },
     {
       "path": "tests/engine.test.ts",
-      "bytes": 13347,
-      "sha256": "5031cdb6c0f3cf471cfaa10b176d638bdd11ab480c8824fcb798e66cbb61c654"
+      "bytes": 17060,
+      "sha256": "718d1f4dd8ddc44a9b097bae8844cfae2ad4b51c51c74e0a9432ebb4acf932f3"
+    },
+    {
+      "path": "tests/evidence-desk-dom.test.ts",
+      "bytes": 10440,
+      "sha256": "f7160e555708c909db58092c11e2497281d5dcb4badb2dfecfa8aa3d000c8e37"
     },
     {
       "path": "tests/investigation-starters.test.ts",
@@ -294,8 +309,8 @@
     },
     {
       "path": "tests/server.test.ts",
-      "bytes": 22611,
-      "sha256": "1a53ebf95e03375752980782606d5eea7d79e5df47aa7f9ee4897d94a9e9085a"
+      "bytes": 27175,
+      "sha256": "320b014c7e4ecd746881ae33be783e094ffee5b7bfaff7ed027797ef29bb9d4a"
     },
     {
       "path": "tests/test_source_reproduction.py",
