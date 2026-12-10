@@ -15,7 +15,7 @@ An APL Apollo contribution claim was initially marked indeterminate. The current
 
 An Ipca transaction task initially conflated a directly reported carrying value with a mechanically reconstructed amount. The two source disclosures do not reconcile. The corrected task asks for both amounts and their discrepancy, and distinguishes a pending sale from a completed disposal.
 
-Operating EBITDA and revenue questions now specify the intended denominator or reporting measure where multiple plausible measures appeared in the source. Field-specific alternative citation routes were added when the source supported them. A schema field that exposed the dates needed for a transaction calculation was renamed.
+Operating EBITDA and revenue questions now specify the intended denominator or reporting measure where multiple plausible measures appeared in the source. Field-specific alternative citation routes were added when the source supported them. A schema description that exposed the dates needed for a transaction calculation was rewritten.
 
 ## Evidence Desk
 
