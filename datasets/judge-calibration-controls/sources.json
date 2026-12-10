@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "doc_id": "d6r_ceat_ar25",
+      "issuer": "CEAT Limited",
+      "title": "Integrated Annual Report 2024-25",
+      "url": "https://www.ceat.com/content/dam/ceat/pdf/Annual_Reports/Annual-reports-fy-25.pdf",
+      "sha256": "d94dff04bbf1255464949bdeaf1ae1e3e4e90ab986be38a7b2d88fbd58cd1f36",
+      "physical_page_count": 182,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_ceat_q4fy25",
+      "issuer": "CEAT Limited",
+      "title": "Q4 FY2025 results and investor presentation",
+      "url": "https://www.ceat.com/content/dam/ceat/pdf/c20fb7a4-3256-4cf1-88d7-c2791a6baa03.pdf",
+      "sha256": "c72bdbdcb3cd258878d44a898dd22c2be616c96efedc512343314f51301edc15",
+      "physical_page_count": 43,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_eclerx_ar25",
+      "issuer": "eClerx Services Limited",
+      "title": "Annual Report 2024-25",
+      "url": "https://eclerx.com/wp-content/uploads/2025/09/Annual-report-2025-1.pdf",
+      "sha256": "852fbbb4f174cee261d557cf37b2e96755319cffa2d48fdedc47ea59760786f3",
+      "physical_page_count": 256,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_eclerx_q4fy25",
+      "issuer": "eClerx Services Limited",
+      "title": "Q4 FY2025 investor presentation",
+      "url": "https://eclerx.com/wp-content/uploads/2025/05/Quarterly-Investor-Presentation.pdf",
+      "sha256": "2cfc906fc0bedfe25727dc8416da77deb1ef2bba1e9de0f82ff8879d2f7e0f0f",
+      "physical_page_count": 12,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_page_ar25",
+      "issuer": "Page Industries Limited",
+      "title": "Annual Report 2024-25",
+      "url": "https://pageind.com/cdn/shop/files/Annual_Report_2024-25.pdf?v=6344011190223532015",
+      "sha256": "f707799d9711af04b5443b272dc4720192a46e05333f3f0915f1506917c06a1e",
+      "physical_page_count": 201,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_page_q4fy25",
+      "issuer": "Page Industries Limited",
+      "title": "Q4 FY2025 investor presentation",
+      "url": "https://pageind.com/cdn/shop/files/Investor_Presentation_2024__Q4.pdf?v=8239417664929014383",
+      "sha256": "1ed9c2cba912007ed5a8d92f91c395cc3438d5f305fbc34f4aca90364a9b7801",
+      "physical_page_count": 32,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_paytm_ar25",
+      "issuer": "One 97 Communications Limited",
+      "title": "Annual Report 2024-25",
+      "url": "https://paytm.com/document/ir/annual-reports/fy2024-25/Paytm_Annual_Report_2024---25.pdf",
+      "sha256": "f65053f1cba594a9bb7094fbce106d34afad02714e7beffaaf5522b2c1391ead",
+      "physical_page_count": 343,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_paytm_q4fy25",
+      "issuer": "One 97 Communications Limited",
+      "title": "Q4 FY2025 earnings release",
+      "url": "https://paytm.com/document/ir/financial-results/Paytm_Q4_FY_2025_Earnings_Release_INR.pdf",
+      "sha256": "2e43cd3336f038ceb2b0d75a7d48a4ffe80ea5ca1972bf5d4c95707a01ffeaf5",
+      "physical_page_count": 19,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_vodafoneidea_ar25",
+      "issuer": "Vodafone Idea Limited",
+      "title": "Annual Report 2024-25",
+      "url": "https://www.myvi.in/content/dam/microsite/pdfs/annual-reports-page/annual-report/2024-25/VIL-Annual-Report-2024-25.pdf",
+      "sha256": "0f9458bd8c41f9ee6c99da45a42ca232febeb49bd9f6f0e7984072a7c00b0794",
+      "physical_page_count": 340,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    },
+    {
+      "doc_id": "d6r_vodafoneidea_q4fy25",
+      "issuer": "Vodafone Idea Limited",
+      "title": "Quarterly report March 2025",
+      "url": "https://www.myvi.in/content/dam/microsite/pdfs/Results/FY2024-25/Q4FY25/VIL-QR-Q4FY25.pdf",
+      "sha256": "20759cc142e34a2b3915042072e4f5f8cfdb452f0369e3b7eac67b6eca459813",
+      "physical_page_count": 19,
+      "rights_status": "Third-party source; no redistribution permission asserted. Bytes excluded."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "pack_version": "0.1.1",
+  "created_date": "2026-12-10",
+  "case_count": 40,
+  "anchor_count": 10,
+  "issuer_count": 5,
+  "source_documents": 10,
+  "visually_inspected_physical_pages": 17,
+  "authorship": "Synthetic controlled mutations written by AI author after original-page inspection; independent root AI source review completed, with two label disagreements adjudicated and one explanation corrected. Case cal-001 was previously exposed; see independent-review.json. Not human expert certification.",
+  "actual_model_runs": false,
+  "judge_calibrated_or_deployed": false,
+  "provider_calls": 0,
+  "source_bytes_included": false,
+  "private_records_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7856,
+      "sha256": "55ccc7be4dcf51e8d1b620147922ef9282501372ef2078fb9b7a5124b17d28e1"
+    },
+    {
+      "path": "RUBRIC.md",
+      "bytes": 5375,
+      "sha256": "e5d2998c35a30f3ebf13efffae7e8e561547e4fd7e1bbbcc0d567a446a448381"
+    },
+    {
+      "path": "anchors.jsonl",
+      "bytes": 14694,
+      "sha256": "33f69eeaf9d54501bc0a83ac3e1f56d9a33b98b7d1ef37237b04844b9c847351"
+    },
+    {
+      "path": "candidates.jsonl",
+      "bytes": 22521,
+      "sha256": "11fb31610c17df60f6427d0d6f7468256ce3899df478b354fb7acf56b4a08155"
+    },
+    {
+      "path": "expected-verdicts.jsonl",
+      "bytes": 23200,
+      "sha256": "01cd4e41b75320a30bc0163164e6394665c5c0adb80fc2632a7f47bba0bf9d6a"
+    },
+    {
+      "path": "independent-review.json",
+      "bytes": 10844,
+      "sha256": "b4aa7fd089135ff97bd718d9ba0e2d276ce53f47b1125601dc227419da072fdd"
+    },
+    {
+      "path": "inspection-log.json",
+      "bytes": 5113,
+      "sha256": "8188673a7af0395ebe28c4ae40a64a903564934e06d687e448eb1939cfb92393"
+    },
+    {
+      "path": "reference-derivations.json",
+      "bytes": 987,
+      "sha256": "ff234b1b38da1bcf8662090b8640c71b99500c968e06b0652bbc436a5192d93a"
+    },
+    {
+      "path": "references.jsonl",
+      "bytes": 7696,
+      "sha256": "46e8978023b09b2b7098d0cc89770138b10718d234583b7ffede5a2039b1348a"
+    },
+    {
+      "path": "sources.json",
+      "bytes": 4637,
+      "sha256": "6ce988af484b0dd69702be49ad13690db83c7dd851046a7d4e2cca5fe28408ef"
+    },
+    {
+      "path": "validate_pack.py",
+      "bytes": 6272,
+      "sha256": "e403670ac32010ef76f38e5b981e24f8e3e1718a40ed5935b801401616374d4a"
+    }
+  ]
+}

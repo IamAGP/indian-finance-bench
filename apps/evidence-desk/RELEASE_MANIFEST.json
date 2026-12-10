@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.1",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 206,
+      "sha256": "50d45d89012f8534aebee7fc1b5b3f4bea559dda7b9224def2039e1ec4a821d2"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "bytes": 35,
+      "sha256": "bcc60135f698bbe83722987ef0705bfb2f389f9eb1a163007cbb4c9ceab301cf"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 618,
+      "sha256": "d601251b1c72b78a49f1a9dfa5038744604a0cfe46c1d963cdf7a62668d02857"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1018,
+      "sha256": "857c020e56f5fc0afdd34ff68f4fb2862ecb2c6725d07d039ede92c6f799a02b"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1075,
+      "sha256": "4017f6e0e060cee9bf66bff819c31f0402b2b8b17970e279c17c18b593980eff"
+    },
+    {
+      "path": "NOTICE",
+      "bytes": 855,
+      "sha256": "897f800970b35f727114f607aafc4b677beaa12c6350841b52eb9147a79d746b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7439,
+      "sha256": "4011d264c4779bf5092a9528ca8a3601f23e9aa906d5d00fd935af79919c75cc"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 839,
+      "sha256": "10a41abd54950a8f129ff5a78fe001c56331de6d6e1da92af2ac16840e84c511"
+    },
+    {
+      "path": "app/api/[...path]/route.ts",
+      "bytes": 308,
+      "sha256": "f3cb2d369b6289d02c82535a416d363f32eee2efccc4d55db4538fd12b6e0f64"
+    },
+    {
+      "path": "app/globals.css",
+      "bytes": 37341,
+      "sha256": "3d88219000090c6c63b6acaea2c440b0e24eff0624320c3008de4d8a759e503e"
+    },
+    {
+      "path": "app/layout.tsx",
+      "bytes": 547,
+      "sha256": "6d22d06570b8afc0dda9ec620d26f10516499d92741dd1f297c15897b266e8ec"
+    },
+    {
+      "path": "app/page.tsx",
+      "bytes": 116,
+      "sha256": "c8fa5b508bf29aff07d4548693902b79040da54ae7b77922ad06eb66764d8cec"
+    },
+    {
+      "path": "components/evidence-desk.tsx",
+      "bytes": 39401,
+      "sha256": "12f4bfea65954a1c8f20d5b8b39ddb57b6ba88e4fd558b4c9e3237038c589d08"
+    },
+    {
+      "path": "components/investigation-state.ts",
+      "bytes": 1313,
+      "sha256": "7cdae2ea5c9daf535200438461d7aa466eaa16d306ede719d9b669b321b1e8b3"
+    },
+    {
+      "path": "components/review-queue.tsx",
+      "bytes": 4408,
+      "sha256": "038b8b3dbdc8a719ffbbe65339394315cee930468ecfc681049e5c2e6b83fd9d"
+    },
+    {
+      "path": "components/ui-types.ts",
+      "bytes": 5954,
+      "sha256": "bde204aa52c1fd5da57fbf00113afa1abb4f0df0103b3fe613505c0db2ce6ca9"
+    },
+    {
+      "path": "data/source-lock.json",
+      "bytes": 35605,
+      "sha256": "7f9991b1bf63fdf5dbdf6a8b82b79a61e4397373c21e85f48aa2b26ac944ac4c"
+    },
+    {
+      "path": "data/sources.json",
+      "bytes": 7016,
+      "sha256": "cece3befaadbb0553c8266d9e09c4b31ddcf109a91291e3db4401fb39c5f94fb"
+    },
+    {
+      "path": "drizzle/0000_investigations.sql",
+      "bytes": 343,
+      "sha256": "dc39b351c82f1377bbcd174b0641ae301d656db60a12769fcf9ba8e6ec55eb71"
+    },
+    {
+      "path": "drizzle/0001_owner_index.sql",
+      "bytes": 85,
+      "sha256": "5273b4d3c131e7add7bae3cd54982452f149ec2f4855c3652e5ac1f4252ea974"
+    },
+    {
+      "path": "drizzle/0002_one_active.sql",
+      "bytes": 112,
+      "sha256": "be16cfcd83f3c49d7acb02c47ed95167cae580fdad39d247ee850b48d3ca09f2"
+    },
+    {
+      "path": "drizzle/0003_raw_exchanges.sql",
+      "bytes": 731,
+      "sha256": "1df88341552d057f9d9d3c20fabc3ee5d7e2f21528490936c4d25dc1167f6bb5"
+    },
+    {
+      "path": "lib/agent-types.ts",
+      "bytes": 3286,
+      "sha256": "4476adf7bf455165e6e1a490709749663d035356a81e2856f34b650b1aa33615"
+    },
+    {
+      "path": "lib/agent.ts",
+      "bytes": 27671,
+      "sha256": "35da7580c8cd330273c48d7bf96d8df7fbe64c76f1c3a1554d77b2159f7970b2"
+    },
+    {
+      "path": "lib/calculator.ts",
+      "bytes": 2837,
+      "sha256": "6fbed741b19135c3c6e7f33a3681b614583b0b296f1b6e4a3af018961b48530f"
+    },
+    {
+      "path": "lib/investigation-starters.ts",
+      "bytes": 3998,
+      "sha256": "889f72f7d504eb90dfc3154565c91562f6a3df02acc0d276bbbfa98fa7a773d9"
+    },
+    {
+      "path": "lib/raw-export.ts",
+      "bytes": 4262,
+      "sha256": "e760739486ac5858e3b8cc872126e4f151f4a40788b0d5c733d938caf61bb343"
+    },
+    {
+      "path": "lib/report-export.ts",
+      "bytes": 6295,
+      "sha256": "74d78b1531aa0f13efae87bd6a422357a303b91542b42cec322cf29bd324c63b"
+    },
+    {
+      "path": "lib/review-queue.ts",
+      "bytes": 1673,
+      "sha256": "06999389b75806cd54e89fadb2dbe3de782a688f2e391c88f06c8040f7d3a132"
+    },
+    {
+      "path": "lib/server-types.ts",
+      "bytes": 1083,
+      "sha256": "7856eba79fc301d6fa4efec886f9b83295529b17514bb675bd59d7b79220ad46"
+    },
+    {
+      "path": "lib/server.ts",
+      "bytes": 23571,
+      "sha256": "675de0044f7690f63f96c70cd7049b2b7333ebb96802184c3b478bdf21e2bef2"
+    },
+    {
+      "path": "lib/utils.ts",
+      "bytes": 177,
+      "sha256": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 324861,
+      "sha256": "5831acc50ad7f151b1f0fbf1fe7b274d44225662792e5d8e482f194a804dc841"
+    },
+    {
+      "path": "package.json",
+      "bytes": 2006,
+      "sha256": "5ffaba1bab9272035c8ec912380865cdc142ca46a38fe3e539a0e4febf4e6afd"
+    },
+    {
+      "path": "postcss.config.mjs",
+      "bytes": 94,
+      "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+    },
+    {
+      "path": "public/favicon.svg",
+      "bytes": 502,
+      "sha256": "6d2fd8a0873da5bee594298c4071d527731b6081b619cc969acda8c93161a151"
+    },
+    {
+      "path": "scripts/build-verified.sh",
+      "bytes": 661,
+      "sha256": "2ae5329ac860076070c9217a43106a15cb5ecf907a0f7baeb9ef903f76b53c68"
+    },
+    {
+      "path": "scripts/execution-profile.mjs",
+      "bytes": 624,
+      "sha256": "2e71116f4d2b70cff8bb70436f8dd5c709ec7ff62893424530f404e0193d3630"
+    },
+    {
+      "path": "scripts/install-ci.mjs",
+      "bytes": 1685,
+      "sha256": "4a5a92d60a08d0ba54effd8373da2da06284312c55b767287c68a0bec7200da7"
+    },
+    {
+      "path": "scripts/install-ci.sh",
+      "bytes": 6783,
+      "sha256": "10d8764a61be50351dc3496e13588270de7956f0aa5f1189c49cabb2d89fe5c0"
+    },
+    {
+      "path": "scripts/install-pnpm.sh",
+      "bytes": 9015,
+      "sha256": "a684c02c2b493dfbf262a66252a5cd36f81ca995a4024761728662ae63aa40c0"
+    },
+    {
+      "path": "scripts/npm-install.mjs",
+      "bytes": 7025,
+      "sha256": "9715c6a32d1d4a0289ef6376a0e819c3b6a6416b8a9877733d9fb4339ce626b6"
+    },
+    {
+      "path": "scripts/pnpm-install.mjs",
+      "bytes": 10633,
+      "sha256": "a83164e344c1947053def83b546be8115deaa827314bbaead7afe6b6451c5cdf"
+    },
+    {
+      "path": "scripts/prepare-sources.py",
+      "bytes": 10838,
+      "sha256": "c3be5e5b586d40fc82fd7c94a6724e1fba64c8d36447298adc229ccca30e02c9"
+    },
+    {
+      "path": "scripts/requirements-sources.txt",
+      "bytes": 47,
+      "sha256": "2bd308dbcf091b2b14dbe10144d41de41e827c5c7805e1af76923b3272cfba92"
+    },
+    {
+      "path": "scripts/run-framework.mjs",
+      "bytes": 993,
+      "sha256": "9bf9f41a29314cabe0238b8e9c540ec3f7b5a6adafc7c8fb6c3940722d061dca"
+    },
+    {
+      "path": "scripts/setup-local-db.mjs",
+      "bytes": 719,
+      "sha256": "447233dbfd1a0a31bb7ad004dd8e557a91a79677a56dd8bf7df5b4272ddb540c"
+    },
+    {
+      "path": "scripts/sites-env.mjs",
+      "bytes": 522,
+      "sha256": "21d7bde6acb9f716287e652c1b0e43ae4803d79be367ca2192fcba14740b5338"
+    },
+    {
+      "path": "scripts/sites-env.sh",
+      "bytes": 1600,
+      "sha256": "d18af7b222db748c9de257d5955b9d7f77ec350dab6321f114f0bc44c20388ac"
+    },
+    {
+      "path": "scripts/tool-environment.mjs",
+      "bytes": 791,
+      "sha256": "6da99286e0eb7905595ca851e68983bedf94a0f93814819d61f2b1f3a0342ba2"
+    },
+    {
+      "path": "scripts/vite/local-auth.ts",
+      "bytes": 5806,
+      "sha256": "2ecdd89f2abe134632234dabebae6cdfc2beb87251e4c539bbaf5f5d9b5f4fec"
+    },
+    {
+      "path": "scripts/vite/sites-vite-plugin.LICENSE",
+      "bytes": 1063,
+      "sha256": "7de1e115d165f176e68f962acdb809b5ab8d8ae78d3981e0701392b2ac50c713"
+    },
+    {
+      "path": "scripts/vite/sites-vite-plugin.ts",
+      "bytes": 1797,
+      "sha256": "4cf38a2692d96ff675d5697040c3d8b8de6efde530c4542caf8abd44ec394c84"
+    },
+    {
+      "path": "tests/engine-raw-export.test.ts",
+      "bytes": 2879,
+      "sha256": "ce45066cf0c815f10e429a5bca1271b6dbe8175096c7a92bab36684b16b8e6ec"
+    },
+    {
+      "path": "tests/engine.test.ts",
+      "bytes": 13347,
+      "sha256": "5031cdb6c0f3cf471cfaa10b176d638bdd11ab480c8824fcb798e66cbb61c654"
+    },
+    {
+      "path": "tests/investigation-starters.test.ts",
+      "bytes": 1043,
+      "sha256": "6e0ce2a4edd8159d10e86fb39a42087ca884a08fdac1506b41b4e34c81f73025"
+    },
+    {
+      "path": "tests/report-export.test.ts",
+      "bytes": 4398,
+      "sha256": "df42b0ad0b850f6d0e744949dffef7792efbd6331f73c355e4604b4a635f3ae7"
+    },
+    {
+      "path": "tests/review-queue.test.ts",
+      "bytes": 1037,
+      "sha256": "400c2ddaa3e551d9218f42d97d88e7a5d0589cf2b5ab9530054756e3cfdcc6ab"
+    },
+    {
+      "path": "tests/server.test.ts",
+      "bytes": 22611,
+      "sha256": "1a53ebf95e03375752980782606d5eea7d79e5df47aa7f9ee4897d94a9e9085a"
+    },
+    {
+      "path": "tests/test_source_reproduction.py",
+      "bytes": 3571,
+      "sha256": "9e6b13bc0c0b0a6bfe75a2db31d885fd3f859a677887b8446c02259adf527819"
+    },
+    {
+      "path": "tests/ui-state.test.ts",
+      "bytes": 2275,
+      "sha256": "16f5f6336dd496c9a9895024f31c5966f591a6dc68cf377c11ed1dac07e29aca"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 877,
+      "sha256": "06bfea8873ef9cd3e7780dfc43aa7a60776003936aace8993a880361ce2e4906"
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "path": "vendor/shadcn-tailwind-4.13.0.css",
+      "bytes": 16041,
+      "sha256": "bc7d83425702955b4cb67cb14ede9d603f9d912376d57a2d81d661094d2a782a"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 1964,
+      "sha256": "9d6b9c02fe5cdc4bd4eaeefda977b309f63ad573d586e6ac10ab8bc75bd925f9"
+    },
+    {
+      "path": "worker/index.ts",
+      "bytes": 912,
+      "sha256": "bd5892c320867b0fd83bf0a493f567a2ead4c6d9be9392021265129acc0ec214"
+    },
+    {
+      "path": "wrangler.local.json",
+      "bytes": 389,
+      "sha256": "e7120430589240b6a1e44f79bdf5a34d65ecbadb792c81cc243038aa8e2fa0ec"
+    }
+  ],
+  "sourcePdfsIncluded": false,
+  "sourcePageTextIncluded": false,
+  "sourceImagesIncluded": false,
+  "userRecordsIncluded": false,
+  "hostedIdentityIncluded": false,
+  "paidCallsMadeByPackaging": 0,
+  "licenseScope": "Owned application code only; see NOTICE."
+}

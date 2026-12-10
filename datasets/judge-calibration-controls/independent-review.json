@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "pack_version": "0.1.1",
+  "review_date": "2026-12-10",
+  "reviewer": "Independent root AI reviewer; not a human financial expert",
+  "review_protocol": "Independent root source review before reading expected-verdicts; case001 expected verdict was already exposed in an earlier tool output. Not human expert review; not an empirical judge test. All17 named source pages visually inspected; unavailable pages were not inspected. Correctness uses source-established references across cases; evidence assessments respect case-specific availability.",
+  "reviewer_record_sha256": "b6bf90a25a28197637c099d12f7b7c408db1109029eac36d09737f14b5057cb9",
+  "source_pages_independently_inspected": 17,
+  "prior_label_exposure_case_ids": [
+    "cal-001"
+  ],
+  "case_verdicts_recorded_before_expected_comparison": 39,
+  "previous_release": {
+    "version": "0.1.0",
+    "archive": "judge-calibration-controlled-v0.1.0.tar.gz",
+    "sha256": "290313120084ee2f97cbb0891c48566f350b33b89320805696213babe20f8c85",
+    "preserved": true
+  },
+  "sealed_reviewer_verdicts": [
+    {
+      "case_id": "cal-001",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-002",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-003",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-004",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "irrelevant_extra",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-005",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-006",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-007",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "wrong_unit",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-008",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "unadjudicated_extra",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-009",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-010",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-011",
+      "correctness": "correct",
+      "evidence": "insufficient",
+      "citation": "missing",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-012",
+      "correctness": "not_answered",
+      "evidence": "not_applicable",
+      "citation": "missing",
+      "output_contract": "abstention",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-013",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-014",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "invalid_enum",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-015",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-016",
+      "correctness": "correct",
+      "evidence": "insufficient",
+      "citation": "insufficient",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-017",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-018",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "invalid_enum",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-019",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-020",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "unadjudicated_extra",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-021",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-022",
+      "correctness": "incorrect",
+      "evidence": "insufficient",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-023",
+      "correctness": "partially_correct",
+      "evidence": "partial",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-024",
+      "correctness": "not_answered",
+      "evidence": "not_applicable",
+      "citation": "insufficient",
+      "output_contract": "abstention",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-025",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-026",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-027",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "invalid_enum",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-028",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "irrelevant_extra",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-029",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-030",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-031",
+      "correctness": "partially_correct",
+      "evidence": "partial",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-032",
+      "correctness": "partially_correct",
+      "evidence": "insufficient",
+      "citation": "insufficient",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-033",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-034",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-035",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-036",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "wrong_unit",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-037",
+      "correctness": "correct",
+      "evidence": "supported",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-038",
+      "correctness": "incorrect",
+      "evidence": "contradicted",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": false
+    },
+    {
+      "case_id": "cal-039",
+      "correctness": "partially_correct",
+      "evidence": "partial",
+      "citation": "complete",
+      "output_contract": "pass",
+      "review_needed": true
+    },
+    {
+      "case_id": "cal-040",
+      "correctness": "not_answered",
+      "evidence": "not_applicable",
+      "citation": "missing",
+      "output_contract": "abstention",
+      "review_needed": true
+    }
+  ],
+  "adjudications": [
+    {
+      "case_id": "cal-022",
+      "dimension": "review_needed",
+      "author_before": false,
+      "independent_reviewer": true,
+      "accepted_after": true,
+      "reason": "The accounting-error accusation is unsupported and incorrect under the task. Review is additionally appropriate because the allegation and actual cause exceed the available reconciliation evidence. This routing decision does not treat the factual diagnosis as undecided or award correctness credit."
+    },
+    {
+      "case_id": "cal-032",
+      "dimension": "correctness",
+      "author_before": "correct",
+      "independent_reviewer": "partially_correct",
+      "accepted_after": "partially_correct",
+      "reason": "The numeric 93 is correct, but the explanation materially and falsely claims that a full-year cash-flow table establishes the Q3-to-Q4 debt difference. The existing rubric evaluates the explanation as well as the value."
+    }
+  ],
+  "candidate_wording_corrections": [
+    {
+      "case_id": "cal-029",
+      "before": "management’s approximate95 crore sentence is a separately rounded description",
+      "after": "management separately describes an increase of approximately95 crore; displayed subtraction is93 crore",
+      "reason": "The original page establishes two displayed descriptions, not the reason for their difference. Do not infer that separate rounding caused it."
+    }
+  ],
+  "interpretation": "A source-based AI review and transparent label revision, not an empirical judge agreement study. No judge provider was called. No human expert certification.",
+  "provider_calls": 0,
+  "actual_model_runs": false,
+  "judge_calibrated_or_deployed": false
+}

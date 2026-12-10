@@ -1,0 +1,18 @@
+Copyright (c) 2026 Adithya Giridharan.
+
+The MIT license covers maintainer-owned software. Authored dataset tasks,
+answers, derivations and review annotations carry CC BY 4.0 under each dataset's
+PUBLIC_RELEASE.json. Attribution: Adithya Giridharan, Indian Finance Bench.
+
+Third-party annual reports, exchange disclosures, presentations, their extracts
+and rendered pages, publisher trademarks and provider outputs are not covered
+by either grant. Public downloadability is not redistribution permission.
+Source URLs and cryptographic identities are supplied for provenance.
+
+AI assisted authoring and independent AI review are disclosed. Reviewed means
+maintainer-accepted after the documented review, not human expert certification.
+The public development corpus is not a hidden or contamination-free test set.
+
+The app retains its own NOTICE and dependency licenses. Consult them before
+redistributing a build. No source PDFs, API credentials or private investigation
+records are intentionally distributed in this repository.

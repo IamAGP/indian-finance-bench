@@ -1,0 +1,15 @@
+{
+  "harness_origin": "finance-agent-v2.1.0rc1 release, corrected 2.0.0rc1 harness identity retained",
+  "harness_files": {
+    "__init__.py": "d83af9dc007f0ca997670f34663e136f1a8471f117fbeafca9bcbb8173b96800",
+    "__main__.py": "647e13f5fdc478c319286b871a0f27d885d2ffe45d4ffebe7d8d5614cdff1501",
+    "core.py": "75c99b1cb989c38afab5a37970653d6cdf3e22346fce7028f7dbb47e20e6e1f3",
+    "export.py": "31d2cb0335c6e605b7fe6c0ce5b74a5eaa07159cb80cd47feef73843c32b4047",
+    "grading.py": "fee9cd483bcdbc0b8939277f83acde12ec00d9df6e1dc8bb1d0a459580bb636e",
+    "identity.py": "162171fdc52d2df48333eb61aed117627d2c36c7ad7aab6bc7497c0643370ba9",
+    "runtime.py": "f955616032a414b04a1a27949e7bc1f9f07d1f385b813e20a487cb0ce6c8e2e4",
+    "visual.py": "9823aaf26d1461258438e6a166d9bf1499c0f3cb085be700a0239d37bdec2fef"
+  },
+  "public_records_manifest_sha256": "b21b2ebbb2fda8923fade860b49450469cdcdd5721451ae98977499330d35055",
+  "paid_evaluation_performed": false
+}

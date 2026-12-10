@@ -1,0 +1,41 @@
+{
+  "origin": "Independently transcribed inputs from visually inspected originals; arithmetic checks only, not a semantic judge.",
+  "checks": [
+    {
+      "anchor_id": "a01",
+      "expression": "81 - 169",
+      "expected": "-88.00",
+      "unit": "INR crore"
+    },
+    {
+      "anchor_id": "a02",
+      "expression": "20721 / 10",
+      "expected": "2072.10",
+      "unit": "INR crore"
+    },
+    {
+      "anchor_id": "a03",
+      "expression": "2 * (149.4 + 350.8 + 200) + 30 + 400 + 850 + 5350 - 2 * 8.8",
+      "expected": "8012.80",
+      "unit": "MHz"
+    },
+    {
+      "anchor_id": "a08",
+      "expression": "1928 - 1835",
+      "expected": "93.00",
+      "unit": "INR crore"
+    },
+    {
+      "anchor_id": "a09",
+      "expression": "21.4 - 16.6",
+      "expected": "4.80",
+      "unit": "percentage points"
+    },
+    {
+      "anchor_id": "a10",
+      "expression": "2382.88 + 2330.96 - 94.59 - 3.15",
+      "expected": "4616.10",
+      "unit": "INR million"
+    }
+  ]
+}

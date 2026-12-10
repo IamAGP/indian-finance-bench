@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this record and the exact source commit you used."
+type: software
+title: "Evidence Desk: an auditable Indian financial investigation workspace"
+authors:
+  - family-names: Giridharan
+    given-names: Adithya
+version: 0.3.1
+date-released: 2026-12-10
+license: MIT
+abstract: >-
+  An AI-assisted financial investigation workspace with original-page source inspection,
+  cited findings, arithmetic traces, saved investigations, and separate reviewer annotations.
+  Source acquisition is hash-verified; third-party filing bytes are not covered by the code license.

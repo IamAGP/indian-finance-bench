@@ -1,0 +1,29 @@
+{
+  "accepted_hashes": {
+    "data/gold/dev.jsonl": "638906148dbbddd202d27bb055fa618aa2f8c6e019df8ad344d3ff413ef98342",
+    "data/tasks/dev.jsonl": "a3cb9b41748c8835fae7a77534e347a9eda33674ca28fdd4a57f02ed702bf903"
+  },
+  "credit_replacement_map": {
+    "d6c_muthoot_lcr_inflow_cap": "d6c_replacement_001",
+    "d6c_pnb_cash_balance_vs_cashflow": "d6c_replacement_002",
+    "d6c_shriram_oneoff_pat_and_split_dividend": "d6c_replacement_003"
+  },
+  "hash_scope": "accepted_hashes and sealed_solution_input_hashes identify the pre-export input bytes. PACKAGE_MANIFEST.json records those input hashes and the canonical exported output hashes separately.",
+  "reporting_field_mapping": {
+    "d6r_reporting_001": {
+      "naive_improvement_overstatement": "naive_improvement_signed_bias"
+    }
+  },
+  "reporting_replacement_map": {
+    "d6r_reporting_013": "d6r_reporting_replacement_001"
+  },
+  "review_method": "Separate AI author and reviewer. Original and replacement answers sealed before key comparison. Credit revisions disclose prior original-key exposure. Reporting wording adjudicated after seal. No human expert certification or new model evaluation.",
+  "sealed_solution_input_hashes": {
+    "review/credit-original-solutions.jsonl": "fdf9c5ebfb635c44fee0392aab86b1d53002032eb497ea9805a283a06c6532f1",
+    "review/credit-replacement-solutions.jsonl": "7c29873752bcb6952100bd1d7c92cc59acf25f995ca62f6d8fb5bf8f1f199ea8",
+    "review/credit-revised-solutions.jsonl": "e7c4c88f73e5e37fac6e0000098542c117d6ae789411e7d2cdb76eac5762d2f9",
+    "review/reporting-original-solutions.jsonl": "15d444e9986b4721900f8e22ef4cc44d3229f7689742a5e457424362416b4690",
+    "review/reporting-replacement-solutions.jsonl": "6bee8da78050537d4f1bc6851036f19465544382adfa39e4adbf9395eb9d1eb2"
+  },
+  "solution_scope": "Retained original, superseded and replacement solves are review records, not the accepted task count. Accepted data/tasks contains60; data/gold contains226checks. Source-only root reporting solutions use a different record shape from credit solutions."
+}

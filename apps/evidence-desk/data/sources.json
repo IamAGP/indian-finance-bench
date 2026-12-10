@@ -1,0 +1,112 @@
+[
+  {
+    "id": "hul_fy25_results",
+    "title": "March quarter and FY2024-25 financial results",
+    "issuer": "Hindustan Unilever Limited",
+    "period": "FY2024-25; year ended 2025-03-31 and comparative periods",
+    "pageCount": 20,
+    "description": "Official issuer PDF linked in quarterly results index. Keep standalone and consolidated columns separate. Text extraction requires visual checks for scanned or malformed tables.",
+    "url": "https://www.hul.co.in/files/hul-mq25-results.pdf",
+    "sha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39"
+  },
+  {
+    "id": "icici_fy25_presentation",
+    "title": "Q4-2025 Performance review",
+    "issuer": "ICICI Bank Limited",
+    "period": "Year ended March 31, 2025 and comparative periods",
+    "pageCount": 62,
+    "description": "Official issuer disclosure. Presentation event date is context, not verified upload date. All physical pages extracted; local evaluation scope only. retrieved_at records the acquisition-attempt start in UTC. Extraction log records the later processing completion. No redistribution license or rights clearance is asserted.",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/about-us/2025/2025-04-Q4-2025-investor-presentation.pdf",
+    "sha256": "d8ad2afe6435ff19eea02d2b752c88b8536b88047c9fc13f2fe1859c1e576bb5"
+  },
+  {
+    "id": "wipro_fy25_q4_press_release",
+    "title": "Results for the Quarter and Year ended March 31, 2025",
+    "issuer": "Wipro Limited",
+    "period": "Quarter and year ended 2025-03-31; June 2025 quarterly outlook",
+    "pageCount": 13,
+    "description": "Complete issuer PDF retained with all physical pages. No access-control bypass or identity spoofing. Financial period is distinct from release date.",
+    "url": "https://www.wipro.com/content/dam/nexus/en/investor/quarterly-results/2024-2025/q4fy25/press-release-q4fy25.pdf",
+    "sha256": "723973e961dc279435d6f42dcb87e444431f7be8aee41ac3d08f28e1de7c5230"
+  },
+  {
+    "id": "paytm_fy25_earnings",
+    "title": "Q4 FY2025 earnings release",
+    "issuer": "One 97 Communications Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 19,
+    "description": "Complete official issuer filing. Distinguish statutory measures from management adjustments, entity scope, actuals and outlook. Page references are physical PDF pages.",
+    "url": "https://paytm.com/document/ir/financial-results/Paytm_Q4_FY_2025_Earnings_Release_INR.pdf",
+    "sha256": "2e43cd3336f038ceb2b0d75a7d48a4ffe80ea5ca1972bf5d4c95707a01ffeaf5"
+  },
+  {
+    "id": "paytm_fy26_earnings",
+    "title": "Q4 FY2026 earnings release",
+    "issuer": "One 97 Communications Limited",
+    "period": "Quarter and year ended March 31, 2026",
+    "pageCount": 19,
+    "description": "Complete official issuer filing. Distinguish statutory measures from management adjustments, entity scope, actuals and outlook. Page references are physical PDF pages.",
+    "url": "https://paytm.com/document/ir/financial-results/fy2025-26/Paytm_Earning_Release_Q4-FY-2026.pdf",
+    "sha256": "cbc45d06d41ca04f431b9e94eeebddb047e7b1f278061b5fe140e089fcff1b81"
+  },
+  {
+    "id": "vodafone_idea_fy25_quarterly",
+    "title": "Quarterly report March 2025",
+    "issuer": "Vodafone Idea Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 19,
+    "description": "Complete official issuer filing. Distinguish statutory measures from management adjustments, entity scope, actuals and outlook. Page references are physical PDF pages.",
+    "url": "https://www.myvi.in/content/dam/microsite/pdfs/Results/FY2024-25/Q4FY25/VIL-QR-Q4FY25.pdf",
+    "sha256": "20759cc142e34a2b3915042072e4f5f8cfdb452f0369e3b7eac67b6eca459813"
+  },
+  {
+    "id": "vedanta_fy25_presentation",
+    "title": "Q4 FY2025 earnings presentation",
+    "issuer": "Vedanta Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 44,
+    "description": "Complete official issuer filing. Distinguish statutory measures from management adjustments, entity scope, actuals and outlook. Page references are physical PDF pages.",
+    "url": "https://www.vedantalimited.com/uploads/investor-overview/financial-results/Q4FY25_EarningsPresentation_vFinal3.pdf",
+    "sha256": "70f60d942b37b2f763599d714b965b9049f592c49c3c3d3f3b752924cfd68901"
+  },
+  {
+    "id": "vedanta_fy25_results",
+    "title": "Board outcome and audited FY2025 financial results",
+    "issuer": "Vedanta Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 38,
+    "description": "Complete official issuer filing. Distinguish statutory measures from management adjustments, entity scope, actuals and outlook. Page references are physical PDF pages.",
+    "url": "https://www.vedantalimited.com/uploads/stock-exchange-announcements/2025-26/outcome-of-board-meeting-financial-results-4qfy25.pdf",
+    "sha256": "65fa356815213c0fbbb227bc6f047e730610ea52ea6b203c221f70142309ae24"
+  },
+  {
+    "id": "eclerx_fy25_presentation",
+    "title": "Q4 FY2025 investor presentation",
+    "issuer": "eClerx Services Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 12,
+    "description": "Complete official issuer filing in this private research workspace. Distinguish management adjustments, consolidated and standalone figures, and reporting periods. Physical PDF page numbers are used. Third-party material; no redistribution license asserted.",
+    "url": "https://eclerx.com/wp-content/uploads/2025/05/Quarterly-Investor-Presentation.pdf",
+    "sha256": "2cfc906fc0bedfe25727dc8416da77deb1ef2bba1e9de0f82ff8879d2f7e0f0f"
+  },
+  {
+    "id": "ceat_fy25_results",
+    "title": "Q4 FY2025 results and investor presentation",
+    "issuer": "CEAT Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 43,
+    "description": "Complete official issuer filing in this private research workspace. Distinguish management adjustments, consolidated and standalone figures, and reporting periods. Physical PDF page numbers are used. Third-party material; no redistribution license asserted.",
+    "url": "https://www.ceat.com/content/dam/ceat/pdf/c20fb7a4-3256-4cf1-88d7-c2791a6baa03.pdf",
+    "sha256": "c72bdbdcb3cd258878d44a898dd22c2be616c96efedc512343314f51301edc15"
+  },
+  {
+    "id": "page_industries_fy25_presentation",
+    "title": "Q4 FY2025 investor presentation",
+    "issuer": "Page Industries Limited",
+    "period": "Quarter and year ended March 31, 2025",
+    "pageCount": 32,
+    "description": "Complete official issuer filing in this private research workspace. Distinguish management adjustments, consolidated and standalone figures, and reporting periods. Physical PDF page numbers are used. Third-party material; no redistribution license asserted.",
+    "url": "https://pageind.com/cdn/shop/files/Investor_Presentation_2024__Q4.pdf?v=8239417664929014383",
+    "sha256": "1ed9c2cba912007ed5a8d92f91c395cc3438d5f305fbc34f4aca90364a9b7801"
+  }
+]

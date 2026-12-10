@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+.sites-runtime/
+.venv/
+outputs/
+.dev.vars*
+.env*
+*.tsbuildinfo
+next-env.d.ts
+public/sources/
+data/pages.json
+data/source-integrity.json
+__pycache__/
+.DS_Store

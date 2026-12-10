@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.next/
+.vinext/
+.wrangler/
+.sites-runtime/
+dist/
+outputs/
+*.tsbuildinfo
+.env*
+!.env.example
+*.pdf
+*.sqlite*
+.DS_Store

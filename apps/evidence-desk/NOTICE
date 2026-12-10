@@ -1,0 +1,12 @@
+Evidence Desk — Indian Finance Bench
+Project direction and maintainer: Adithya Giridharan.
+Implementation and initial review were AI-assisted. No human financial-expert certification is implied.
+
+The MIT license covers the owned application implementation and accompanying software documentation.
+It does not grant rights to third-party issuer PDFs, extracted text, rendered images, trademarks,
+model outputs, benchmark datasets, or private investigation records. The clean source package excludes
+issuer document bytes and private records. Source URLs, hashes and acquisition instructions are included.
+
+Vendored Sites Vite/local-auth integration retains its upstream MIT notice in
+scripts/vite/sites-vite-plugin.LICENSE. Vendored shadcn stylesheet retains
+vendor/shadcn-tailwind-4.13.0.LICENSE.md. Installed packages retain their respective licenses.
