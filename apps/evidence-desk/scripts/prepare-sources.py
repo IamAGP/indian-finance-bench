@@ -5,8 +5,8 @@ No benchmark answers, credentials or cloud archives are inputs.
 """
 from pathlib import Path
 from collections import defaultdict
-import argparse, hashlib, json, math, re, shutil, tempfile
-import urllib.request, urllib.parse
+import argparse, hashlib, json, math, re, shutil, sys, tempfile
+import urllib.error, urllib.request, urllib.parse
 APP = Path(__file__).resolve().parents[1]
 
 def digest(path):
@@ -71,7 +71,17 @@ def fetch_locked(source, target):
     url = urllib.parse.urlsplit(source['url'])
     if url.scheme != 'https' or not url.hostname or url.username or url.password:
         raise ValueError('Source URL must be unauthenticated HTTPS')
-    with urllib.request.build_opener(LockedRedirect(url.hostname)).open(source['url'], timeout=45) as response:
+    doc_id = source['id']
+    opener = urllib.request.build_opener(LockedRedirect(url.hostname))
+    print(f'Downloading {doc_id}', file=sys.stderr, flush=True)
+    try:
+        response = opener.open(source['url'], timeout=45)
+    except urllib.error.HTTPError as error:
+        error.close()
+        raise RuntimeError(f'Download failed for {doc_id}: HTTP {error.code}') from None
+    except (urllib.error.URLError, TimeoutError):
+        raise RuntimeError(f'Download failed for {doc_id}: network error') from None
+    with response:
         final = urllib.parse.urlsplit(response.url)
         if final.scheme != 'https' or final.hostname != url.hostname:
             raise ValueError(f'Unexpected source redirect: {source["id"]}')

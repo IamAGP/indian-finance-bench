@@ -1,6 +1,8 @@
 """Synthetic regression fixtures for verification; no network or financial-answer claims."""
 from pathlib import Path
-import copy, hashlib, importlib.util, json, tempfile, unittest, urllib.request
+from contextlib import redirect_stderr
+from unittest.mock import Mock, patch
+import copy, hashlib, importlib.util, io, json, tempfile, unittest, urllib.error, urllib.request
 SPEC=importlib.util.spec_from_file_location('prepare_sources',Path(__file__).resolve().parents[1]/'scripts/prepare-sources.py')
 source=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(source)
 
@@ -40,4 +42,47 @@ class SourceTests(unittest.TestCase):
         for url in ['https://other.example/a','http://issuer.example/a','https://u:p@issuer.example/a']:
             with self.assertRaisesRegex(ValueError,'before fetch'):handler.redirect_request(req,None,302,'Found',{},url)
         self.assertEqual(handler.redirect_request(req,None,302,'Found',{},'https://issuer.example/b').full_url,'https://issuer.example/b')
+
+    def test_http_error_reports_source_and_status_after_flushing_progress(self):
+        row = {'id':'second_filing', 'url':'https://issuer.example/filing.pdf?private-query'}
+        output = io.StringIO()
+        progress = Mock(wraps=output)
+        body = io.BytesIO(b'private response body')
+
+        def refuse(url, timeout):
+            self.assertEqual(output.getvalue(), 'Downloading second_filing\n')
+            progress.flush.assert_called_once_with()
+            raise urllib.error.HTTPError(url, 403, 'private remote reason', {}, body)
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            redirect_stderr(progress),
+            patch.object(urllib.request, 'build_opener') as factory,
+        ):
+            target = Path(directory) / 'original.pdf'
+            factory.return_value.open.side_effect = refuse
+            with self.assertRaisesRegex(RuntimeError, '^Download failed for second_filing: HTTP 403$') as caught:
+                source.fetch_locked(row, target)
+            self.assertTrue(caught.exception.__suppress_context__)
+            factory.return_value.open.assert_called_once_with(row['url'], timeout=45)
+            self.assertFalse(target.exists())
+            self.assertTrue(body.closed)
+
+    def test_transport_error_omits_private_reason_and_does_not_retry(self):
+        row = {'id':'first_filing', 'url':'https://issuer.example/filing.pdf'}
+        for failure in (urllib.error.URLError('private endpoint detail'), TimeoutError('private connection detail')):
+            with (
+                self.subTest(error=type(failure).__name__),
+                tempfile.TemporaryDirectory() as directory,
+                redirect_stderr(io.StringIO()) as progress,
+                patch.object(urllib.request, 'build_opener') as factory,
+            ):
+                target = Path(directory) / 'original.pdf'
+                factory.return_value.open.side_effect = failure
+                with self.assertRaisesRegex(RuntimeError, '^Download failed for first_filing: network error$') as caught:
+                    source.fetch_locked(row, target)
+                self.assertTrue(caught.exception.__suppress_context__)
+                self.assertEqual(progress.getvalue(), 'Downloading first_filing\n')
+                factory.return_value.open.assert_called_once_with(row['url'], timeout=45)
+                self.assertFalse(target.exists())
 if __name__=='__main__':unittest.main()

@@ -374,8 +374,8 @@
     },
     {
       "path": "scripts/prepare-sources.py",
-      "bytes": 10838,
-      "sha256": "c3be5e5b586d40fc82fd7c94a6724e1fba64c8d36447298adc229ccca30e02c9"
+      "bytes": 11282,
+      "sha256": "5b4431acea48b52cf72e5672a221e5280b7c4d5546efd84248a28eb74e6fafd9"
     },
     {
       "path": "scripts/requirements-sources.txt",
@@ -469,8 +469,8 @@
     },
     {
       "path": "tests/test_source_reproduction.py",
-      "bytes": 3571,
-      "sha256": "9e6b13bc0c0b0a6bfe75a2db31d885fd3f859a677887b8446c02259adf527819"
+      "bytes": 6076,
+      "sha256": "d05b666f2f04775b8835ec770438b7535c794860756880efb0d984ad8d7f9be8"
     },
     {
       "path": "tests/ui-state.test.ts",
