@@ -8,6 +8,7 @@ Created and maintained by **Adithya Giridharan**. Built with AI assistance; revi
 - **[Run Evidence Desk locally](apps/evidence-desk/README.md):** an investigation workspace with original-page evidence, cited findings, calculations, follow-ups, saved investigations and expert review. The maintainer's hosted workspace remains private.
 - **Inspect 160 reviewed tasks and 503 answer checks:** [60 financial-evidence tasks](datasets/depth6-60/) and [100 operating-economics and transaction tasks](datasets/depth7-100/). Each subset includes reference answers, source identities and review provenance. The [complete 2,295-question catalog](datasets/catalog/) is also included; reviewed answer keys here cover the 160-task subset.
 - **[Examine judge-calibration controls](datasets/judge-calibration-controls/):** 40 synthetic candidate responses across 10 real task/field anchors and five issuers. They separate answer meaning, evidence, citations and output-contract compliance. Source-based AI review and its disagreements are documented; these are development controls, not actual model runs or measured judge performance.
+- **[Use 31 professional development investigations](datasets/professional-31/):** a separate text track with 141 numerical anchors and one categorical check, source reconstruction, a [provider-independent workbench](tools/finance-workbench/) and evaluator references kept outside agent input. The 2,295-task baseline remains unchanged; no new model score or calibrated semantic judge is claimed.
 
 ## Evidence Desk 0.3.5
 

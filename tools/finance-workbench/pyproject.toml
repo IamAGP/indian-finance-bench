@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifb-professional-workbench"
+version = "0.1.0.dev0"
+description = "Local provider-independent financial workbench and auditable JSONL supervisor"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+license = {file = "LICENSE"}
+authors = [{name = "Adithya Giridharan"}]
+
+[project.optional-dependencies]
+source = ["indian-finance-bench-core==2.0.0rc1+jsonl20261211"]
+
+[project.scripts]
+finance-workbench = "finance_workbench.__main__:cli"
+
+[tool.setuptools]
+packages = ["finance_workbench"]
+include-package-data = false

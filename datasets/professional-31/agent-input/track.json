@@ -1,0 +1,40 @@
+{
+  "track_id": "professional_source_workbench",
+  "status": "development",
+  "version": "0.1.0-dev",
+  "task_count": 31,
+  "structured_check_count": 142,
+  "numeric_anchor_count": 141,
+  "categorical_anchor_count": 1,
+  "issuer_labels": 17,
+  "source_documents": 31,
+  "task_schema_track_field": "frozen_corpus identifies text modality; execution uses this separate professional track",
+  "environment": "professional-source-workbench/0.1.0-dev",
+  "required_deliverables": [
+    "structured_answers",
+    "workpaper_artifact",
+    "memo_artifact"
+  ],
+  "baseline_change": false,
+  "baseline_catalog_task_count": 2295,
+  "numeric_grading": "reviewed anchor tolerances; source locations reported separately from entailment",
+  "professional_grading": "requires evidence/artifact semantic assessment; no calibrated automatic score",
+  "model_evaluations": 0,
+  "human_expert_certification": false,
+  "split": "development_only; keep issuer/report and correlated mechanism bundles together in future splits",
+  "authoring": "AI authored; independent AI blind solves sealed before key comparison; held variants excluded",
+  "public_contents": [
+    "tasks",
+    "source metadata and hashes",
+    "track contract",
+    "review summary"
+  ],
+  "excluded": [
+    "issuer PDF bytes",
+    "extracted text",
+    "gold keys",
+    "private rubrics",
+    "blind solutions",
+    "model run data"
+  ]
+}

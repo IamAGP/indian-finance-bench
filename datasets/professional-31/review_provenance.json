@@ -1,0 +1,103 @@
+{
+  "assembled_at": "2026-12-11T14:14:53.064640+00:00",
+  "lanes": [
+    {
+      "lane": "credit",
+      "accepted_task_ids": [
+        "pd8c_aarti_quarterly_revolver",
+        "pd8c_aarti_treasury_risk_budget",
+        "pd8c_aegis_collateral_release",
+        "pd8c_aegis_deposit_delay_runway",
+        "pd8c_aegis_recurring_funding_quality",
+        "pd8c_deepak_project_funding_gate",
+        "pd8c_jk_cash_funded_capex_gate",
+        "pd8c_jk_liquidity_rating_gate"
+      ],
+      "candidate_tasks_sha256": "08da09dab6a2b111859952e25dc98e6a0f8cd82a723ea14631bb03cd41245e4b",
+      "candidate_gold_sha256": "ff4f6f4faa5a65787496f97288b15891cce99a627561c1c35b7210b43b192200",
+      "candidate_rubric_sha256": "3f76d1ee08dcaa8521172a348c493f8cc27b3203341ac16d9530375d3fc354aa",
+      "source_manifest_sha256": "d278ccbbc4e7d8d1941999e2dfb06cd1d6382f48d798adabd656e776d55efe1a",
+      "question_replacements": [],
+      "blind_seal_sha256": "8e37af8f650e8b1ae738ab3c2ac2e6c676c15537f8e7b2df3869897111e59804"
+    },
+    {
+      "lane": "valuation",
+      "accepted_task_ids": [
+        "pdv_craftsman_minority_finance",
+        "pdv_craftsman_turnaround_hurdle",
+        "pdv_laurus_bio_dilution",
+        "pdv_laurus_dcf_rate_scope",
+        "pdv_navin_capital_rationing",
+        "pdv_navin_partner_payment_risk",
+        "pdv_syngene_cash_gate",
+        "pdv_syngene_sunk_cost_dcf"
+      ],
+      "candidate_tasks_sha256": "0b37474c95b4d5ee09c6e23a81aec279c32052641e204f286c339164861d528c",
+      "candidate_gold_sha256": "67f9ca11bf30530937943bb1d5341337a10f2ffadc92ddb7b28517fdcc9bb2f8",
+      "candidate_rubric_sha256": "8452b74f466b679b864512eeac1573c1a11c73a98d9c0fe7fd94f39f9422ea6c",
+      "source_manifest_sha256": "f98fedacf1e5a3930c85d58c871d5a9f132268689dd14f1f9addc236444582e5",
+      "question_replacements": [],
+      "blind_seal_sha256": "5ef84922b0688f54cc17e0bea94290832e1e3b84838a51e4f4d029e414c46dc3"
+    },
+    {
+      "lane": "reporting",
+      "accepted_task_ids": [
+        "pd_reporting_atul_subsidiary_reclassification",
+        "pd_reporting_hitachi_rpt_envelope",
+        "pd_reporting_jb_contingency_workpaper",
+        "pd_reporting_jb_license_recognition",
+        "pd_reporting_ptc_control_remediation",
+        "pd_reporting_ptc_disposal_scope",
+        "pd_reporting_ptc_surcharge_quality",
+        "pd_reporting_tii_goodwill_review",
+        "pd_reporting_tii_group_audit_scope"
+      ],
+      "candidate_tasks_sha256": "8bda5d41dd83bf24cd4077b90172be5f397498047354256b351fc8932c947457",
+      "candidate_gold_sha256": "56ff55808201e312bdb3287ac2e977874428e9f3bfc140e92916dd35b5b571d3",
+      "candidate_rubric_sha256": "f1662adc3a441b520c68f564e5d13317b25247150e0272dbefc63c5abefc5ac8",
+      "source_manifest_sha256": "d71b87f8c39d4436f88085eeb22098517c12804e2f5707a1a6e04a719032c081",
+      "question_replacements": [
+        {
+          "task_id": "pd_reporting_ptc_surcharge_quality",
+          "before": "In the memo reconcile the direction reversal,",
+          "after": "In the memo assess whether this normalization changes the earnings-trend conclusion,",
+          "reason": "Root-reviewed removal of a directional answer hint; inputs and expected values unchanged."
+        }
+      ],
+      "blind_seal_sha256": "6780afad2ed089318599aceb08221db28dc8e864b3f1592eb54dad963288a46f"
+    },
+    {
+      "lane": "risk",
+      "accepted_task_ids": [
+        "pd9r_digit_development_capital",
+        "pd9r_digit_lob_capital_switch",
+        "pd9r_karnataka_dual_horizon_funding",
+        "pd9r_karnataka_irrbb_hedge_selection"
+      ],
+      "candidate_tasks_sha256": "d81ad733a8f1efc4a7d8066df63802816b4442c0ff79552be668e00ce9aef318",
+      "candidate_gold_sha256": "f77e530d3bb096db368320d39587d6781af0bfbf18c43ed9db81b2de0d1bb7e7",
+      "candidate_rubric_sha256": "8b009b39fd666a0582b8105be544e5bdab4864900a4c1ad0235ed818b88f59d5",
+      "source_manifest_sha256": "04eada99945affe85dcc588d784facfdcacf77159004d9d6e068e2609aa5c784",
+      "question_replacements": [],
+      "blind_seal_sha256": "d68a877ea4b5c04fdf89f2d94cc7f32d24279b036ddbac60ce62db76be6ded34"
+    },
+    {
+      "lane": "recovery",
+      "accepted_task_ids": [
+        "w2r_franklin_recovery_entitlement",
+        "w2r_hsbc_redemption_readiness"
+      ],
+      "candidate_tasks_sha256": "8db93ca80c0409de36a646c266c1d04643a98c7dcedbeae25c56f2fa2a43937e",
+      "candidate_gold_sha256": "f19b063462c0a76f9846926a72c8c2660ce4b431e7c59bf3bfa4da0d9b19ecd5",
+      "candidate_rubric_sha256": "2cc23093e70e25af72d340b57e713fd4a8a011ba5bdd9eb6cf45189dc948c808",
+      "source_manifest_sha256": "5fb537c53c23af8e131cbf312d81a779701a21209b92ac6bec3b904c5cc6a08f",
+      "question_replacements": [],
+      "blind_seal_sha256": "be0b02afaf27f385d1ae7acd79584bd1274f5d96dc56f0d6099ec88519c07052"
+    }
+  ],
+  "reviewed_lane_manifest_sha256": "a6d79eb207cb2ff736b4f8f53d662bc8bc9f17e6fcf5db94d6eda689b36f0200",
+  "source_payload_copied_bytes": 0,
+  "sources_hardlinked": true,
+  "original_packets_modified": false,
+  "all_reference_values_unchanged": true
+}

@@ -1,0 +1,17 @@
+{
+  "version": "professional-evaluator/0.1.0-dev",
+  "status": "open_development_references_not_a_hidden_holdout",
+  "task_count": 31,
+  "tasks_sha256": "bb9aefc74fa2ddc5ed8db482e6311ed8b993783ebb1e2cbb310c15bb0379c802",
+  "source_lock_sha256": "33f4b21f40072500d1d8c60d66c662e76768f87c0c64a65ff974649c955586a9",
+  "references_sha256": "0fb33d186286918800c8ae82667c3013f8bab31ad32e0fc3a829b0ee89bbbeb7",
+  "workflow_rubrics_sha256": "64c90a4e8ea251c7019d9c9c2e8cca5a1d781506be10b6e0b49f3e47c3dcc300",
+  "excluded": [
+    "issuer source quotes",
+    "PDF bytes",
+    "extracted page payloads",
+    "blind reviewer solutions"
+  ],
+  "access": "Evaluator process only. Do not mount this directory in evaluated agent workspaces.",
+  "semantic_evaluation": "Rubrics are guidance; no calibrated automatic semantic score or expert certification."
+}

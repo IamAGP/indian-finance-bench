@@ -1,0 +1,17 @@
+{
+  "distribution": "indian-finance-bench-core",
+  "version": "2.0.0rc1+jsonl20261211",
+  "base_public_commit": "70cd4cc2f259e6e60da37aabb8bbdeedf5a707eb",
+  "scope": "Exact reviewed text core, including literal Unicode JSONL boundary fix. No source payload or gold is imported by agent runtime.",
+  "files_sha256": {
+    "__init__.py": "d83af9dc007f0ca997670f34663e136f1a8471f117fbeafca9bcbb8173b96800",
+    "__main__.py": "647e13f5fdc478c319286b871a0f27d885d2ffe45d4ffebe7d8d5614cdff1501",
+    "core.py": "a49a799bb945997652b30ad7ef6a6569b87e10b5cfce8b08827a467f4a916135",
+    "export.py": "31d2cb0335c6e605b7fe6c0ce5b74a5eaa07159cb80cd47feef73843c32b4047",
+    "grading.py": "80f999164aa868b4313ab90a8b0bcad210b22b8b2ead8ff943cc3942e7b364ed",
+    "identity.py": "162171fdc52d2df48333eb61aed117627d2c36c7ad7aab6bc7497c0643370ba9",
+    "runtime.py": "f955616032a414b04a1a27949e7bc1f9f07d1f385b813e20a487cb0ce6c8e2e4",
+    "visual.py": "9823aaf26d1461258438e6a166d9bf1499c0f3cb085be700a0239d37bdec2fef"
+  },
+  "reviewed_core_commit": "00c94a977ace42ea11559187cdcd4e59e3d86342"
+}

@@ -1,0 +1,19 @@
+{
+  "dataset": {
+    "schema_version": "0.1",
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "counts": {
+      "sources": 31,
+      "pages": 5879,
+      "tasks": 31,
+      "gold": 31,
+      "reviewed_tasks": 31
+    }
+  },
+  "serialization_probe": {
+    "all_required_pass": true,
+    "meaning": "Reference serialization probe only; not an independent correctness test or model score."
+  }
+}

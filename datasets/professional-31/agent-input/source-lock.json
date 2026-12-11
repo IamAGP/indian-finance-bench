@@ -1,0 +1,1024 @@
+{
+  "schema_version": "0.1",
+  "snapshot_created_at": "2026-12-11T14:14:53.064640+00:00",
+  "export_kind": "source_metadata_only_not_executable_export",
+  "sources": [
+    {
+      "doc_id": "pd8c_aarti_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [],
+        "low_text_pages": [
+          1
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Aarti Industries Limited",
+      "sha256": "df9cae0b1b1b241e6eb8b8da27e949f6b77c76735a3a28b60a71654874841c38",
+      "page_count": 235,
+      "retrieved_at": "2026-12-11T12:43:45.487071+00:00",
+      "pages_sha256": "138fd08b3e9d729a5c192c5325c106b2bc9d76109edd5a21e871f513bbb2ee7c",
+      "title": "Integrated Annual Report 2024-25",
+      "discovery_url": "https://www.aarti-industries.com/investors/annual-report",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://d9bnjb3uan3b2.cloudfront.net/Integrated_Annual_Report_2024_25_c113ed5dab.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_aarti_ar25.jsonl"
+    },
+    {
+      "doc_id": "pd8c_aarti_pres25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [],
+        "low_text_pages": [
+          2,
+          21
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Aarti Industries Limited",
+      "sha256": "c4d10e45b04fe7aa2b08f83e5f15440ca9830a7e124fd147d81a8d1823a15471",
+      "page_count": 21,
+      "retrieved_at": "2026-12-11T12:43:45.487570+00:00",
+      "pages_sha256": "663aa03e58f393058134c1cdf28afa0eb4f8c7d88fab9a85783aa24f6836bf05",
+      "title": "Q4 and FY2025 results presentation",
+      "discovery_url": "https://www.aarti-industries.com/investors/financial-information",
+      "document_type": "investor_presentation",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://d9bnjb3uan3b2.cloudfront.net/q4_fy25_results_presentation_ea56d9f928.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_aarti_pres25.jsonl"
+    },
+    {
+      "doc_id": "pd8c_aegis_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [
+          255
+        ],
+        "low_text_pages": [
+          1,
+          253,
+          254,
+          255
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Aegis Logistics Limited",
+      "sha256": "f45532e5d30d014a350428c31a823d91baf450c88027bb8807c20c1d01e2316c",
+      "page_count": 256,
+      "retrieved_at": "2026-12-11T12:44:01.456728+00:00",
+      "pages_sha256": "c50d0fa81f9d612e946ec1042dee591b69a97684ca7cd6283aa9c2ef3f9dc06c",
+      "title": "Annual Report 2024-25",
+      "discovery_url": "https://aegisindia.com/financial-information/",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_aegis_ar25.jsonl"
+    },
+    {
+      "doc_id": "pd8c_deepak_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [],
+        "low_text_pages": [
+          1
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Deepak Nitrite Limited",
+      "sha256": "e6b597858f3d74808a2d7ac762d33fdbfaa8a94add5f2f33f8cce0f4fe348ae6",
+      "page_count": 417,
+      "retrieved_at": "2026-12-11T12:43:45.487189+00:00",
+      "pages_sha256": "a87828620500d572989026fe0e18fce43d0161c3287e968e4c5ec50bd77d0552",
+      "title": "54th Annual Integrated Report 2024-25",
+      "discovery_url": "https://www.godeepak.com/financial-results/",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://deepak-website-prd.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/07/DNL-AR-2024-25.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_deepak_ar25.jsonl"
+    },
+    {
+      "doc_id": "pd8c_deepak_pres25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [],
+        "low_text_pages": [
+          23
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Deepak Nitrite Limited",
+      "sha256": "c0e59655f699606e1aaceac60cd8032a014ce348d9dc4b7ddab4a18384c02e98",
+      "page_count": 23,
+      "retrieved_at": "2026-12-11T12:43:46.825074+00:00",
+      "pages_sha256": "a993ad271454dba9b5ec48492c6db63f78b63a6e19396e63989a494a5de3dce8",
+      "title": "Q4 FY2025 Investor Presentation",
+      "discovery_url": "https://www.godeepak.com/financial-results/",
+      "document_type": "investor_presentation",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://deepak-website-prd.s3.ap-south-1.amazonaws.com/wp-content/uploads/2025/05/DNL-Q4-FY25-Investor-presentation.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_deepak_pres25.jsonl"
+    },
+    {
+      "doc_id": "pd8c_jk_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "empty_pages": [
+          226
+        ],
+        "low_text_pages": [
+          1,
+          226
+        ],
+        "warnings": [
+          "Inspect rendered financial tables where extraction order or scale is ambiguous."
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "JK Cement Limited",
+      "sha256": "23ddb7b430d4bec94fb1ffea0acb2d2b74a6d5cb379174af03c3cc9872746a4a",
+      "page_count": 227,
+      "retrieved_at": "2026-12-11T12:43:47.884503+00:00",
+      "pages_sha256": "5d6afa20d032d989b3ef6a20cfda12f528eef9b3c331c55e4b3e79f253ecea4b",
+      "title": "Integrated Annual Report 2024-25",
+      "discovery_url": "https://www.jkcement.com/financial-reports/",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.jkcement.com/wp-content/uploads/2025/06/JK-Cement-AR-2024-2025.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pd8c_jk_ar25.jsonl"
+    },
+    {
+      "doc_id": "pdv_craftsman_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          107
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Craftsman Automation Limited",
+      "sha256": "06790cf972ffbdd79d36ecf4142f5bcabfdd22c7058d2c9b7821af2188e69904",
+      "page_count": 242,
+      "retrieved_at": "2026-12-11T12:47:03.332467+00:00",
+      "pages_sha256": "0a1151afc64b12f46aafe5e5e680756f90f3c69226451cc45f9dbed44bd02326",
+      "title": "Annual Report FY2025",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.craftsmanautomation.com/investors/wp-content/uploads/2025/06/Annual-Report-2025.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_craftsman_ar25.jsonl"
+    },
+    {
+      "doc_id": "pdv_craftsman_close24",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": []
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Craftsman Automation Limited",
+      "sha256": "f4a7c5603609d7081c146758f3fb7ea3b145d41016f9bf1fee19c79d355ce24e",
+      "page_count": 1,
+      "retrieved_at": "2026-12-11T12:47:03.988898+00:00",
+      "pages_sha256": "3be3203e2cadd7925678807a25cc71a6663f4b804053b44d627de93d0214ca3a",
+      "title": "Sunbeam acquisition completion 9 October 2024",
+      "document_type": "corporate_announcement",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.craftsmanautomation.com/investors/wp-content/uploads/2024/10/SEintimation.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_craftsman_close24.jsonl"
+    },
+    {
+      "doc_id": "pdv_laurus_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          14,
+          36,
+          52
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Laurus Labs Limited",
+      "sha256": "25429b80006ad0c88955e34825b94524e42c5922415ddb41aa0b37b54cb9877c",
+      "page_count": 320,
+      "retrieved_at": "2026-12-11T12:47:02.740354+00:00",
+      "pages_sha256": "bc4d73062c3e4c9abd133442189de4be972e752a10a261a718d869f45bb3e952",
+      "title": "Integrated Annual Report FY2025",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.lauruslabs.com/images/pdfs/Annual_Report_2024-25.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_laurus_ar25.jsonl"
+    },
+    {
+      "doc_id": "pdv_laurus_ip25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          2,
+          5,
+          17,
+          24,
+          33
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Laurus Labs Limited",
+      "sha256": "d9882aeff7f1b5ce89485ba5f3c4e1f946232921e1d26543de6f06afdaa9e278",
+      "page_count": 36,
+      "retrieved_at": "2026-12-11T12:47:02.740757+00:00",
+      "pages_sha256": "2ceab09112b148d61de48dd0b9b5a308bd8f7188d9ce95d79459e07578da54fe",
+      "title": "Q4 and FY2025 investor presentation 24 April 2025",
+      "document_type": "investor_presentation",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.lauruslabs.com/Investors/PDF/Q4/InvPresentation24042025.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_laurus_ip25.jsonl"
+    },
+    {
+      "doc_id": "pdv_navin_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          308
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Navin Fluorine International Limited",
+      "sha256": "771c0315259cce26c5b18829aa696dd837b07b4d14e0e21e7f5ba1230ee11f86",
+      "page_count": 308,
+      "retrieved_at": "2026-12-11T12:47:06.710782+00:00",
+      "pages_sha256": "41e190be745128d6958a26917023a04e898202f6bf222afe7eb322e9c64a3a42",
+      "title": "Annual Report FY2025",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.nfil.in/investor/ar/fy_2024_2025/Annual%20Report%202024-25.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_navin_ar25.jsonl"
+    },
+    {
+      "doc_id": "pdv_navin_ip25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          2,
+          4,
+          19,
+          25
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Navin Fluorine International Limited",
+      "sha256": "35f4eb8175aaa948185f74cef26f1d56c88a92d17297c19659f907cb16995a9f",
+      "page_count": 35,
+      "retrieved_at": "2026-12-11T12:47:17.598669+00:00",
+      "pages_sha256": "4eb8c8adab64dc96625fc90a43086ced0dfeb5409154f9b80682bbcca0632ef4",
+      "title": "Q4 and FY2025 investor presentation 9 May 2025",
+      "document_type": "investor_presentation",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.nfil.in/investor/ip/Intimation_Investor_Presentation_SIGNED.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_navin_ip25.jsonl"
+    },
+    {
+      "doc_id": "pdv_syngene_acq25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": []
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Syngene International Limited",
+      "sha256": "3d730ea04524b1ba89801413caef0ba547148da32f01d5da086ad174098ec92a",
+      "page_count": 3,
+      "retrieved_at": "2026-12-11T12:47:02.740216+00:00",
+      "pages_sha256": "a8e9b94ecbc2c0ee14bc0601ec5f5daad5e144e3e661bd01a0725798da6c168c",
+      "title": "Baltimore facility acquisition announcement 10 March 2025",
+      "document_type": "corporate_announcement",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://nsearchives.nseindia.com/corporate/SYNGENE_10032025184551_Pressrelease-March102025.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_syngene_acq25.jsonl"
+    },
+    {
+      "doc_id": "pdv_syngene_ar25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "whitespace_policy": "collapse horizontal whitespace per line",
+        "warnings": [
+          "Original page images govern ambiguous table layout."
+        ],
+        "empty_pages": [],
+        "low_text_pages": [
+          1
+        ]
+      },
+      "rights_status": "not_established",
+      "period": "FY2025 historical packet",
+      "issuer": "Syngene International Limited",
+      "sha256": "565f3b483e0748e2745546a50ab46d9a964a6a69bcc9a19afc58d82182aa502d",
+      "page_count": 330,
+      "retrieved_at": "2026-12-11T12:47:02.739699+00:00",
+      "pages_sha256": "dd87b04bc97c273719d46b644ea3cf2636bc17dc2189b0db836a30b1270c9332",
+      "title": "Annual Report FY2025",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.syngeneintl.com/wp-content/uploads/2025/06/Syngene-Annual-Report-2024-25.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdv_syngene_ar25.jsonl"
+    },
+    {
+      "doc_id": "pdr_atul_fy24",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [
+          60
+        ],
+        "low_text_pages": [
+          1,
+          60,
+          297,
+          298,
+          299,
+          300
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2024",
+      "issuer": "Atul Limited",
+      "sha256": "7daeba1a795f980fbef012b4b5797350632060341a68253ad6079bc06c794e18",
+      "page_count": 300,
+      "retrieved_at": "2026-12-11T12:43:22.084238+00:00",
+      "pages_sha256": "85885abe452095a3cdbe991dd614a16249bca5815c11dc4bbce562938f0b4999",
+      "title": "Annual Report FY2024; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.atul.co.in/pdf/investors/information-for-stakeholders/integrated-reports/Atul-IR-2023-24.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_atul_fy24.jsonl"
+    },
+    {
+      "doc_id": "pdr_atul_fy25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          312,
+          313
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Atul Limited",
+      "sha256": "4f0a884d5376376adfc22243a617deff732129b7d7dbd13fb648a239b3799cb3",
+      "page_count": 313,
+      "retrieved_at": "2026-12-11T12:43:22.084164+00:00",
+      "pages_sha256": "c8d4b53fd990eaa1a269959056b0101148285566536aed8dc5645a13bee356c5",
+      "title": "Annual Report FY2025; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.atul.co.in/pdf/investors/information-for-stakeholders/integrated-reports/Atul-IR-2024-25.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_atul_fy25.jsonl"
+    },
+    {
+      "doc_id": "pdr_hitachi_fy24",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [
+          254,
+          259
+        ],
+        "low_text_pages": [
+          1,
+          12,
+          254,
+          258,
+          259
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2024",
+      "issuer": "Hitachi Energy India Limited",
+      "sha256": "e4670545b09339cbb63edc050c1eb80d8c756c1168926d49006fedcd4bfe23d1",
+      "page_count": 260,
+      "retrieved_at": "2026-12-11T12:45:17.403465+00:00",
+      "pages_sha256": "36377b77428289760bd88d0deab831f7c99db2cdcf5c2baab6a073b6cf70878e",
+      "title": "Annual Report FY2024; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://ar-fy24.india.hitachienergy.com/pdf/Hitachi-AR-2023-24-200724-Final.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_hitachi_fy24.jsonl"
+    },
+    {
+      "doc_id": "pdr_hitachi_fy25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          37
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Hitachi Energy India Limited",
+      "sha256": "496a7b62751f8907b4638d8ede4530f3bdd5f010dc8dcf73ab380aa89fbbf613",
+      "page_count": 289,
+      "retrieved_at": "2026-12-11T12:52:29.409915+00:00",
+      "pages_sha256": "d2df0803a753fe49a484b575f74d1a5aece55e9b9ecd7e989d2dc15984f6830e",
+      "title": "Annual Report FY2025; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://publisher.hitachienergy.com/preview?DocumentID=8DBR002536&LanguageCode=en&DocumentPartId=&Action=launch&DocumentRevisionId=B",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_hitachi_fy25.jsonl"
+    },
+    {
+      "doc_id": "pdr_jb_fy25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          15
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "J. B. Chemicals & Pharmaceuticals Limited",
+      "sha256": "818e8dfb9f6d8262f48b40da970fbbaf89122ef4577bf902a94f5ab9ac56f330",
+      "page_count": 278,
+      "retrieved_at": "2026-12-11T12:43:48.936305+00:00",
+      "pages_sha256": "62b97167a054a66b552437d78a81877e3935651006a9f728a957f7570c23e787",
+      "title": "Annual Report FY2025; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://jbpharma.com/wp-content/uploads/2025/07/FY25-Annual-Report.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_jb_fy25.jsonl"
+    },
+    {
+      "doc_id": "pdr_ptc_fy24",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [
+          223
+        ],
+        "low_text_pages": [
+          1,
+          77,
+          134,
+          223
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2024",
+      "issuer": "PTC India Limited",
+      "sha256": "59620cc7f142c8c6221295b55e6db0bcbdb5c0870739524d471d4556fcc6fd81",
+      "page_count": 224,
+      "retrieved_at": "2026-12-11T12:43:22.084086+00:00",
+      "pages_sha256": "804276e90a95c06fd1f4465ab221af8331b593da664b8f55b3573771b182fa55",
+      "title": "Annual Report FY2024; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.ptcindia.com/wp-content/uploads/2019/07/PTC-AR-2023-24-020924-LRP-web.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_ptc_fy24.jsonl"
+    },
+    {
+      "doc_id": "pdr_ptc_fy25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [],
+        "low_text_pages": [
+          1,
+          83,
+          137,
+          216,
+          282,
+          339
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "PTC India Limited",
+      "sha256": "3c87d88c88b9286e9fd594270f411b9d3684c941a33fcb3c759417d96257dc24",
+      "page_count": 428,
+      "retrieved_at": "2026-12-11T12:43:22.083960+00:00",
+      "pages_sha256": "fa5ba15399c35b9a51afc2b96fe4b0d2d771729546fce877f7e21aa95bf8f2c6",
+      "title": "Annual Report FY2025; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.ptcindia.com/wp-content/uploads/2019/07/26th-Annual-Report-PTC-India-Limited.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_ptc_fy25.jsonl"
+    },
+    {
+      "doc_id": "pdr_tii_fy25",
+      "extraction": {
+        "library": "PyMuPDF",
+        "version": "2.2",
+        "mode": "get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "empty_pages": [
+          19,
+          20,
+          68,
+          474
+        ],
+        "low_text_pages": [
+          19,
+          20,
+          68,
+          181,
+          298,
+          474
+        ],
+        "warnings": [
+          "Original page governs; multi-column extraction order may interleave."
+        ],
+        "whitespace_policy": "collapse horizontal whitespace per line"
+      },
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "Tube Investments of India Limited",
+      "sha256": "e588b5dba14ac7f02a91758983f662acbe39dcd107c4c436f7414459ec179fcd",
+      "page_count": 474,
+      "retrieved_at": "2026-12-11T12:43:48.786246+00:00",
+      "pages_sha256": "99635ce1c29b563dbdf15e9f7aa861bc4fd58d0a6e355286795a0c8021920d16",
+      "title": "Annual Report FY2025; original issuer PDF",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://tiindia.com/wp-content/uploads/2025/07/TIINSEBSE2025AR.pdf",
+      "extraction_policy": "pymupdf-sort-horizontal-whitespace-v1",
+      "pages_path": "pages/pdr_tii_fy25.jsonl"
+    },
+    {
+      "doc_id": "pd9risk_godigit_25_mar25",
+      "rights_status": "not_established",
+      "period": "2025-03-31",
+      "issuer": "Go Digit General Insurance Limited",
+      "sha256": "c2b8f5a511b45990156903cf948203b6c9f3ffbcca55c661d8962b882237717b",
+      "page_count": 1,
+      "retrieved_at": "2026-12-11T13:30:16.821953+00:00",
+      "pages_sha256": "a94230004c40f67235733cd4cbacc00602b5173e319472393cb0459ed4038a71",
+      "title": "31 March 2025 NL-25 required solvency margin, Table IA",
+      "discovery_url": "https://www.godigit.com/financials",
+      "document_type": "regulatory_disclosure",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://d2h44aw7l5xdvz.cloudfront.net/financials/2024-2025/q4/NL-25-SOLVENCY%20MARGIN%20GI-SM%20TABLE%20IA.pdf",
+      "extraction_policy": "PyMuPDF get_text(sort=True), preserved source extraction; added compatible doc_id and printed_page metadata.",
+      "pages_path": "pages/pd9risk_godigit_25_mar25.jsonl"
+    },
+    {
+      "doc_id": "pd9risk_godigit_26_mar25",
+      "rights_status": "not_established",
+      "period": "2025-03-31",
+      "issuer": "Go Digit General Insurance Limited",
+      "sha256": "248baba35fff0d467cb3a3c361fdd12655244952a429e778b4bdf15cd6075b87",
+      "page_count": 1,
+      "retrieved_at": "2026-12-11T13:30:16.863473+00:00",
+      "pages_sha256": "88f28b5d6b3f64a2a06537cd9c65d2ba96b4447258dc83fa4cdfa7d1cb294ae6",
+      "title": "31 March 2025 NL-26 available and required solvency margin, Table IB",
+      "discovery_url": "https://www.godigit.com/financials",
+      "document_type": "regulatory_disclosure",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://d2h44aw7l5xdvz.cloudfront.net/financials/2024-2025/q4/NL-26-SOLVENCY%20MARGIN%20GI-SM%20TABLE%20IB.pdf",
+      "extraction_policy": "PyMuPDF get_text(sort=True), preserved source extraction; added compatible doc_id and printed_page metadata.",
+      "pages_path": "pages/pd9risk_godigit_26_mar25.jsonl"
+    },
+    {
+      "doc_id": "pd9risk_godigit_38_mar25",
+      "rights_status": "not_established",
+      "period": "2025-03-31",
+      "issuer": "Go Digit General Insurance Limited",
+      "sha256": "bbe782a79118f8fa80a66d089f2b3acf4dbf35b016465339491241d3c9532233",
+      "page_count": 3,
+      "retrieved_at": "2026-12-11T13:30:17.251671+00:00",
+      "pages_sha256": "a9f3d1eaa238dfd7771e40e3d4fa491e7eae6bc6c4d0a68a77e79a458ac6c6f5",
+      "title": "31 March 2025 NL-38 development of losses",
+      "discovery_url": "https://www.godigit.com/financials",
+      "document_type": "regulatory_disclosure",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://d2h44aw7l5xdvz.cloudfront.net/financials/2024-2025/q4/NL-38%20-%20Development%20of%20Losses%20(Annual%20Submission).pdf",
+      "extraction_policy": "PyMuPDF get_text(sort=True), preserved source extraction; added compatible doc_id and printed_page metadata.",
+      "pages_path": "pages/pd9risk_godigit_38_mar25.jsonl"
+    },
+    {
+      "doc_id": "pd9risk_irdai_afi_2024_verified",
+      "rights_status": "not_established",
+      "period": "2024 historical pinned version",
+      "issuer": "Insurance Regulatory and Development Authority of India",
+      "sha256": "cf87be6c01862854959f103b1e4493e326595012e7d44087f6ff13ab545da86d",
+      "page_count": 379,
+      "retrieved_at": "2026-12-11T13:35:41.453549+00:00",
+      "pages_sha256": "77bcaa46a661068b48b362049156407e43a2e688c317a9378b44958d18435ffa",
+      "title": "2024 Actuarial, Finance and Investment Functions regulation: official gazette packet",
+      "discovery_url": "https://irdai.gov.in/web/guest/document-detail?documentId=4589093",
+      "document_type": "regulation",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://irdai.gov.in/documents/37343/366405/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%28%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%82%E0%A4%95%E0%A4%BF%E0%A4%95%2C+%E0%A4%B5%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%A4+%E0%A4%94%E0%A4%B0+%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A5%87%E0%A4%B6+%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%29+%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%2C+2024+_+IRDAI+%28Actuarial%2C+Finance+and+Investment+Functions+of+Insurers%29+Reg+2024.pdf/6f2137f3-fe0c-cbf5-eb67-41a70b698437?version=1.3&t=1712314561961&download=true",
+      "extraction_policy": "PyMuPDF get_text(sort=True), preserved source extraction; added compatible doc_id and printed_page metadata.",
+      "pages_path": "pages/pd9risk_irdai_afi_2024_verified.jsonl"
+    },
+    {
+      "doc_id": "pd9risk_karnataka_ar25",
+      "rights_status": "not_established",
+      "period": "FY2025",
+      "issuer": "The Karnataka Bank Limited",
+      "sha256": "e2ebc408737b6bf9a0fdaa1f006066652176c051cf7c067198e08f100bf831e1",
+      "page_count": 379,
+      "retrieved_at": "2026-12-11T13:33:34.089335+00:00",
+      "pages_sha256": "ec3f3e5e790c7f91692d99e0eb7d22b181174220b3412c5d3395babdd685083c",
+      "title": "101st Integrated Annual Report FY2024-25, NSE filing with covering letter",
+      "discovery_url": "https://www.nseindia.com/",
+      "document_type": "annual_report",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://nsearchives.nseindia.com/corporate/KTKBANK_30082025221430_IARFINAL.pdf",
+      "extraction_policy": "PyMuPDF get_text(sort=True), preserved source extraction; added compatible doc_id and printed_page metadata.",
+      "pages_path": "pages/pd9risk_karnataka_ar25.jsonl"
+    },
+    {
+      "doc_id": "w2r_ft_july20",
+      "extraction": {
+        "empty_pages": [],
+        "library": "PyMuPDF",
+        "low_text_pages": [],
+        "mode": "page.get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "version": "2.2",
+        "warnings": [
+          "Original page images govern ambiguous layout. Image-only tables remain absent from text; see visual_pages.json."
+        ],
+        "whitespace_policy": "Unmodified returned text; no OCR, inferred cell repair or manual text insertion. UTF-8 JSONL with ensure_ascii=True; decoded text unchanged; escapes Unicode separators for splitlines-based readers."
+      },
+      "rights_status": "not_established",
+      "period": "2020-07",
+      "issuer": "Franklin Templeton Mutual Fund",
+      "sha256": "16cf2028add0b8416f57bff91509e92d2e5890b2c99a1c66966fe0522600dcb4",
+      "page_count": 2,
+      "retrieved_at": "2026-12-11T13:48:28.913042+00:00",
+      "pages_sha256": "388ae372a255b7fed9a0b64ed477cb05d84428d9aec5ad769f3d7f2abff15d16",
+      "title": "Credit Risk Fund Segregated Portfolio 1: July 2020 final distribution",
+      "document_type": "investor_notice",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://franklintempletonprod.widen.net/content/yosrthhbac/original/Investor-communication-Vodafone-maturity-July-10-2020-FICRF.pdf?u=v1dc3y",
+      "extraction_policy": "pymupdf-sort-true-unmodified-v1",
+      "pages_path": "pages/w2r_ft_july20.jsonl"
+    },
+    {
+      "doc_id": "w2r_ft_june20",
+      "extraction": {
+        "empty_pages": [],
+        "library": "PyMuPDF",
+        "low_text_pages": [],
+        "mode": "page.get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "version": "2.2",
+        "warnings": [
+          "Original page images govern ambiguous layout. Image-only tables remain absent from text; see visual_pages.json."
+        ],
+        "whitespace_policy": "Unmodified returned text; no OCR, inferred cell repair or manual text insertion. UTF-8 JSONL with ensure_ascii=True; decoded text unchanged; escapes Unicode separators for splitlines-based readers."
+      },
+      "rights_status": "not_established",
+      "period": "2020-06",
+      "issuer": "Franklin Templeton Mutual Fund",
+      "sha256": "ce4355a3bcf713fed93079333c9f0e1c5aa7ec0490d7300b373222733df3de0e",
+      "page_count": 3,
+      "retrieved_at": "2026-12-11T13:48:28.944940+00:00",
+      "pages_sha256": "071410c634467489675c6f2970d77859369dd13954cc5a60378e08d0685ec2b1",
+      "title": "Credit Risk Fund Segregated Portfolio 1: June 2020 coupon distribution",
+      "document_type": "investor_notice",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://franklintempletonprod.widen.net/content/kkxxdlgqge/original/investor-communication-vodafone-interest-june-12-2020-ficrf.pdf?u=ech3b1",
+      "extraction_policy": "pymupdf-sort-true-unmodified-v1",
+      "pages_path": "pages/w2r_ft_june20.jsonl"
+    },
+    {
+      "doc_id": "w2r_hsbc_facts26",
+      "extraction": {
+        "empty_pages": [],
+        "library": "PyMuPDF",
+        "low_text_pages": [
+          1
+        ],
+        "mode": "page.get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "version": "2.2",
+        "warnings": [
+          "Original page images govern ambiguous layout. Image-only tables remain absent from text; see visual_pages.json."
+        ],
+        "whitespace_policy": "Unmodified returned text; no OCR, inferred cell repair or manual text insertion. UTF-8 JSONL with ensure_ascii=True; decoded text unchanged; escapes Unicode separators for splitlines-based readers."
+      },
+      "rights_status": "not_established",
+      "period": "2026-04-30",
+      "issuer": "HSBC Mutual Fund",
+      "sha256": "73f31ef45af3123d9cb6671f2ddb1ac52c6ba21b1fa7958c3d77d3dbf467f8f1",
+      "page_count": 89,
+      "retrieved_at": "2026-12-11T13:48:31.105638+00:00",
+      "pages_sha256": "6c0ab16ccfe1193da19a231053d78bc43f7751d6c46eeaf6d1d9d50ba9482537",
+      "title": "The Asset, April 2026",
+      "document_type": "fund_factsheet",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/0ad32e13-42ac-49ca-8482-548c6cc735ac/the-asset-april-2026.pdf",
+      "extraction_policy": "pymupdf-sort-true-unmodified-v1",
+      "pages_path": "pages/w2r_hsbc_facts26.jsonl"
+    },
+    {
+      "doc_id": "w2r_hsbc_risk26",
+      "extraction": {
+        "empty_pages": [],
+        "library": "PyMuPDF",
+        "low_text_pages": [],
+        "mode": "page.get_text(sort=True)",
+        "page_numbering": "1-based physical PDF pages",
+        "version": "2.2",
+        "warnings": [
+          "Original page images govern ambiguous layout. Image-only tables remain absent from text; see visual_pages.json."
+        ],
+        "whitespace_policy": "Unmodified returned text; no OCR, inferred cell repair or manual text insertion. UTF-8 JSONL with ensure_ascii=True; decoded text unchanged; escapes Unicode separators for splitlines-based readers."
+      },
+      "rights_status": "not_established",
+      "period": "2026-04-30",
+      "issuer": "HSBC Mutual Fund",
+      "sha256": "bcad35de430479093579996b6858027506d8666d21dfbb3c82250f00013cc3c3",
+      "page_count": 2,
+      "retrieved_at": "2026-12-11T13:48:28.958908+00:00",
+      "pages_sha256": "d413810c20a7371fc6c48aba1bcbcad12774ed9b3d5371b66f6ec12dd4bb9b90",
+      "title": "Stress Test and Liquidity Analysis, April 2026",
+      "document_type": "risk_disclosure",
+      "redistribution_allowed": false,
+      "terms_url": null,
+      "publication_date": null,
+      "url": "https://www.assetmanagement.hsbc.co.in/assets/documents/mutual-funds/en/d7b3dde6-d9d6-4c30-b5ca-510594891236/disclosure-of-risk-parameters-april-26.pdf",
+      "extraction_policy": "pymupdf-sort-true-unmodified-v1",
+      "pages_path": "pages/w2r_hsbc_risk26.jsonl"
+    }
+  ],
+  "reproduction_profiles": {
+    "pd8c_aarti_ar25": "ascii_rstrip_sorted",
+    "pd8c_aarti_pres25": "ascii_rstrip_sorted",
+    "pd8c_aegis_ar25": "ascii_rstrip_sorted",
+    "pd8c_deepak_ar25": "ascii_rstrip_sorted",
+    "pd8c_deepak_pres25": "ascii_rstrip_sorted",
+    "pd8c_jk_ar25": "ascii_rstrip_sorted",
+    "pdv_craftsman_ar25": "unicode_strip_sorted",
+    "pdv_craftsman_close24": "unicode_strip_sorted",
+    "pdv_laurus_ar25": "unicode_strip_sorted",
+    "pdv_laurus_ip25": "unicode_strip_sorted",
+    "pdv_navin_ar25": "unicode_strip_sorted",
+    "pdv_navin_ip25": "unicode_strip_sorted",
+    "pdv_syngene_acq25": "unicode_strip_sorted",
+    "pdv_syngene_ar25": "unicode_strip_sorted",
+    "pdr_atul_fy24": "ascii_strip_printed_null",
+    "pdr_atul_fy25": "ascii_strip_printed_null",
+    "pdr_hitachi_fy24": "ascii_strip_printed_null",
+    "pdr_hitachi_fy25": "ascii_strip_printed_null",
+    "pdr_jb_fy25": "ascii_strip_printed_null",
+    "pdr_ptc_fy24": "ascii_strip_printed_null",
+    "pdr_ptc_fy25": "ascii_strip_printed_null",
+    "pdr_tii_fy25": "ascii_strip_printed_null",
+    "pd9risk_godigit_25_mar25": "ascii_lines_strip_sorted_printed_null",
+    "pd9risk_godigit_26_mar25": "ascii_lines_strip_sorted_printed_null",
+    "pd9risk_godigit_38_mar25": "ascii_lines_strip_sorted_printed_null",
+    "pd9risk_irdai_afi_2024_verified": "raw_sorted_printed_null",
+    "pd9risk_karnataka_ar25": "raw_sorted_printed_null",
+    "w2r_hsbc_risk26": "raw_sorted_printed_null_ascii",
+    "w2r_hsbc_facts26": "raw_sorted_printed_null_ascii",
+    "w2r_ft_june20": "raw_sorted_printed_null_ascii",
+    "w2r_ft_july20": "raw_sorted_printed_null_ascii"
+  },
+  "reproduction_version": "PyMuPDF==2.2",
+  "notice": "Issuer original bytes and extracted text are excluded. Obtain sources lawfully, verify these hashes, and construct a local_agent_input export before execution."
+}

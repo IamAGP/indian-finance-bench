@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indian-finance-bench-core"
+version = "2.0.0rc1+jsonl20261211"
+description = "Offline Indian Finance Bench text core with reviewed JSONL boundaries"
+requires-python = ">=3.11"
+dependencies = []
+license = {file = "LICENSE"}
+authors = [{name = "Adithya Giridharan"}]
+
+[project.scripts]
+ifb-benchmark = "india_finance_bench.__main__:main"
+
+[tool.setuptools]
+packages = ["india_finance_bench"]
+include-package-data = false

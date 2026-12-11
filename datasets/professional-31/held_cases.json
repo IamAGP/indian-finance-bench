@@ -1,0 +1,15 @@
+{
+  "scope": "Explicit holds recorded by this reviewed-lane manifest",
+  "cases": [
+    {
+      "task_id": "w2r_suraksha_recovery_route",
+      "status": "held_pending_clarification",
+      "reason": "Material legal-ranking ambiguity remains unresolved; excluded despite numerical agreement."
+    },
+    {
+      "task_id": "w2r_interdril_plan_funding",
+      "status": "held_pending_visual_adapter",
+      "reason": "Source content requires original-page image delivery; current professional text adapter cannot support this case."
+    }
+  ]
+}
