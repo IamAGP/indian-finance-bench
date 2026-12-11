@@ -18,6 +18,22 @@ def rows(path):
     return [json.loads(line) for line in path.read_text().split('\n') if line.strip()]
 
 
+def installed_package(distribution_name, expected_version, module_name):
+    try:
+        distribution = importlib.metadata.distribution(distribution_name)
+    except importlib.metadata.PackageNotFoundError as error:
+        raise ValueError('Required installed distribution is missing: ' + distribution_name) from error
+    if distribution.version != expected_version:
+        raise ValueError('Installed distribution version differs: ' + distribution_name)
+    spec = importlib.util.find_spec(module_name)
+    expected_origin = Path(distribution.locate_file(module_name + '/__init__.py')).resolve()
+    if spec is None or spec.origin is None or not expected_origin.is_file():
+        raise ValueError('Installed package is unavailable: ' + module_name)
+    if Path(spec.origin).resolve() != expected_origin:
+        raise ValueError('Imported package does not belong to the installed distribution: ' + module_name)
+    return expected_origin.parent
+
+
 def validate(root=ROOT, installed_core=False):
     root = Path(root)
     checksums = {}
@@ -37,22 +53,26 @@ def validate(root=ROOT, installed_core=False):
         raise ValueError('Package file inventory differs from SHA256SUMS')
     compatibility = json.loads((root / 'core-compatibility.json').read_text())
     if installed_core:
-        if importlib.metadata.version(compatibility['distribution']) != compatibility['version']:
-            raise ValueError('Installed core version does not match the reviewed dependency')
-        spec = importlib.util.find_spec('india_finance_bench')
-        if spec is None or spec.origin is None:
-            raise ValueError('Compatible core is not installed')
-        core = Path(spec.origin).parent
+        core = installed_package(compatibility['distribution'], compatibility['version'],
+                                 'india_finance_bench')
     else:
         core = REPO / 'benchmark/india_finance_bench'
     for filename, expected in compatibility['files_sha256'].items():
         if sha(core / filename) != expected:
             raise ValueError('Core implementation differs: ' + filename)
     environment = json.loads((root / 'environment-identity.json').read_text())
+    package_prefix = Path('tools/finance-workbench/finance_workbench')
+    workbench = (installed_package(environment['toolkit_distribution'], environment['toolkit_version'],
+                                   'finance_workbench') if installed_core else REPO / package_prefix)
     for relative, expected in environment['runtime_files_sha256'].items():
-        path = REPO / relative
-        if not path.resolve().is_relative_to((REPO / 'tools/finance-workbench').resolve()) or sha(path) != expected:
-            raise ValueError('Workbench implementation differs from pinned runtime identity')
+        try:
+            package_relative = Path(relative).relative_to(package_prefix)
+        except ValueError as error:
+            raise ValueError('Invalid workbench identity path') from error
+        path = workbench / package_relative
+        if (not path.resolve().is_relative_to(workbench.resolve()) or not path.is_file()
+                or sha(path) != expected):
+            raise ValueError('Workbench implementation differs from pinned runtime identity: ' + relative)
     tasks = rows(root / 'agent-input/tasks.jsonl')
     references = rows(root / 'evaluator/references.jsonl')
     rubrics = rows(root / 'evaluator/workflow_rubrics.jsonl')
@@ -103,6 +123,7 @@ def validate(root=ROOT, installed_core=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--installed-core', action='store_true')
+    parser.add_argument('--installed-core', action='store_true',
+                        help='Validate installed core and workbench versions and files; no source checkout required.')
     args = parser.parse_args()
     print(json.dumps(validate(installed_core=args.installed_core), indent=2))

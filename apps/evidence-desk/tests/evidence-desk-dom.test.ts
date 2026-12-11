@@ -576,3 +576,97 @@ test('new-investigation and follow-up responses preserve newer composer edits wh
   assert.equal(composer.value, 'Retain this question on an error');
   assert.match(element('.error-banner').textContent!, /Temporary request failure/);
 });
+
+const unavailableProvenance: [string, Record<string, unknown>][] = [
+  ['legacy record', {sourceSnapshot:undefined, sourceProvenance:{status:'legacy_unverified',message:'Historical identity was not captured.'}}],
+  ['missing provenance', {sourceProvenance:undefined}],
+  ['missing snapshot', {sourceSnapshot:undefined}],
+  ['mismatched snapshot', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,id:'another_filing'}]}}],
+  ['invalid fingerprint', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,sha256:'not-a-digest'}]}}],
+  ['missing captured page count', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,pageCount:undefined}]}}],
+  ['zero captured page count', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,pageCount:0}]}}],
+  ['string captured page count', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,pageCount:'20'}]}}],
+  ['null captured page count', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,pageCount:null}]}}],
+  ['missing captured id with catalog alias', {sourceSnapshot:{...saved.sourceSnapshot,sources:[{...source,id:undefined,docId:source.id}]}}],
+];
+for (const [label, overrides] of unavailableProvenance) {
+  test(`${label} blocks follow-up form and keyboard submission while guiding a new investigation`, async () => {
+    const record = {...detail([]),...overrides,turns:[{...reviewTurn,error:'Previous attempt stopped.'}]};
+    const writes: string[] = [];
+    await mount(1600, (path, options) => {
+      if (path === '/api/bootstrap') return Response.json({sources:[source],investigations:[{...record,summaryOnly:true}],capabilities:{canInvestigate:true}});
+      if (path === '/api/investigations/saved') return Response.json(record);
+      if (path === '/api/investigations/saved/turns' && options?.method === 'POST') {
+        writes.push(String(options.body)); return Response.json(record);
+      }
+    });
+    await click(element('.segmented button:nth-child(2)'));
+    await click(element('.saved-card'));
+    const composer = element<HTMLTextAreaElement>('[aria-label="Follow-up question"]');
+    // Synthetic events deliberately exercise the submit guard even if the native control is disabled.
+    await fillArea(composer, 'Recheck the margin against current evidence');
+    for (const modifiers of [{ctrlKey:true},{metaKey:true}]) {
+      await act(async () => composer.dispatchEvent(new window.KeyboardEvent('keydown',{
+        key:'Enter',...modifiers,bubbles:true,cancelable:true,
+      })));
+    }
+    await act(async () => element('.composer').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true})));
+    assert.deepEqual(writes,[],'No follow-up request may leave the client');
+    assert.equal(composer.disabled,true);
+    assert.equal(button('Ask follow-up').disabled,true);
+    assert.match(element('#composer-guidance').textContent!,/Start a new investigation/);
+    assert.doesNotMatch(element('.composer-wrap').textContent!,/Answers are grounded|Enter to send/);
+    assert.doesNotMatch(document.body.textContent!,/Try a narrower follow-up|Reuse this question in a new follow-up/);
+    assert.match(document.body.textContent!,/Margin rose in Q4/);
+    await click(button('Start new investigation'));
+    assert.equal(element<HTMLTextAreaElement>('[aria-label="Investigation question"]').disabled,false);
+    assert.equal(document.querySelector('[aria-label="Follow-up question"]'),null);
+    await click(element('.source-select input'));
+    await fillArea(element<HTMLTextAreaElement>('.composer textarea'),'A new question using current evidence');
+    assert.equal(button('Investigate').disabled,false);
+    assert.deepEqual(writes,[]);
+  });
+}
+
+test('legacy provenance retains findings, review saving and all export formats without enabling follow-ups', async () => {
+  let reviews: Review[] = [];
+  const legacy = () => ({...detail(reviews),sourceSnapshot:undefined,
+    sourceProvenance:{status:'legacy_unverified',message:'Historical identity was not captured.'}});
+  const exports: string[] = [], downloads: string[] = [];
+  const originalClick = window.HTMLAnchorElement.prototype.click;
+  window.HTMLAnchorElement.prototype.click = function () { downloads.push(this.download); };
+  try {
+    await mount(1600, (path, options) => {
+      if (path === '/api/bootstrap') return Response.json({sources:[source],investigations:[{...legacy(),summaryOnly:true}],capabilities:{canInvestigate:true}});
+      if (path === '/api/investigations/saved') return Response.json(legacy());
+      if (path === '/api/investigations/saved/reviews' && options?.method === 'PUT') {
+        const submission=JSON.parse(String(options.body));
+        reviews=[{...submission,updatedAt:'2026-12-11T00:01:00Z'}];return Response.json(legacy());
+      }
+      if (path.startsWith('/api/investigations/saved/export?format=')) {
+        exports.push(path.split('=')[1]);return new Response('Saved historical report');
+      }
+      if (path.includes('/pages/8?investigationId=saved')) return Response.json({error:'Historical evidence cannot be verified.'},{status:422});
+    });
+    await click(element('.segmented button:nth-child(2)'));
+    await click(element('.saved-card'));
+    assert.match(element('.investigation-content').textContent!,/Margin rose in Q4/);
+    const finding = Array.from(document.querySelectorAll<HTMLElement>('.claim-card')).find(node=>node.textContent?.includes('Margin rose in Q4'))!;
+    await click(button('Review finding', finding));
+    const editor = element('#review-claim-2 form');
+    await selectOption(editor.querySelector('select')!, 'needs_revision');
+    await fillArea(editor.querySelectorAll('textarea')[1], 'Historical identity is unavailable; recheck this conclusion.');
+    await click(button('Save review', editor));
+    assert.equal(reviews[0].note,'Historical identity is unavailable; recheck this conclusion.');
+    assert.match(editor.querySelector('[role=status]')!.textContent!,/Review saved/);
+    for (const exportButton of element('.export-menu').querySelectorAll<HTMLButtonElement>('button')) {
+      assert.equal(exportButton.disabled,false);
+      await click(exportButton);
+    }
+    assert.deepEqual(exports,['markdown','json','raw']);
+    assert.deepEqual(downloads,['evidence-desk-saved.md','evidence-desk-saved.json','evidence-desk-saved-api-archive.ndjson']);
+    assert.equal(element<HTMLTextAreaElement>('[aria-label="Follow-up question"]').disabled,true);
+  } finally {
+    window.HTMLAnchorElement.prototype.click = originalClick;
+  }
+});

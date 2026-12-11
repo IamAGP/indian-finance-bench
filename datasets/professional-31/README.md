@@ -16,7 +16,7 @@ PYTHONPATH=tools/finance-workbench:benchmark python -m unittest discover -s tool
 PYTHONPATH=tools/finance-workbench:benchmark python -m unittest discover -s datasets/professional-31/tests
 ```
 
-Both packages use only the standard library for text execution and synthetic verification. The toolkit's `source` extra pins the local core distribution version. `core-compatibility.json` additionally pins every reviewed core implementation file, including the corrected literal-Unicode JSONL boundary. The installed-core validator checks both version and content; an old core does not silently qualify because its module API happens to import.
+Both packages use only the standard library for text execution and synthetic verification. The toolkit's `source` extra pins the local core distribution version. `core-compatibility.json` additionally pins every reviewed core implementation file, including the corrected literal-Unicode JSONL boundary. The `--installed-core` validator checks both installed distributions, their versions and their implementation-file hashes. It works from an extracted task archive without the source checkout. Without that flag, validation checks the source files in the repository. An old or modified package does not qualify merely because its API imports.
 
 The toolkit is a provider-independent tool environment and durable JSONL supervisor. A model runner must select its tool calls; this package does not run a model or generate answers itself. Tests drive explicitly synthetic tool requests and do not measure agent performance.
 

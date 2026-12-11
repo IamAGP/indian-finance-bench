@@ -117,7 +117,9 @@ test('legacy investigation visibly discloses missing identity and refuses scoped
   if(path.includes('/pages/1?investigationId=saved'))return Response.json({error:'Historical source identity was not captured.'},{status:422});
  });
  await click(element('.segmented button:last-child'));await click(element('.saved-card'));
- assert.match(document.body.textContent!,/Historical source identity not captured/);
+ assert.match(document.body.textContent!,/Source identity unavailable/);
+ assert.match(document.body.textContent!,/Historical source identity is missing or invalid/);
+ assert.match(document.body.textContent!,/Start a new investigation to use current filings/);
  await click(element('.segmented button:first-child'));await click(element('.source-preview'));
  assert.equal(document.querySelector('#source-inspector a'),null);
  await act(async()=>element('.page-canvas img').dispatchEvent(new window.Event('error')));

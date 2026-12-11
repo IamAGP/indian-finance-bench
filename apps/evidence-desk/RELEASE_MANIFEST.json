@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.5",
+  "version": "0.3.6",
   "files": [
     {
       "path": ".gitignore",
@@ -15,7 +15,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 618,
-      "sha256": "4d397a16f2ea5d221887c76c6ce67622a33b6183214881073dfb14fda352ae29"
+      "sha256": "7b69c5578c433dc46db2860ad9b22cbcc37300836c6c323bd14ddd15281f9b62"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10970,
-      "sha256": "bcd05b97396651fd1f821b8fb37ae4fa654d4b5439596702befb05155d348ee7"
+      "bytes": 12349,
+      "sha256": "616505834942dc826f6962f848d50f20d81dcc2e520768bc75bf01f0fe15d14d"
     },
     {
       "path": "SECURITY.md",
@@ -69,13 +69,13 @@
     },
     {
       "path": "components/evidence-desk.tsx",
-      "bytes": 49687,
-      "sha256": "edf5139aa1e67a2deaa711a5bc60108335114541266a201251341a0185349f16"
+      "bytes": 50400,
+      "sha256": "904c2a8497963898418ffd98bea2f3e0506658ef17bb8e613d4d1e2552e39925"
     },
     {
       "path": "components/investigation-state.ts",
-      "bytes": 1313,
-      "sha256": "7cdae2ea5c9daf535200438461d7aa466eaa16d306ede719d9b669b321b1e8b3"
+      "bytes": 2135,
+      "sha256": "55fa9c6b2fb5e9a17836244c8daa501a7e537da87c04b63e550980986db60359"
     },
     {
       "path": "components/review-queue.tsx",
@@ -84,8 +84,8 @@
     },
     {
       "path": "components/ui-types.ts",
-      "bytes": 6348,
-      "sha256": "b73005b592cb18230f447e796edc1c981dea67b40b788517906f2a2ca8f43a3f"
+      "bytes": 6608,
+      "sha256": "c9ccd7ac2d401fe76d69637c049c5b6fbddf9ba32bfd08b13b794be36e745456"
     },
     {
       "path": "data/source-lock.json",
@@ -325,12 +325,12 @@
     {
       "path": "package-lock.json",
       "bytes": 345593,
-      "sha256": "59abfbf0250b31a5b27070a39528e69914e1785b0372972f38105f6621fc5c38"
+      "sha256": "5795b31d07e886e0b5c1e53007c7e077d63b5f310e028eb12a3af95deb5e4019"
     },
     {
       "path": "package.json",
       "bytes": 2059,
-      "sha256": "cd6ce196c26f4f69bdb5b3f9e6cb3405e24b6a45836d718e0ce6f70615fcaa31"
+      "sha256": "d458231c5fa4180a7f8f4b338acf2b75e65110cb1d85ebe0290b87023859fc38"
     },
     {
       "path": "postcss.config.mjs",
@@ -449,8 +449,8 @@
     },
     {
       "path": "tests/evidence-desk-dom.test.ts",
-      "bytes": 33732,
-      "sha256": "b5a2236eb965e4da41315000c07d9f103fbd37cba6d422d0607d15ff4826b62c"
+      "bytes": 40268,
+      "sha256": "2d7ab64cd02fe1f86a7b3c43e38b8d77c38796c2167cdc2721afb20ffa5eaf97"
     },
     {
       "path": "tests/investigation-starters.test.ts",
@@ -479,8 +479,8 @@
     },
     {
       "path": "tests/source-provenance-dom.test.ts",
-      "bytes": 14938,
-      "sha256": "5b37d5ee9de0056cca4e4ea0f09ddad9a8b4222c5ffff5976ea087d0ab45e576"
+      "bytes": 15114,
+      "sha256": "d69f3bb3adb707c9d6730f9f44f5703403dddfa884e16d7cfa0bac957c6877d4"
     },
     {
       "path": "tests/source-provenance.test.ts",

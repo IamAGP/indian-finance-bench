@@ -19,6 +19,11 @@ export function normalizeSource(raw: unknown): Source {
   return { id: s.id || s.docId || s.doc_id, title: s.title || s.name || s.id, issuer: s.issuer, period: s.period,
     pageCount: Number(s.pageCount || s.page_count || 1), description: s.description, url: s.url || s.originalUrl || '', sha256: s.sha256, examples: s.examples };
 }
+/** A captured identity must not inherit catalog display defaults or aliases. */
+function normalizeCapturedSource(raw: unknown): Source {
+  const s = object(raw);
+  return { ...normalizeSource(raw), id:s.id, pageCount:s.pageCount, sha256:s.sha256 };
+}
 function citation(raw: unknown): Citation {
   const c = object(raw); return { docId: c.docId || c.doc_id || c.sourceId, page: Number(c.page || c.pageNumber), quote: c.quote };
 }
@@ -26,7 +31,7 @@ export function normalizeInvestigation(raw: unknown): Investigation {
   const outer = object(raw), d = object(outer.investigation || raw);
   const turns = list(d.turns).length ? list(d.turns) : d.claims || d.events || d.summary ? [{ ...d, id: `${d.id}-turn-1` }] : [];
   return { id: d.id, title: d.title || d.question || 'Untitled investigation', question: d.question || turns[0]?.question || '',
-    sourceIds: list(d.sourceIds || d.source_ids), sourceSnapshot:d.sourceSnapshot?.version===1?{version:1,capturedAt:d.sourceSnapshot.capturedAt,sources:list(d.sourceSnapshot.sources).map(normalizeSource)}:undefined, sourceProvenance:d.sourceProvenance, status: d.status || 'completed', createdAt: d.createdAt || d.created_at || '',
+    sourceIds: list(d.sourceIds || d.source_ids), sourceSnapshot:d.sourceSnapshot?.version===1?{version:1,capturedAt:d.sourceSnapshot.capturedAt,sources:list(d.sourceSnapshot.sources).map(normalizeCapturedSource)}:undefined, sourceProvenance:d.sourceProvenance, status: d.status || 'completed', createdAt: d.createdAt || d.created_at || '',
     updatedAt: d.updatedAt || d.updated_at || d.createdAt || '', provider: d.provider, model: d.model, error: typeof d.error === 'string' ? d.error : d.error?.message,
     summaryOnly: d.summaryOnly === true, revision: Number.isSafeInteger(d.revision) ? d.revision : undefined, turnCount:d.turnCount, reviewCount:d.reviewCount,
     reviews: Array.isArray(d.reviews) ? d.reviews : Object.entries(object(d.reviews)).map(([claimId, r]) => ({ ...object(r), claimId })) as Review[],

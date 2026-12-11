@@ -101,3 +101,11 @@ New investigations capture the selected filing metadata, PDF digest, prepared pa
 Resuming an investigation or inspecting scoped evidence checks the prepared corpus against the captured identity. Changed or unavailable evidence stops execution or inspection with an explicit message. Original image bytes are checked before provider delivery and before serving a scoped page. The snapshot identifies evidence; it does not retain every historical source version or guarantee that an external issuer URL stays unchanged.
 
 Older investigations without a captured identity remain readable, reviewable, exportable and cancellable, with an explicit unverified status. They cannot resume with today's sources; start a new investigation instead. No historical identity is invented or backfilled. This change makes no new model calls and adds no automated semantic judgment.
+
+## Legacy follow-up guidance in 0.3.6
+
+The follow-up composer now stays disabled when a saved investigation lacks a usable captured source identity. It explains how to start a new investigation with current filings instead of suggesting that an unavailable follow-up is grounded in evidence. Form submission and the keyboard shortcut share the same guard. Existing findings, review annotations and exports remain available; server-side source verification remains authoritative.
+
+A fresh browser tab with an existing authenticated session was verified on the deployed 0.3.5 workspace on 11 December 2026 using Safari. The pass checked the eleven-source listing, original-page image and text, filing search, editorial question preparation without a model call, review-queue navigation to the originating investigation, legacy evidence rejection, reading an existing reviewer note and the desktop layout. The older browser-validation statements above describe those releases' checks at the time.
+
+This browser pass did not test signing in from a signed-out session, saving a review, downloading an export, mobile layout or a new model execution. The follow-up change has separate DOM regressions covering keyboard/direct form guards, the transition to a new investigation, review saving and all three export requests. Mocked execution tests do not establish model-answer quality.

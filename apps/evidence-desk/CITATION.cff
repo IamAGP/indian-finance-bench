@@ -5,8 +5,8 @@ title: "Evidence Desk: an auditable Indian financial investigation workspace"
 authors:
   - family-names: Giridharan
     given-names: Adithya
-version: 0.3.5
-date-released: 2026-12-10
+version: 0.3.6
+date-released: 2026-12-11
 license: MIT
 abstract: >-
   An AI-assisted financial investigation workspace with original-page source inspection,

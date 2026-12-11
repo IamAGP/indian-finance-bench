@@ -21,3 +21,19 @@ export function advanceRetryDelay(status: number | undefined, failedAttempts: nu
 export function detailsReady(investigation: Investigation | null, loading: boolean): boolean {
   return Boolean(investigation && !investigation.summaryOnly && !loading);
 }
+
+/** Client affordance only; the server still verifies exact source bytes before any model call. */
+export function hasFollowUpSourceIdentity(investigation: Investigation): boolean {
+  const snapshot = investigation.sourceSnapshot;
+  const ids = investigation.sourceIds;
+  return investigation.sourceProvenance?.status === 'captured'
+    && snapshot?.version === 1
+    && ids.length > 0
+    && ids.every(id => typeof id === 'string' && id.length > 0)
+    && new Set(ids).size === ids.length
+    && snapshot.sources.length === ids.length
+    && ids.every(id => snapshot.sources.filter(source => source.id === id).length === 1)
+    && snapshot.sources.every(source => typeof source.sha256 === 'string'
+      && /^[a-f0-9]{64}$/.test(source.sha256)
+      && Number.isSafeInteger(source.pageCount) && source.pageCount > 0);
+}
