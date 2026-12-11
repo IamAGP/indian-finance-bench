@@ -224,8 +224,8 @@
     },
     {
       "path": "docs/judge-pilot/validate_pack.py",
-      "bytes": 8491,
-      "sha256": "05d5b2246ef5adefd10ed942fd44a063ab8318cc4a45d287cd73d93b9360bf89"
+      "bytes": 10644,
+      "sha256": "188609090f088fedf5a05d163b7f2f3d637e283b6de32fa81fe01fa5d0eaf182"
     },
     {
       "path": "docs/judge-pilot/validation.json",

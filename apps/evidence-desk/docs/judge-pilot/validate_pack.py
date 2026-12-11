@@ -16,6 +16,51 @@ def insist(condition, explanation):
 def digest(content):
     return hashlib.sha256(content).hexdigest()
 
+def inspection_differences(expected, actual):
+    # Only summary metadata and digest fields may enter CI logs, never page content.
+    def fields(documents):
+        values = {}
+        for index, document in enumerate(documents):
+            doc = document["docId"]
+            values[doc, None, "documentIndex"] = index
+            for field in ("issuer", "url", "pdfSha256"):
+                if field in document:
+                    values[doc, None, field] = document[field]
+            for position, page in enumerate(document["inspectedPhysicalPages"]):
+                number = page["physicalPage"]
+                values[doc, number, "pageIndex"] = position
+                for field in ("imageSha256", "textSha256"):
+                    if field in page:
+                        values[doc, number, field] = page[field]
+        return values
+
+    def bounded(value):
+        if isinstance(value, str) and len(value) > 240:
+            return value[:240] + "…"
+        if type(value) in (str, int) or value is None:
+            return value
+        return "<invalid metadata type>"
+
+    try:
+        historical, fetched = fields(expected), fields(actual)
+    except (KeyError, TypeError):
+        return "malformed inspection metadata; no page content logged"
+    differences = []
+    count = 0
+    for doc, page, field in dict.fromkeys([*historical, *fetched]):
+        key = (doc, page, field)
+        before, after = historical.get(key, "<absent>"), fetched.get(key, "<absent>")
+        if before == after:
+            continue
+        count += 1
+        if len(differences) < 24:
+            differences.append({"docId": bounded(doc), "physicalPage": bounded(page), "field": field,
+                                "expected": bounded(before), "actual": bounded(after)})
+    if not count:
+        return "inspection record structure differs outside the logged metadata fields"
+    return json.dumps({"fieldDifferences": count, "omitted": count - len(differences),
+                       "differences": differences}, ensure_ascii=True)
+
 def check_sources(controls):
     app_sources = {s["id"]:s for s in json.loads((APP / "data/source-lock.json").read_text())["sources"]}
     integrity = {s["id"]:s for s in json.loads((APP / "data/source-integrity.json").read_text())}
@@ -113,7 +158,9 @@ def main():
     insist(groups["development"].isdisjoint(groups["heldout"]), "task-family leak")
     manifest = check_sources(controls)
     stored = json.loads((ROOT / "source-inspection.json").read_text())
-    insist(stored["documents"] == manifest, "inspection records differ from fetched bytes")
+    if stored["documents"] != manifest:
+        detail = inspection_differences(stored["documents"], manifest)
+        raise ValueError(f"inspection records differ from fetched bytes: {detail}")
     numerical = check_numeric()
     # Oracle and missing predictions exercise scorer denominators; these are software fixtures.
     oracle = {i: {"status":"ok","verdict":g} for i,g in golds.items()}
