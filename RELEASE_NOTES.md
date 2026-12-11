@@ -1,4 +1,4 @@
-# Public software release 0.3.3 · 10 December 2026
+# Public software release 0.3.3 · 11 December 2026
 
 Reviewers can now record issue categories, proposed corrections and notes while keeping the original agent answer intact. Revision checks prevent stale saves from silently replacing newer annotations, and unsaved drafts survive navigation within an investigation. [Reviewer guide](apps/evidence-desk/docs/REVIEWER_GUIDE.md) · [Finance review pilot](apps/evidence-desk/docs/EXPERT_PILOT.md)
 
@@ -6,11 +6,13 @@ Raw API exports report missing expected exchanges and verify content-addressed o
 
 A separate 24-case semantic-judge study completed. All responses passed the structured contract. On the twelve held-out candidates, review routing matched all twelve provisional AI labels, but complete multi-axis agreement was six of twelve. The study uses only three held-out question families. It does not calibrate production financial accuracy, and the judge does not automatically approve findings or alter benchmark scores. [Pilot methods and results](apps/evidence-desk/docs/JUDGE_PILOT_2026-12-10.md) · [Offline scorer and published controls](apps/evidence-desk/docs/judge-pilot/README.md)
 
-Validation: 90 application tests, six source-pipeline tests, TypeScript, a production build, independent source reconstruction, clean-package installation and build, and reproducible code-only archives. Hosted sign-in and visual layout remain unverified because the browser access host was unavailable.
+Validation: 90 application tests, 14 source/provenance tests, TypeScript, a production build, independent source reconstruction, clean-package installation and build, and reproducible code-only archives. Hosted sign-in and visual layout remain unverified because the browser access host was unavailable.
 
 The hosted app remains owner-private. The open-source code is available for local use and self-hosting. No benchmark tasks, gold references, original source files or S3 archives changed in this software release.
 
 Source download failures identify the filing and HTTP status without printing remote response text. The URL, redirect restrictions and checksum requirements remain unchanged.
+
+Cross-environment verification found one different WebP digest on ICICI physical page 57 while the original PDFs, extracted text, source metadata and the other ten inspected page images matched the study record. CI now explicitly validates the rebuilt corpus and reproduces the saved scores. The default pilot validator and live-replication preflight still demand the exact historical image/request bytes. Rebuilt-corpus validation reports every image mismatch; it does not establish visual equivalence or reproduce the historical model inputs.
 
 ---
 

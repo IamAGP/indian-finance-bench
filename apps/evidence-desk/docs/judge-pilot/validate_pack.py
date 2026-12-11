@@ -1,9 +1,11 @@
 """Check source locks, split and label schemas, comparator and scorer behavior offline."""
 from collections import Counter, defaultdict
 from decimal import Decimal as D
+import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 from numeric import compare
 from score import AXES, CLAIM_AXES, FROZEN, ROOT, read_rows, score
 
@@ -60,6 +62,57 @@ def inspection_differences(expected, actual):
         return "inspection record structure differs outside the logged metadata fields"
     return json.dumps({"fieldDifferences": count, "omitted": count - len(differences),
                        "differences": differences}, ensure_ascii=True)
+
+def compare_inspection(expected, actual, evidence_mode="exact-pilot"):
+    """Compare historical evidence with a verified local corpus, without rewriting either."""
+    insist(evidence_mode in ("exact-pilot", "rebuilt-corpus"), "unknown evidence mode")
+
+    def without_image_hashes(documents):
+        insist(type(documents) is list and 0 < len(documents) <= 100, "invalid inspection documents")
+        result, doc_ids = [], set()
+        for document in documents:
+            insist(type(document) is dict and set(document) == {
+                "docId", "issuer", "url", "pdfSha256", "inspectedPhysicalPages"
+            }, "invalid inspection document fields")
+            doc_id = document["docId"]
+            insist(type(doc_id) is str and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,100}", doc_id)
+                   and doc_id not in doc_ids, "invalid or duplicate inspection document ID")
+            doc_ids.add(doc_id)
+            insist(all(type(document[name]) is str and document[name]
+                       for name in ("issuer", "url")), "invalid inspection metadata")
+            insist(type(document["pdfSha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", document["pdfSha256"]),
+                   "invalid inspection PDF digest")
+            pages = document["inspectedPhysicalPages"]
+            insist(type(pages) is list and 0 < len(pages) <= 1000, "invalid inspection pages")
+            normalized_pages, numbers = [], set()
+            for page in pages:
+                insist(type(page) is dict and set(page) == {"physicalPage", "imageSha256", "textSha256"},
+                       "invalid inspection page fields")
+                number = page["physicalPage"]
+                insist(type(number) is int and number > 0 and number not in numbers,
+                       "invalid or duplicate inspection page")
+                numbers.add(number)
+                insist(all(type(page[name]) is str and re.fullmatch(r"[0-9a-f]{64}", page[name])
+                           for name in ("imageSha256", "textSha256")), "invalid inspection page digest")
+                normalized_pages.append(page | {"imageSha256": None})
+            result.append(document | {"inspectedPhysicalPages": normalized_pages})
+        return result
+
+    historical = without_image_hashes(expected)
+    rebuilt = without_image_hashes(actual)
+    # Only the image digest may vary in rebuilt-corpus mode. Order, membership,
+    # structure, original PDFs, text and all metadata still have to match exactly.
+    if historical != rebuilt or (evidence_mode == "exact-pilot" and expected != actual):
+        detail = inspection_differences(expected, actual)
+        raise ValueError(f"inspection records differ from fetched bytes: {detail}")
+    differences = []
+    for before, after in zip(expected, actual):
+        for old_page, new_page in zip(before["inspectedPhysicalPages"], after["inspectedPhysicalPages"]):
+            if old_page["imageSha256"] != new_page["imageSha256"]:
+                differences.append({"docId": before["docId"], "physicalPage": old_page["physicalPage"],
+                                    "expectedSha256": old_page["imageSha256"], "actualSha256": new_page["imageSha256"]})
+    return {"evidenceMode": evidence_mode, "historicalImageBytesExact": not differences,
+            "historicalImageDifferences": differences}
 
 def check_sources(controls):
     app_sources = {s["id"]:s for s in json.loads((APP / "data/source-lock.json").read_text())["sources"]}
@@ -139,6 +192,10 @@ def check_numeric():
     return len(fixtures) + len(other)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence-mode", choices=("exact-pilot", "rebuilt-corpus"), default="exact-pilot",
+                        help="Default requires historical image bytes; rebuilt-corpus reports image differences without certifying equivalent pilot inputs.")
+    args = parser.parse_args()
     for name, expected in FROZEN.items():
         insist(digest((ROOT / name).read_bytes()) == expected, f"frozen hash mismatch: {name}")
     controls = read_rows(ROOT / "controls.jsonl","caseId")
@@ -158,9 +215,7 @@ def main():
     insist(groups["development"].isdisjoint(groups["heldout"]), "task-family leak")
     manifest = check_sources(controls)
     stored = json.loads((ROOT / "source-inspection.json").read_text())
-    if stored["documents"] != manifest:
-        detail = inspection_differences(stored["documents"], manifest)
-        raise ValueError(f"inspection records differ from fetched bytes: {detail}")
+    evidence = compare_inspection(stored["documents"], manifest, args.evidence_mode)
     numerical = check_numeric()
     # Oracle and missing predictions exercise scorer denominators; these are software fixtures.
     oracle = {i: {"status":"ok","verdict":g} for i,g in golds.items()}
@@ -178,6 +233,7 @@ def main():
                       "requirementSlots":sum(len(g["requirements"]) for g in golds.values()),
                       "verifiedOriginals":len(manifest),"verifiedImageAndTextPairs":sum(len(m["inspectedPhysicalPages"]) for m in manifest),
                       "numericFixtures":numerical,"scoreContractFixtures":3,"frozenSha256":FROZEN,
+                      **evidence,
                       "method":"offline artifact checks, no judge calls or human label verification"},indent=2))
 if __name__ == "__main__":
     main()

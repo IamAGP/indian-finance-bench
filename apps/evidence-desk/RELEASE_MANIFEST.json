@@ -124,8 +124,8 @@
     },
     {
       "path": "docs/judge-pilot/README.md",
-      "bytes": 19235,
-      "sha256": "a91d571fb819712caa14effd4c9fb8b3af1d008c51c18ca7f6259f83705898e6"
+      "bytes": 21499,
+      "sha256": "be6822826861ed9450f3e55ddc200d1526b0b6103b286f9dc7abd81b2ace078a"
     },
     {
       "path": "docs/judge-pilot/RUBRIC.md",
@@ -224,8 +224,8 @@
     },
     {
       "path": "docs/judge-pilot/validate_pack.py",
-      "bytes": 10644,
-      "sha256": "188609090f088fedf5a05d163b7f2f3d637e283b6de32fa81fe01fa5d0eaf182"
+      "bytes": 14299,
+      "sha256": "4eb170bb612be9140156d11f6515bcac50d23bb4b6eae99d74f65b6958d871ca"
     },
     {
       "path": "docs/judge-pilot/validation.json",
@@ -466,6 +466,11 @@
       "path": "tests/server.test.ts",
       "bytes": 35979,
       "sha256": "2117997ede898374c9ea282077748d3e055db1c9916041b177ef4373c5c2351f"
+    },
+    {
+      "path": "tests/test_source_pilot_provenance.py",
+      "bytes": 8046,
+      "sha256": "10de53a555cb8043707d337da84f00d91c2f18fa2070e20365d92d90da051f05"
     },
     {
       "path": "tests/test_source_reproduction.py",

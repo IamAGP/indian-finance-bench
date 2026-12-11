@@ -15,7 +15,7 @@ The product investigator and the pilot judge both use the Inkling model family. 
 | [source-inspection.json](source-inspection.json) | Operator reproducing evidence acquisition or verifying locks. Crediting a PDF page number with numerical entailment requires reading the page. |
 | [numeric.py](numeric.py) | Reference comparator for explicitly typed financial fields. [validate_pack.py](validate_pack.py) exercises fifteen numerical checks against inspected inputs. |
 | [score.py](score.py) | Post-freeze, offline comparison against provisional labels. It accepts host-validated judgments and records invalid, unavailable and missing attempts. |
-| [validation.json](validation.json) | Offline checks of frozen files, split, sources, numeric comparator and scorer behavior. Software fixtures are excluded from empirical scores. |
+| [validation.json](validation.json) | Historical offline check record for the original pilot corpus, frozen files, split, comparator and scorer. A fresh validation prints its own result; it does not replace this record. Software fixtures are excluded from empirical scores. |
 
 The candidate response is represented by the exact text and citations in each supplied claim. The host assigns all requirement and claim IDs. All candidates in this pack use the same input envelope. The adapter should send the physical page rendering alongside extracted text where layout matters and record the exact modality actually delivered. The prompt should identify each image's document and physical page. Hash-addressing a source pointer alone gives the judge no readable evidence.
 
@@ -29,6 +29,27 @@ python3 -B docs/judge-pilot/score.py docs/judge-pilot/results/public-verdicts.js
 python3 -B docs/judge-pilot/score.py docs/judge-pilot/results/public-verdicts.jsonl --partition development --sensitivity
 python3 -B docs/judge-pilot/score.py docs/judge-pilot/results/public-verdicts.jsonl --partition heldout --sensitivity
 ```
+
+## Validate a rebuilt corpus
+
+Score reproduction above does not require source downloads or new model calls. Source validation is a separate check after the app's source-preparation command has reconstructed the corpus:
+
+```sh
+python3 -B docs/judge-pilot/validate_pack.py --evidence-mode rebuilt-corpus
+```
+
+This explicitly selected mode still requires the historical original-PDF hashes, extracted-text hashes, document metadata, page membership, order and record structure to match exactly. Every current page image must also match the rebuilt corpus's local integrity manifest. Only historical page-image byte differences are permitted. The result reports `evidenceMode`, `historicalImageBytesExact` and each differing document/page with its historical and current image digest. A successful rebuilt-corpus check does **not** establish visual equivalence or reproduce the pilot's exact model inputs.
+
+The Linux clean build on 11 December 2026 matched the pilot's six original PDFs, all eleven inspected text pages and ten of its eleven page-image hashes. The remaining image-byte difference was ICICI physical page 57. Its historical digest is preserved in `source-inspection.json`; no historical evidence was relabeled or replaced to accept that rebuild.
+
+With no flag, the validator retains its strict historical image requirement:
+
+```sh
+python3 -B docs/judge-pilot/validate_pack.py
+# Equivalent to --evidence-mode exact-pilot; any historical image difference fails.
+```
+
+The release CI uses rebuilt-corpus validation to test portable application reconstruction and reproduces the saved category scores independently. Exact live-pilot replication remains stricter: the unchanged `operate.py preflight` compares every frozen request and source-packet hash and refuses different image inputs. Passing either offline validation mode does not authorize model calls or bypass that preflight.
 
 ## What the controls test
 
@@ -86,7 +107,7 @@ run_dir=outputs/judge-pilot-replication
 node --import tsx scripts/run-judge-pilot.ts --mode freeze --controls docs/judge-pilot/controls.jsonl --out "$run_dir"
 ```
 
-When you already have matching originals, use `--build --input-dir DIRECTORY` in place of `--build --download`. Each original must match the source lock. Differences in renderer versions or WebP builds may also change page-image bytes. Preflight checks the actual request hashes and stops if the visual evidence or prompt differs.
+When you already have matching originals, use `--build --input-dir DIRECTORY` in place of `--build --download`. Each original must match the source lock. Differences in renderer versions or WebP builds may also change page-image bytes. The default validator above requires historical image bytes. If that fails while rebuilt-corpus validation succeeds, the app corpus has been rebuilt but the historical pilot inputs have not been reproduced. Do not substitute the rebuild flag as a live-pilot replication gate. Preflight checks the actual request hashes and stops if the visual evidence or prompt differs.
 
 To run a new, live replication, first verify that the provider currently lists zero prices for both input and sampled tokens on the exact model ID, that your account may access that endpoint, and that the private environment contains your own `TINKER_API_KEY`. The pricing verification date argument records the operator's UTC-date attestation. If either price is positive or eligibility is uncertain, keep the offline artifacts and omit the run. [Official Tinker pricing](https://thinkingmachines.ai/tinker/pricing/)
 
