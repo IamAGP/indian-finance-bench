@@ -1,0 +1,44 @@
+{
+  "format": "ifb-provider-compatibility/1",
+  "distribution": "ifb-workbench-provider",
+  "version": "0.1.0.dev0",
+  "python_requires": ">=3.11",
+  "tested_python": [
+    "3.12.8",
+    "3.14.6"
+  ],
+  "platform_requires": "POSIX fcntl advisory locking",
+  "runtime_dependency": "ifb-professional-workbench==0.1.0.dev0",
+  "public_export_extra": "indian-finance-bench-core==2.0.0rc1+jsonl20261211",
+  "tool_journal_format": "workbench-journal/3",
+  "provider_protocol": "ifb-chat-completions-driver/0.1.0-candidate",
+  "transport": "supervisor-injected non-streaming Chat Completions JSON bytes",
+  "source_mode": "text_only",
+  "driver_sha256": "e96643890a2b277148743195dc554cdecb85419b83168ac9e8409a40aed72f2c",
+  "author_freeze_receipt_sha256": "032f0cf6af6c88b85bb165dfd08401f331e46d340072ea8b5ea0a0a6a89cdde9",
+  "independent_review_receipt_sha256": "9200ebc78fd7027957c54fa935e1ff36e2cd94a226a6c127bd73ebed2e572f8b",
+  "toolkit_source_files": {
+    "__init__.py": "5fc17aeb1b531e3ce16857005871a8cf721f85ed0f9f71353572c57ff922fd18",
+    "__main__.py": "64d402ed727ea767299efb4d1a2960b9c899be6dece54f7fe329b310f86792bc",
+    "adapter.py": "fd0446acc03eaba0f55460009e4de406aad825fa0518e669789a73607579c478",
+    "catalog.py": "0e3b3d6cc00d89582ea77e7609a32b8513174cf6f9e9a5e300e81b1da1a8ddfe",
+    "journal.py": "ec3257b36c04c1e1b95ecd986d9003096ca326954fa81e5bc5623e7f065bc185",
+    "model.py": "3d5a6566c8ea478ee728773c31e111d94948a0d98f57d49f888f780bee720c5a",
+    "numeric.py": "d9291658a21e53af804863881104312dde1306aa914031c5e5e3df28057949e6",
+    "runtime.py": "2e17d28ee29c2cad0a85cf92a648bb9c4fd1ea7f114b947ffedf46d253bc7678",
+    "sources.py": "a577743e6ff58eecfcaad0df0e9bb272699097b65f5339635883d5502ad11c75",
+    "tables.py": "bb54a9777350d3e1fe4a54cd547178f21f13bdf59ab3a09eef88d01d15341e4c"
+  },
+  "runtime_api": [
+    "finance_workbench.adapter.DurableSession",
+    "finance_workbench.adapter.decode_json",
+    "finance_workbench.journal.implementation_digest",
+    "finance_workbench.runtime.canonical",
+    "finance_workbench.runtime.digest",
+    "finance_workbench.sources.SourceBundle",
+    "finance_workbench.sources.SourceWorkbench",
+    "finance_workbench.sources.source_catalog"
+  ],
+  "tests_are_scripted_not_model_runs": true,
+  "model_evaluation_performed": false
+}

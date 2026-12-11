@@ -70,9 +70,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install setuptools==75.8.0 wheel==0.45.1
-      - run: python -m pip install --no-index --no-deps --no-build-isolation ./benchmark ./tools/finance-workbench
+      - run: python -m pip install --no-index --no-deps --no-build-isolation ./benchmark ./tools/finance-workbench ./tools/finance-workbench-provider
       - run: python datasets/professional-31/validate_pack.py --installed-core
       - run: finance-workbench --catalog
+      - run: python -m unittest discover -s tools/finance-workbench-provider/tests -v
+      - run: python tools/finance-workbench-provider/examples/offline_fixture.py --output "${{ runner.temp }}/ifb-provider-fixture"
       - run: python -m unittest discover -s tools/finance-workbench/tests -v
         env:
           PYTHONPATH: tools/finance-workbench:benchmark

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifb-workbench-provider"
+version = "0.1.0.dev0"
+description = "Optional injected-transport driver for the Indian Finance Bench professional workbench"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "Adithya Giridharan"}]
+dependencies = ["ifb-professional-workbench==0.1.0.dev0"]
+
+[project.optional-dependencies]
+source = ["indian-finance-bench-core==2.0.0rc1+jsonl20261211"]
+
+[tool.setuptools]
+packages = ["ifb_provider_driver"]
+include-package-data = false
