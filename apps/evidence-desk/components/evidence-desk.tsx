@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode, type SetStateAction } from 'react';
 import { Dialog, Tabs, VisuallyHidden } from 'radix-ui';
 import { Search, Plus, FileText, BookOpen, X, Download, Check, CircleAlert, LoaderCircle, Square, PanelLeft, ExternalLink, ZoomIn, ZoomOut, MessageSquare, Activity as ActivityIcon, ShieldCheck, Layers, RotateCcw, Send, ChevronDown } from 'lucide-react';
 import { Capabilities, Citation, Claim, Investigation, Source, human, isRunning, formatCalculation, normalizeInvestigation, normalizeSource, readableJSON } from './ui-types';
 import ReviewQueue from './review-queue';
-import ClaimReview, { type ReviewSubmission } from './claim-review';
+import ClaimReview, { type ReviewDraft, type ReviewSubmission } from './claim-review';
 import { investigationStarters } from '../lib/investigation-starters';
 import { matchesReviewFilter, REVIEW_FILTERS, type ReviewFilter, type ReviewQueueItem } from '../lib/review-queue';
 import { advanceRetryDelay, detailsReady, preferInvestigation } from './investigation-state';
@@ -108,7 +108,12 @@ export default function EvidenceDesk() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [active, setActive] = useState<Investigation | null>(null);
   const activeId = useRef<string | null>(null);
-  const [question, setQuestion] = useState('');
+  const [question, setQuestionState] = useState('');
+  const questionRevision = useRef(0);
+  const setQuestion = useCallback((value: string) => {
+    questionRevision.current++;
+    setQuestionState(value);
+  }, []);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -116,13 +121,19 @@ export default function EvidenceDesk() {
   const [navTab, setNavTab] = useState<'sources' | 'saved'>('sources');
   const [queueOpen,setQueueOpen]=useState(false);
   const [reviewFilter,setReviewFilter]=useState<ReviewFilter>('all');
-  const [draftIds, setDraftIds] = useState<Set<string>>(() => new Set());
+  // Page-memory only: retain work through navigation without storing user notes on disk.
+  const [reviewDrafts, setReviewDrafts] = useState<Map<string, Map<string, ReviewDraft>>>(() => new Map());
+  const draftIds = new Set(active ? reviewDrafts.get(active.id)?.keys() : []);
   const [savedOutsideFilter, setSavedOutsideFilter] = useState<ReviewFilter | null>(null);
-  const trackDraft = useCallback((id: string, dirty: boolean) => {
-    setDraftIds(previous => {
-      if (previous.has(id) === dirty) return previous;
-      const next = new Set(previous);
-      if (dirty) next.add(id); else next.delete(id);
+  const changeReviewDraft = useCallback((investigationId: string, claimId: string, change: SetStateAction<ReviewDraft | null>) => {
+    setReviewDrafts(previous => {
+      const drafts = new Map(previous.get(investigationId));
+      const current = drafts.get(claimId) ?? null;
+      const draft = typeof change === 'function' ? change(current) : change;
+      if (draft === current) return previous;
+      if (draft) drafts.set(claimId, draft); else drafts.delete(claimId);
+      const next = new Map(previous);
+      if (drafts.size) next.set(investigationId, drafts); else next.delete(investigationId);
       return next;
     });
   }, []);
@@ -271,9 +282,10 @@ export default function EvidenceDesk() {
   const submit = async () => {
     if (question.trim().length < 8 || busy || running || (active&&!ready) || !capabilities.canInvestigate || (!active && !selectedIds.length)) return;
     const generation=navigation.current;
+    const submittedQuestionRevision=questionRevision.current;
     setBusy(true); setError('');
     try { const data = await api(active ? `/api/investigations/${active.id}/turns` : '/api/investigations', { method: 'POST', body: JSON.stringify(active ? { question: question.trim() } : { question: question.trim(), sourceIds: selectedIds }) });
-      const inv = normalizeInvestigation(data); if(navigation.current===generation){activeId.current = inv.id;setQuestion(''); setTab('findings'); setNavTab('saved');}update(data);
+      const inv = normalizeInvestigation(data); if(navigation.current===generation){activeId.current = inv.id;if(questionRevision.current===submittedQuestionRevision)setQuestion(''); setTab('findings'); setNavTab('saved');}update(data);
     } catch(e) { if(navigation.current===generation)setError((e as Error).message); } finally { setBusy(false); }
   };
   const saveReview = async (submission: ReviewSubmission) => {
@@ -308,7 +320,8 @@ export default function EvidenceDesk() {
       {calculations.length > 0 && <details className="review-calculations"><summary>Linked calculations ({calculations.length})</summary>
         {calculations.map(calc => <div className="calculation" key={calc.id}>{calc.label && <strong>{calc.label}</strong>}
           <code>{calc.expression}</code><CalculationResult value={calc.result} /><div className="citations">{calc.citations?.map(cite)}</div></div>)}</details>}
-      {review ? <ClaimReview claimId={claim.id} saved={saved} onSave={saveReview} onLoadLatest={loadLatestReview} onDraftChange={trackDraft} />
+      {review ? <ClaimReview claimId={claim.id} saved={saved} edits={reviewDrafts.get(active!.id)?.get(claim.id) ?? null}
+        onSave={saveReview} onLoadLatest={loadLatestReview} onDraftChange={change => changeReviewDraft(active!.id, claim.id, change)} />
         : <div className="claim-review-action">{saved && <span className="review-mark"><ShieldCheck size={13} />Reviewer verdict · {human(saved.verdict)}</span>}
           <button type="button" className="text-button" onClick={() => showReview(claim)}>{saved ? 'Edit review' : 'Review finding'}</button></div>}
     </article>;

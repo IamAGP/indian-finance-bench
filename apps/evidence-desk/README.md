@@ -85,3 +85,11 @@ The [reviewer guide](docs/REVIEWER_GUIDE.md) explains evidence inspection, corre
 Exact API exports check every expected exchange and verify SHA-256 where an archive key contains a digest. Missing objects, malformed records and digest mismatches make the export explicitly incomplete. Older archives without a stored digest remain readable with `no_stored_digest`; that status is not integrity verification. Unicode-safe chunking preserves characters when fallback archives are stored in SQLite.
 
 The semantic judge is a separate experimental library and finite CLI pilot. It is not wired into production acceptance, reviewer verdicts or benchmark scores. See [judge methods and results](docs/JUDGE_PILOT_2026-12-10.md). Automated tests, AI cross-review and a small control study do not replace human financial review. Hosted sign-in and visual layout have not been verified through a connected browser for this release.
+
+## Recovery and draft preservation in 0.3.4
+
+Review drafts now survive Review queue navigation and switching saved investigations within the same page. An explicit discard control removes them; full page reload still clears unsaved drafts. A delayed question-submission response preserves text entered after submission.
+
+Recovery verifies the SHA-256 of content-addressed provider archives before using either pending database chunks or object-storage bytes. Corrupt records stay available for diagnosis, are not replayed or re-archived, and do not trigger a replacement provider request. Legacy records without a stored digest retain their explicit unverified status.
+
+These changes were reproduced and tested with local handler/React fixtures. They do not establish hosted sign-in or visual-browser acceptance, which remains unverified.

@@ -1,3 +1,13 @@
+# Public software release 0.3.4 · 11 December 2026
+
+Review drafts now survive Review queue navigation and switching between saved investigations within the same page. They remain isolated by investigation and finding, retain their concurrency revision, and are removed only by a confirmed save or explicit discard. Full page reload still clears unsaved drafts. A delayed submission response no longer erases composer text entered after the request began.
+
+Recovery now verifies content-addressed provider bytes before replaying either database chunks or object-storage records. A corrupt record returns an explicit error, preserves its bytes for diagnosis, and cannot trigger a replacement provider request. The same integrity implementation protects raw exports and re-archiving. Legacy records without a recorded digest remain explicitly unverified.
+
+Validation: the original failing React/handler reproductions were confirmed before patching; all 99 application tests, TypeScript and the production build pass locally. The hosted owner-private deployment succeeded. Hosted sign-in and visual browser acceptance remain unverified. Current CI status is attached to the release commit. No new model calls or benchmark/source/archive mutations were needed for these software fixes.
+
+---
+
 # Public software release 0.3.3 · 11 December 2026
 
 Reviewers can now record issue categories, proposed corrections and notes while keeping the original agent answer intact. Revision checks prevent stale saves from silently replacing newer annotations, and unsaved drafts survive navigation within an investigation. [Reviewer guide](apps/evidence-desk/docs/REVIEWER_GUIDE.md) · [Finance review pilot](apps/evidence-desk/docs/EXPERT_PILOT.md)

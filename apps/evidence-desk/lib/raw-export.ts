@@ -1,4 +1,5 @@
 import type { Investigation } from './server-types';
+import { archiveDigest, ArchiveIntegrityError, decodeArchiveBytes, MAX_ARCHIVE_BYTES } from './archive-integrity';
 
 export interface RawTraceArchive { turnId: string; turn: number; key: string; status?: string }
 export interface RawTraceExportOptions { investigation: Investigation; ownerId: string; bucket: Pick<R2Bucket,'get'>; archives: RawTraceArchive[] }
@@ -55,25 +56,9 @@ export function exportRawTrace({investigation,ownerId,bucket,archives}: RawTrace
         if (archive.status === 'pending') throw new Error('Latest archive revision is awaiting durable object storage.');
         const object = await bucket.get(archive.key);
         if (!object) throw new Error('Archive has not reached object storage.');
-        if (object.size > 20 * 1024 * 1024) throw new Error('Archive exceeds the per-record export limit.');
-        const expectedDigest = /-([0-9a-f]{64})\.json$/i.exec(archive.key)?.[1].toLowerCase();
-        let text: string;
-        if (expectedDigest) {
-          // Check the original bytes before UTF-8 decoding or JSON reserialization.
-          const bytes = await object.arrayBuffer();
-          if (bytes.byteLength > 20 * 1024 * 1024) throw new Error('Archive exceeds the per-record export limit.');
-          const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-          const actualDigest = Array.from(hash, byte => byte.toString(16).padStart(2,'0')).join('');
-          if (actualDigest !== expectedDigest) {
-            failed++;
-            yield {type:'archive_error',turnId,providerTurn:turn,error:'The archived bytes differ from their recorded SHA-256 digest.'};
-            continue;
-          }
-          text = new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-        } else {
-          text = await object.text();
-        }
-        if (text.length > 20 * 1024 * 1024) throw new Error('Archive exceeds the per-record export limit.');
+        if (object.size > MAX_ARCHIVE_BYTES) throw new ArchiveIntegrityError('too_large');
+        const expectedDigest = archiveDigest(archive.key);
+        const text = await decodeArchiveBytes(await object.arrayBuffer(), archive.key);
         const exchange: unknown = JSON.parse(text);
         if (!exchange || typeof exchange !== 'object' || Array.isArray(exchange)) throw new Error('Archive is not a provider exchange object.');
         const item = exchange as Record<string,unknown>;
@@ -82,10 +67,12 @@ export function exportRawTrace({investigation,ownerId,bucket,archives}: RawTrace
         yield {type:'provider_exchange',turnId:archive.turnId,providerTurn:archive.turn,responseRecorded:hasResponse,
           contentIntegrity:expectedDigest?'sha256_verified':'no_stored_digest',exchange};
         exported++;
-      } catch {
+      } catch (error) {
         // Never return internal bucket errors, archive paths or provider credentials.
         failed++;
-        yield {type:'archive_error',turnId:archive.turnId,providerTurn:archive.turn,error:'This provider archive is missing, unreadable or exceeds the export limit. It remains listed for recovery; it has not been silently omitted.'};
+        yield {type:'archive_error',turnId:archive.turnId,providerTurn:archive.turn,error:error instanceof ArchiveIntegrityError && error.reason === 'digest_mismatch'
+          ? 'The archived bytes differ from their recorded SHA-256 digest.'
+          : 'This provider archive is missing, unreadable or exceeds the export limit. It remains listed for recovery; it has not been silently omitted.'};
       }
     }
     yield {type:'export_complete',complete:failed===0&&incomplete===0,expectedArchives:ordered.length,exportedArchives:exported,failedArchives:failed,requestOnlyArchives:incomplete};

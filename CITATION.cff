@@ -4,8 +4,8 @@ title: "Indian Finance Bench and Evidence Desk"
 authors:
   - family-names: Giridharan
     given-names: Adithya
-version: 0.3.3
-date-released: 2026-12-10
+version: 0.3.4
+date-released: 2026-12-11
 repository-code: "https://github.com/IamAGP/indian-finance-bench"
 license:
   - MIT

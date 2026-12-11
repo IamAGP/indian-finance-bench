@@ -75,6 +75,54 @@ test('cancellation retries CAS instead of returning false success',async()=>{con
 
 test('provider response survives repeated CAS conflicts; retry replays it without any network call',async()=>{const f=fixture(),d=await create(f.env);let conflicts=0;f.db.beforeRun=sql=>{if(sql.startsWith('UPDATE investigations SET payload=?,engine_state=')&&conflicts++<6)f.db.db.prepare('UPDATE investigations SET version=version+1 WHERE id=?').run(d.id);};let calls=0;await fake(async()=>{calls++;return readReply();},async()=>assert.equal((await advance(f.env,d.id)).status,409));assert.equal(calls,1);assert.equal(JSON.parse(f.db.row(d.id).engine_state).turns,0);assert.equal((f.db.db.prepare('SELECT COUNT(*) AS n FROM raw_exchanges').get() as any).n,1);f.db.beforeRun=undefined;await fake(async()=>{throw Error('MUST NOT CALL PROVIDER DURING REPLAY');},async()=>{const result=await advance(f.env,d.id);assert.equal(result.status,200,await result.clone().text());});assert.equal(JSON.parse(f.db.row(d.id).engine_state).turns,1);assert.equal(f.bucket.objects.size,1);});
 
+for(const storage of ['chunks','bucket'] as const)for(const corrupt of [false,true])test(`${storage} recovery ${corrupt?'rejects altered archived bytes without publishing or losing them':'replays verified provider work without another network call'}`,async()=>{
+ const f=fixture(),d=await create(f.env);let calls=0;
+ await fake(async()=>{calls++;return readReply();},async()=>assert.equal((await advance(f.env,d.id)).status,200));
+ let conflicts=0;
+ f.db.beforeRun=sql=>{if(sql.startsWith('UPDATE investigations SET payload=?,engine_state=')&&conflicts++<6)f.db.db.prepare('UPDATE investigations SET version=version+1 WHERE id=?').run(d.id);};
+ await fake(async()=>{calls++;return findings();},async()=>assert.equal((await advance(f.env,d.id)).status,409));
+ f.db.beforeRun=undefined;
+ if(storage==='bucket')await(await handle(request(`investigations/${d.id}/export?format=raw`),f.env)).text();
+ const ledger=f.db.db.prepare('SELECT * FROM raw_exchanges WHERE investigation_id=? AND provider_turn=2').get(d.id) as any;
+ assert.match(ledger.archive_key,/-[a-f0-9]{64}\.json$/);
+ const readStored=()=>storage==='bucket'?f.bucket.objects.get(ledger.archive_key)!:(f.db.db.prepare('SELECT content FROM raw_exchange_chunks WHERE exchange_id=? ORDER BY chunk_index').all(ledger.id) as {content:string}[]).map(x=>x.content).join('');
+ if(corrupt){
+  const exchange=JSON.parse(readStored()),submission=JSON.parse(exchange.response.choices[0].message.tool_calls[0].function.arguments);
+  submission.claims[0].text='CORRUPTED: operating cash flow was ₹999,999 crore.';
+  exchange.response.choices[0].message.tool_calls[0].function.arguments=JSON.stringify(submission);
+  const bytes=JSON.stringify(exchange);
+  if(storage==='bucket')f.bucket.objects.set(ledger.archive_key,bytes);
+  else{f.db.db.prepare('DELETE FROM raw_exchange_chunks WHERE exchange_id=?').run(ledger.id);f.db.db.prepare('INSERT INTO raw_exchange_chunks (exchange_id,chunk_index,content) VALUES (?,?,?)').run(ledger.id,0,bytes);}
+ }
+ const beforeState=f.db.row(d.id).engine_state,beforeStored=readStored();
+ await fake(async()=>{calls++;throw Error('MUST NOT CALL PROVIDER DURING RECOVERY');},async()=>{
+  const result=await advance(f.env,d.id);
+  assert.equal(result.status,corrupt?503:200,await result.clone().text());
+  if(corrupt){assert.match(await result.text(),/failed integrity verification/);assert.equal(f.db.row(d.id).engine_state,beforeState);assert.equal(JSON.parse(f.db.row(d.id).payload).turns[0].claims.length,0);}
+  else{const value=await result.json() as any;assert.equal(value.status,'completed');assert.match(value.turns[0].claims[0].text,/11,886/);assert.equal(value.turns[0].usage.requests,2);}
+ });
+ assert.equal(calls,2);assert.equal(f.db.row(d.id).lease_token,null);
+ const raw=await handle(request(`investigations/${d.id}/export?format=raw`),f.env),records=(await raw.text()).trim().split('\n').map(x=>JSON.parse(x));
+ assert.equal(records.at(-1).complete,!corrupt);
+ if(corrupt){
+  assert.equal(readStored(),beforeStored,'Forensic bytes must survive rejected recovery and re-archive.');
+  assert.equal((f.db.db.prepare('SELECT status FROM raw_exchanges WHERE id=?').get(ledger.id) as any).status,storage==='chunks'?'pending':'archived');
+  assert(!records.some(row=>row.type==='provider_exchange'&&row.providerTurn===2));
+  if(storage==='chunks')assert(!f.bucket.objects.has(ledger.archive_key),'Corrupt chunks must not be copied into object storage.');
+ }
+});
+
+test('recovery rejects oversized and invalid UTF-8 legacy archives before provider execution',async()=>{
+ for(const oversized of [true,false]){
+  const f=fixture(),d=await create(f.env),turn=d.turns[0].id,key=`runs/owner-A/${d.id}/${turn}/1-legacy.json`;
+  f.db.db.prepare('INSERT INTO raw_exchanges (id,owner_id,investigation_id,turn_id,provider_turn,archive_key,status,byte_count,created_at) VALUES (?,?,?,?,?,?,?,?,?)').run('legacy','owner-A',d.id,turn,1,key,'archived',1,new Date().toISOString());
+  let objectReads=0,providerCalls=0;
+  f.env.BUCKET={get:async()=>({size:oversized?20*1024*1024+1:1,arrayBuffer:async()=>{objectReads++;return new Uint8Array([0xff]).buffer;}})} as any;
+  await fake(async()=>{providerCalls++;return readReply();},async()=>{const result=await advance(f.env,d.id);assert.equal(result.status,503);assert.match(await result.text(),/failed integrity verification/);});
+  assert.equal(providerCalls,0);assert.equal(objectReads,oversized?0:1);assert.equal(f.db.row(d.id).lease_token,null);assert.equal(JSON.parse(f.db.row(d.id).engine_state).turns,0);
+ }
+});
+
 test('request-only crash record blocks silent duplicate provider call with actionable422',async()=>{const f=fixture(),d=await create(f.env);const turn=d.turns[0].id,key=`runs/owner-A/${d.id}/${turn}/1-interrupted.json`,raw=JSON.stringify({turn:1,requestedAt:new Date().toISOString(),provider:'tinker',model:'free',request:{}});f.db.db.prepare('INSERT INTO raw_exchanges (id,owner_id,investigation_id,turn_id,provider_turn,archive_key,status,byte_count,created_at) VALUES (?,?,?,?,?,?,?,?,?)').run('interrupted','owner-A',d.id,turn,1,key,'pending',raw.length,new Date().toISOString());f.db.db.prepare('INSERT INTO raw_exchange_chunks (exchange_id,chunk_index,content) VALUES (?,?,?)').run('interrupted',0,raw);let calls=0;await fake(async()=>{calls++;return readReply();},async()=>{const r=await advance(f.env,d.id);assert.equal(r.status,422);assert.match(await r.text(),/unconfirmed outcome/);});assert.equal(calls,0);assert.equal(f.db.row(d.id).lease_token,null);});
 
 test('slow request-only archive cannot overwrite newer full response archive',async()=>{const f=fixture(),d=await create(f.env);let releaseProvider!:()=>void,providerEntered!:()=>void,releaseOldWrite!:()=>void,oldWriteEntered!:()=>void;const providerGate=new Promise<void>(r=>releaseProvider=r),started=new Promise<void>(r=>providerEntered=r),oldWriteGate=new Promise<void>(r=>releaseOldWrite=r),archiving=new Promise<void>(r=>oldWriteEntered=r);const put=f.bucket.put.bind(f.bucket);let puts=0;f.bucket.put=async(key,value)=>{if(++puts===1){oldWriteEntered();await oldWriteGate;}return put(key,value);};await fake(async()=>{providerEntered();await providerGate;return readReply();},async()=>{const step=advance(f.env,d.id);await started;const oldExport=handle(request(`investigations/${d.id}/export?format=raw`),f.env);await archiving;releaseProvider();assert.equal((await step).status,200);releaseOldWrite();const response=await oldExport;await response.text();});const ledger=f.db.db.prepare('SELECT * FROM raw_exchanges').get() as any;assert.equal(ledger.status,'archived');assert(JSON.parse(f.bucket.objects.get(ledger.archive_key)!).response);assert.equal(f.bucket.objects.size,2);});

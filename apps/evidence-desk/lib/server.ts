@@ -3,6 +3,7 @@ import pages from '../data/pages.json';
 import { createInvestigationState, MAX_HISTORY_CHARS, MAX_HISTORY_TURNS, stepInvestigation } from './agent';
 import type { Calculation, InvestigationHistory, InvestigationState, RawProviderExchange } from './agent-types';
 import { exportRawTrace } from './raw-export';
+import { ArchiveIntegrityError, decodeArchiveBytes, MAX_ARCHIVE_BYTES } from './archive-integrity';
 import { renderInvestigationMarkdown } from './report-export';
 import { REVIEW_ISSUES } from './review-queue';
 import type { DeskEnv, StoredRow, Investigation, DeskTurn } from './server-types';
@@ -116,9 +117,19 @@ async function recordRaw(env:DeskEnv,raw:RawProviderExchange,record:RawRow){
  await env.DB.batch(statements);
 }
 async function rawText(env:DeskEnv,record:RawRow){
- const chunks=await env.DB.prepare('SELECT content FROM raw_exchange_chunks WHERE exchange_id=? ORDER BY chunk_index').bind(record.id).all<{content:string}>();
- if(chunks.results.length)return chunks.results.map(x=>x.content).join('');
- const object=await env.BUCKET.get(record.archive_key);if(!object)throw new ApiError(503,'A saved provider exchange is temporarily unavailable. No new model call was made.');return object.text();
+ try {
+  const chunks=await env.DB.prepare('SELECT content FROM raw_exchange_chunks WHERE exchange_id=? ORDER BY chunk_index').bind(record.id).all<{content:string}>();
+  if(chunks.results.length)return await decodeArchiveBytes(new TextEncoder().encode(chunks.results.map(x=>x.content).join('')).buffer,record.archive_key);
+  const object=await env.BUCKET.get(record.archive_key);if(!object)throw new ApiError(503,'A saved provider exchange is temporarily unavailable. No new model call was made.');
+  if(object.size>MAX_ARCHIVE_BYTES)throw new ArchiveIntegrityError('too_large');
+  return await decodeArchiveBytes(await object.arrayBuffer(),record.archive_key);
+ }catch(error){
+  if(error instanceof ArchiveIntegrityError){
+   console.error(JSON.stringify({event:'raw_integrity_failure',id:record.investigation_id,exchange:record.id,reason:error.reason}));
+   throw new ApiError(503,'A saved provider exchange failed integrity verification. Its bytes were preserved; no new model call was made.');
+  }
+  throw error;
+ }
 }
 async function archivePending(env:DeskEnv,id:string,user:string){
  for(const record of await rawRows(env,id,user))if(record.status==='pending'){

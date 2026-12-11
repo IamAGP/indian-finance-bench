@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, afterEach, test } from 'node:test';
 import { JSDOM } from 'jsdom';
-import { act, createElement } from 'react';
+import { act, createElement, useState } from 'react';
 import type { Review } from '../components/ui-types';
-import type { ReviewSubmission } from '../components/claim-review';
+import type { ReviewDraft, ReviewSubmission } from '../components/claim-review';
 
 const dom = new JSDOM('<!doctype html><body></body>', {url: 'https://desk.test', pretendToBeVisual: true});
 const { window } = dom;
@@ -35,7 +35,7 @@ const source = {id:'hul_fy25_results', title:'Test filing', issuer:'Test issuer'
 const saved = {id:'saved', status:'completed', title:'Completed example', sourceIds:[source.id]};
 let root: ReturnType<typeof createRoot>;
 const unexpectedRequests: string[] = [];
-async function mount(viewportWidth: number, fixture?: (path: string, options?: RequestInit) => Response | undefined) {
+async function mount(viewportWidth: number, fixture?: (path: string, options?: RequestInit) => Response | Promise<Response> | undefined) {
   width = viewportWidth;
   globalThis.fetch = async (url, options) => {
     const path = String(url);
@@ -368,15 +368,18 @@ test('a clean annotation refreshes while a dirty review keeps its original versi
   const third: Review = {...second, note:'Another reviewer edit', updatedAt:'2026-12-01T00:00:02.000Z'};
   const writes: ReviewSubmission[] = [];
   const callbacks = {
-    onDraftChange() {},
     onLoadLatest: async () => third,
     onSave: async (submission: ReviewSubmission): Promise<Review> => {
       writes.push(submission);
       throw Object.assign(new Error('Stale version'), {status:409});
     },
   };
+  function Editor({saved}: {saved: Review}) {
+    const [edits, onDraftChange] = useState<ReviewDraft | null>(null);
+    return createElement(ClaimReview, {...callbacks, claimId:'c1', saved, edits, onDraftChange});
+  }
   async function render(saved: Review) {
-    await act(async () => root.render(createElement(ClaimReview, {...callbacks, claimId:'c1', saved})));
+    await act(async () => root.render(createElement(Editor, {saved})));
   }
   await render(original);
   const editor = element('.review-editor');
@@ -430,4 +433,146 @@ test('switching investigation tabs preserves unsaved fields and excludes the ina
   assert.deepEqual(Array.from(reopened.querySelectorAll('textarea'), area => area.value),
     ['Use the cited quarter.', 'Check which column the agent read.']);
   assert.equal(button('Save review', reopened).disabled, false);
+});
+
+function savedCard(title = saved.title) {
+  const card = Array.from(document.querySelectorAll<HTMLButtonElement>('.saved-card'))
+    .find(node => node.querySelector('strong')?.textContent === title);
+  assert.ok(card, title);
+  return card;
+}
+async function openReviewCard(title = saved.title) {
+  await click(savedCard(title));
+  const finding = Array.from(document.querySelectorAll('article.claim-card')).find(card => card.textContent?.includes(reviewClaim.text))!;
+  await click(button(finding.textContent?.includes('Reviewer verdict') ? 'Edit review' : 'Review finding', finding));
+  return element<HTMLFormElement>('#review-claim-2 form');
+}
+
+test('review drafts survive queue, saved-detail reload, and new-investigation navigation with separate state for identical claim IDs', async () => {
+  const other = {...detail([]), id:'other', title:'Another saved investigation'};
+  await mount(1600, path => {
+    if (path === '/api/bootstrap') return Response.json({sources:[source], investigations:[{...saved,summaryOnly:true}, {...other,summaryOnly:true}], capabilities:{canInvestigate:false}});
+    if (path === '/api/investigations/saved') return Response.json(detail([]));
+    if (path === '/api/investigations/other') return Response.json(other);
+    if (path.startsWith('/api/review-queue?')) return Response.json({items:[],total:0,limit:25});
+  });
+  await click(element('.segmented button:nth-child(2)'));
+  let editor = await openReviewCard();
+  await selectOption(editor.querySelector('select')!, 'needs_revision');
+  await fillArea(editor.querySelectorAll('textarea')[1], 'First investigation draft');
+  await click(editor.querySelector('fieldset input')!);
+  await fillArea(editor.querySelector('textarea')!, 'Check the quarter column.');
+  await click(element('.review-queue-link'));
+  editor = await openReviewCard(other.title);
+  assert.equal(editor.querySelectorAll('textarea')[1].value, '');
+  await selectOption(editor.querySelector('select')!, 'unsupported');
+  await fillArea(editor.querySelectorAll('textarea')[1], 'Second investigation draft');
+  editor = await openReviewCard();
+  assert.equal(editor.querySelector('select')!.value, 'needs_revision');
+  assert.equal(editor.querySelectorAll('input:checked').length, 1);
+  assert.deepEqual(Array.from(editor.querySelectorAll('textarea'), area => area.value), ['Check the quarter column.', 'First investigation draft']);
+  // Reloading the same saved details also unmounts the editor while loading.
+  editor = await openReviewCard();
+  assert.equal(editor.querySelectorAll('textarea')[1].value, 'First investigation draft');
+  await click(button('Discard draft', editor));
+  editor = await openReviewCard();
+  assert.equal(editor.querySelector('select')!.value, '');
+  assert.deepEqual(Array.from(editor.querySelectorAll('textarea'), area => area.value), ['', '']);
+  assert.equal(button('Save review', editor).disabled, true);
+  await click(button('New investigation'));
+  await click(element('.segmented button:nth-child(2)'));
+  editor = await openReviewCard(other.title);
+  assert.equal(editor.querySelectorAll('textarea')[1].value, 'Second investigation draft');
+});
+
+test('a reopened review draft retains its original concurrency version and clears only after conflict resolution and confirmed save', async () => {
+  let review: Review = {claimId:reviewClaim.id, verdict:'supported', note:'Original note', updatedAt:'2026-12-01T00:00:00.000Z'};
+  const originalTime = review.updatedAt;
+  const writes: ReviewSubmission[] = [];
+  await mount(1600, (path, options) => {
+    if (path === '/api/investigations/saved') return Response.json(detail([review]));
+    if (path.startsWith('/api/review-queue?')) return Response.json({items:[],total:0,limit:25});
+    if (path === '/api/investigations/saved/reviews' && options?.method === 'PUT') {
+      const submission = JSON.parse(String(options.body)) as ReviewSubmission;
+      writes.push(submission);
+      if (submission.expectedUpdatedAt !== review.updatedAt) return Response.json({error:'Stale review'}, {status:409});
+      review = {...submission, updatedAt:'2026-12-01T00:00:02.000Z'};
+      return Response.json(detail([review]));
+    }
+  });
+  await click(element('.segmented button:nth-child(2)'));
+  let editor = await openReviewCard();
+  await fillArea(editor.querySelectorAll('textarea')[1], 'My retained draft');
+  await click(element('.review-queue-link'));
+  review = {...review, note:'Changed elsewhere', updatedAt:'2026-12-01T00:00:01.000Z'};
+  editor = await openReviewCard();
+  assert.equal(editor.querySelectorAll('textarea')[1].value, 'My retained draft');
+  await click(button('Save review', editor));
+  assert.equal(writes[0].expectedUpdatedAt, originalTime);
+  assert.match(editor.querySelector('[role=alert]')!.textContent!, /Compare the latest/);
+  await click(button('Compare saved review', editor));
+  await click(button('Keep my draft', editor));
+  await click(button('Save review', editor));
+  assert.equal(writes[1].expectedUpdatedAt, '2026-12-01T00:00:01.000Z');
+  assert.equal(review.note, 'My retained draft');
+  assert.equal(button('Save review', editor).disabled, true);
+  await click(element('.review-queue-link'));
+  review = {...review, note:'A later saved review', updatedAt:'2026-12-01T00:00:03.000Z'};
+  editor = await openReviewCard();
+  assert.equal(editor.querySelectorAll('textarea')[1].value, 'A later saved review');
+  assert.equal(Array.from(editor.querySelectorAll('button')).some(node => node.textContent === 'Discard draft'), false);
+});
+
+test('a late review save cannot clear newer edits made after reopening its editor', async () => {
+  let finish!: (response: Response) => void;
+  const pending = new Promise<Response>(resolve => { finish = resolve; });
+  await mount(1600, (path, options) => {
+    if (path === '/api/investigations/saved') return Response.json(detail([]));
+    if (path === '/api/investigations/saved/reviews' && options?.method === 'PUT') return pending;
+  });
+  await click(element('.segmented button:nth-child(2)'));
+  let editor = await openReviewCard();
+  await selectOption(editor.querySelector('select')!, 'needs_revision');
+  await fillArea(editor.querySelectorAll('textarea')[1], 'Submitted note');
+  await click(button('Save review', editor));
+  editor = await openReviewCard();
+  await fillArea(editor.querySelectorAll('textarea')[1], 'Newer unsaved assessment');
+  await act(async () => finish(Response.json(detail([{claimId:reviewClaim.id, verdict:'needs_revision', note:'Submitted note', updatedAt:'2026-12-01T00:00:01.000Z'}]))));
+  assert.equal(editor.querySelectorAll('textarea')[1].value, 'Newer unsaved assessment');
+  assert.equal(button('Save review', editor).disabled, false);
+});
+
+test('new-investigation and follow-up responses preserve newer composer edits while unchanged submissions clear and failures retain text', async () => {
+  let finish!: (response: Response) => void;
+  const writes: {path: string; question: string}[] = [];
+  await mount(1600, (path, options) => {
+    if (path === '/api/bootstrap') return Response.json({sources:[source], investigations:[], capabilities:{canInvestigate:true}});
+    if (options?.method === 'POST' && [ '/api/investigations', '/api/investigations/saved/turns' ].includes(path)) {
+      writes.push({path, question:JSON.parse(String(options.body)).question});
+      return new Promise<Response>(resolve => { finish = resolve; });
+    }
+  });
+  await click(element('.source-select input'));
+  let composer = element<HTMLTextAreaElement>('.composer textarea');
+  await fillArea(composer, 'First investigation question');
+  await click(button('Investigate'));
+  await fillArea(composer, 'A follow-up composed while submitting');
+  await act(async () => finish(Response.json(detail([]))));
+  composer = element<HTMLTextAreaElement>('.composer textarea');
+  assert.equal(composer.value, 'A follow-up composed while submitting');
+  assert.deepEqual(writes[0], {path:'/api/investigations', question:'First investigation question'});
+  await click(button('Ask follow-up'));
+  // Returning to the original text is still a new edit; a string comparison is insufficient.
+  await fillArea(composer, 'A different draft');
+  await fillArea(composer, 'A follow-up composed while submitting');
+  await act(async () => finish(Response.json(detail([]))));
+  assert.equal(composer.value, 'A follow-up composed while submitting');
+  await click(button('Ask follow-up'));
+  await act(async () => finish(Response.json(detail([]))));
+  assert.equal(composer.value, '');
+  await fillArea(composer, 'Retain this question on an error');
+  await click(button('Ask follow-up'));
+  await act(async () => finish(Response.json({error:'Temporary request failure'}, {status:500})));
+  assert.equal(composer.value, 'Retain this question on an error');
+  assert.match(element('.error-banner').textContent!, /Temporary request failure/);
 });

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { useId, useState, type Dispatch, type FormEvent, type SetStateAction } from 'react';
 import { Check, LoaderCircle } from 'lucide-react';
 import { REVIEW_ISSUES, type ReviewAnnotation, type ReviewIssue } from '../lib/review-queue';
 import { human, type Review } from './ui-types';
@@ -16,6 +16,7 @@ export function ReviewDetails({ review }: { review: ReviewAnnotation }) {
 }
 
 type Draft = Required<ReviewAnnotation>;
+export type ReviewDraft = { draft: Draft; baseTime: string | null };
 export type ReviewSubmission = Draft & { claimId: string; expectedUpdatedAt: string | null };
 
 function draftFrom(review?: Review): Draft {
@@ -23,16 +24,16 @@ function draftFrom(review?: Review): Draft {
     issueTypes: review?.issueTypes ?? [], correction: review?.correction ?? '' };
 }
 
-export default function ClaimReview({ claimId, saved, onSave, onLoadLatest, onDraftChange }: {
+export default function ClaimReview({ claimId, saved, edits, onSave, onLoadLatest, onDraftChange: setEdits }: {
   claimId: string;
   saved?: Review;
+  edits: ReviewDraft | null;
   onSave: (submission: ReviewSubmission) => Promise<Review>;
   onLoadLatest: (claimId: string) => Promise<Review | undefined>;
-  onDraftChange: (claimId: string, dirty: boolean) => void;
+  onDraftChange: Dispatch<SetStateAction<ReviewDraft | null>>;
 }) {
   const issuesId = useId();
-  // Clean forms follow the latest record. Only a local edit freezes a review version.
-  const [edits, setEdits] = useState<{draft: Draft; baseTime: string | null} | null>(null);
+  // The workspace owns drafts so navigation cannot discard their version or fields.
   const [confirmed, setConfirmed] = useState<Review>();
   const current = confirmed?.updatedAt && (!saved?.updatedAt || confirmed.updatedAt > saved.updatedAt) ? confirmed : saved;
   const draft = edits?.draft ?? draftFrom(current);
@@ -46,12 +47,6 @@ export default function ClaimReview({ claimId, saved, onSave, onLoadLatest, onDr
   const expanded = showIssues ?? (draft.verdict === 'needs_revision' || draft.verdict === 'unsupported'
     || draft.issueTypes.length > 0 || Boolean(draft.correction));
 
-  useEffect(() => {
-    if (!dirty) return;
-    onDraftChange(claimId, true);
-    return () => onDraftChange(claimId, false);
-  }, [claimId, dirty, onDraftChange]);
-
   function edit(change: Partial<Draft>) {
     setEdits(previous => ({
       draft: {...(previous?.draft ?? draftFrom(current)), ...change},
@@ -63,13 +58,15 @@ export default function ClaimReview({ claimId, saved, onSave, onLoadLatest, onDr
   async function save(event: FormEvent) {
     event.preventDefault();
     if (!edits || !draft.verdict || busy || conflict) return;
+    const submitted = edits;
     setBusy(true);
     setError('');
     setStatus('');
     try {
       const review = await onSave({...draft, claimId, expectedUpdatedAt: edits.baseTime});
       setConfirmed(review);
-      setEdits(null);
+      // A reopened editor may have newer edits while this save was in flight.
+      setEdits(current => current === submitted ? null : current);
       setStatus('Review saved');
     } catch (failure) {
       const stale = failure instanceof Error && 'status' in failure && failure.status === 409;
@@ -101,6 +98,14 @@ export default function ClaimReview({ claimId, saved, onSave, onLoadLatest, onDr
     setConflict(false);
     setError('');
     setStatus(keepDraft ? 'Draft kept. Save review to apply your edits.' : 'Loaded the saved review.');
+  }
+  function discard() {
+    setEdits(null);
+    setShowIssues(null);
+    setLatest(null);
+    setConflict(false);
+    setError('');
+    setStatus('Draft discarded.');
   }
 
   return <form className="review-editor" aria-label="Review this finding" onSubmit={save}>
@@ -152,7 +157,8 @@ export default function ClaimReview({ claimId, saved, onSave, onLoadLatest, onDr
       <button className="button small" type="submit" disabled={!dirty || !draft.verdict || busy || conflict}>
         {busy ? <LoaderCircle size={14} className="spin" /> : <Check size={14} />}Save review
       </button>
-      <span role="status">{status || (dirty ? 'Unsaved draft' : '')}</span>
+      {dirty && <button type="button" className="text-button" disabled={busy} onClick={discard}>Discard draft</button>}
+      <span role="status">{status || (dirty ? 'Unsaved draft · kept in this page until reload' : '')}</span>
     </div>
   </form>;
 }
