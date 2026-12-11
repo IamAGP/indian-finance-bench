@@ -103,7 +103,10 @@ def read_json(path: Path) -> Any:
 
 def read_jsonl(path: Path) -> list[Any]:
     rows = []
-    for number, line in enumerate(read_text(path).splitlines(), 1):
+    # JSONL records use physical LF boundaries. Unicode separators such as
+    # U+2028/U+2029 are valid string content, not additional record boundaries.
+    # read_text already normalizes CRLF through Python's universal-newline IO.
+    for number, line in enumerate(read_text(path).split("\n"), 1):
         if not line.strip():
             continue
         if len(line.encode("utf-8")) > MAX_LINE_BYTES:

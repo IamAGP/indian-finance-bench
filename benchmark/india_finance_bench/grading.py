@@ -103,7 +103,8 @@ class Grader:
 
     def grade_file(self, path: Path, task_ids: list[str] | None = None) -> dict[str, Any]:
         rows, issues = [], []
-        for line_number, line in enumerate(read_text(path).splitlines(), 1):
+        # Preserve Unicode line/paragraph separators inside valid JSON strings.
+        for line_number, line in enumerate(read_text(path).split("\n"), 1):
             if not line.strip():
                 continue
             try:

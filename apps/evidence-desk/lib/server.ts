@@ -6,6 +6,7 @@ import { exportRawTrace } from './raw-export';
 import { ArchiveIntegrityError, decodeArchiveBytes, MAX_ARCHIVE_BYTES } from './archive-integrity';
 import { renderInvestigationMarkdown } from './report-export';
 import { REVIEW_ISSUES } from './review-queue';
+import { captureSources, capturedSources, requireMatchingSources, sourceStatus, SourceVersionError, verifySourceImage } from './source-provenance';
 import type { DeskEnv, StoredRow, Investigation, DeskTurn } from './server-types';
 
 class ApiError extends Error { constructor(public status:number, message:string){super(message);} }
@@ -27,7 +28,7 @@ function enabled(env:DeskEnv){return env.DESK_LIVE_ENABLED==='true'&&!!env.TINKE
 function requireEnabled(env:DeskEnv){if(!enabled(env))throw new ApiError(503,'Live investigations are temporarily unavailable. Saved evidence remains accessible.');}
 async function row(env:DeskEnv,id:string,user:string){const r=await env.DB.prepare('SELECT * FROM investigations WHERE id=? AND owner_id=?').bind(id,user).first<StoredRow>();if(!r)throw new ApiError(404,'Investigation not found.');return r;}
 function parse(r:StoredRow):Investigation{return JSON.parse(r.payload);}
-function publicRecord(r:StoredRow){const d=parse(r);return {...d,revision:r.version,turns:d.turns.map(({rawArchiveKeys,...t})=>({...t,rawResponseCount:rawArchiveKeys.length}))};}
+function publicRecord(r:StoredRow){const d=parse(r);return {...d,sourceProvenance:sourceStatus(d),revision:r.version,turns:d.turns.map(({rawArchiveKeys,...t})=>({...t,rawResponseCount:rawArchiveKeys.length}))};}
 function newTurn(q:string):DeskTurn{return {id:crypto.randomUUID(),question:q,status:'queued',summary:'',claims:[],calculations:[],events:[],startedAt:now(),rawArchiveKeys:[]};}
 function historyExcerpt(text:string, maxChars:number):string {
   // The history cap applies to serialized JSON. Control characters can expand sixfold.
@@ -150,6 +151,7 @@ function applyStep(d:Investigation,state:InvestigationState,turnId:string,record
 }
 async function advance(req:Request,env:DeskEnv,r:StoredRow){
  requireEnabled(env);if(!active(r.status)){await archivePending(env,r.id,r.owner_id);return publicRecord(r);}
+ await requireMatchingSources(parse(r));
  const token=crypto.randomUUID(),until=Date.now()+120000;
  const lock=await env.DB.prepare('UPDATE investigations SET lease_token=?,lease_until=? WHERE id=? AND owner_id=? AND version=? AND (lease_token IS NULL OR lease_until<?) AND status IN (\'queued\',\'running\')').bind(token,until,r.id,r.owner_id,r.version,Date.now()).run();
  if(!lock.meta.changes)throw new ApiError(409,'An investigation step is already running.');
@@ -161,7 +163,7 @@ async function advance(req:Request,env:DeskEnv,r:StoredRow){
    const archive:RawRow=existing??{id:crypto.randomUUID(),owner_id:r.owner_id,investigation_id:r.id,turn_id:turnId,provider_turn:state.turns+1,archive_key:`runs/${r.owner_id}/${r.id}/${turnId}/${state.turns+1}-${token}.json`,status:'pending',byte_count:0,created_at:now(),revision:0};
    state=await stepInvestigation(state,{pages:pages.filter(p=>initial.sourceIds.includes(p.docId)),provider:{kind:'tinker',apiKey:env.TINKER_API_KEY!,...(replay?{fetch:async()=>{if(!replay!.response)throw new Error('Previously recorded provider failure.');return new Response(typeof replay!.response==='string'?replay!.response:JSON.stringify(replay!.response),{status:replay!.httpStatus??200});}}:{})},
     ...(replay?{}:{onRawExchange:async raw=>recordRaw(env,raw,archive)}),resolveImage:async p=>{
-     const meta=pageFor(p.docId,String(p.page));const response=await asset(env,req,meta.imagePath);const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length>2*1024*1024)throw new Error('Source image exceeds the provider image limit.');let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'data:image/webp;base64,'+btoa(binary);
+     const meta=pageFor(p.docId,String(p.page));const response=await asset(env,req,meta.imagePath);const bytes=new Uint8Array(await response.arrayBuffer());await verifySourceImage(initial,p.docId,p.page,bytes);if(bytes.length>2*1024*1024)throw new Error('Source image exceeds the provider image limit.');let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'data:image/webp;base64,'+btoa(binary);
    }});
    // A callback error keeps the final exchange in state; retry durable storage before discarding it.
    if(!replay)for(const raw of state.rawResponses)await recordRaw(env,raw,archive);
@@ -207,6 +209,11 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
    const items=found.results.map(r=>({investigationId:r.investigation_id,investigationTitle:r.title,investigation:{id:r.investigation_id,title:r.title,status:r.status,revision:r.version,sourceIds:JSON.parse(r.source_ids),createdAt:r.created_at,updatedAt:r.updated_at,summaryOnly:true},updatedAt:r.updated_at,turnId:r.turn_id,question:r.question,claim:JSON.parse(r.claim),review:r.review?JSON.parse(r.review):undefined}));
    return json({items,total:count?.total??0,offset,limit,filter});
  }
+ let inspection:Investigation|undefined;
+ if(path[0]==='sources'){
+   const investigationId=new URL(req.url).searchParams.get('investigationId');
+   if(investigationId){inspection=parse(await row(env,investigationId,user));if(!inspection.sourceIds.includes(path[1]))throw new ApiError(404,'Source is not selected in this investigation.');await requireMatchingSources(inspection);}
+ }
  if(path[0]==='sources'&&path[2]==='search'&&path.length===3&&method==='GET'){
    if(!sources.some(source=>source.id===path[1]))throw new ApiError(404,'Source not found.');
    const query=(new URL(req.url).searchParams.get('q')??'').trim();
@@ -221,14 +228,14 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
  }
  if(path[0]==='sources'&&path[2]==='pages'&&method==='GET'){
    const p=pageFor(path[1],path[3]);
-   if(path[4]==='image'){const a=await asset(env,req,p.imagePath);return new Response(a.body,{headers:{'Content-Type':'image/webp','Cache-Control':'private, max-age=3600','X-Content-Type-Options':'nosniff'}});}
-   return json({...p,imagePath:undefined,imageUrl:`/api/sources/${p.docId}/pages/${p.page}/image`});
+   if(path[4]==='image'){const a=await asset(env,req,p.imagePath);const bytes=new Uint8Array(await a.arrayBuffer());if(inspection)await verifySourceImage(inspection,p.docId,p.page,bytes);return new Response(bytes,{headers:{'Content-Type':'image/webp','Cache-Control':inspection?'private, no-store':'private, max-age=3600','X-Content-Type-Options':'nosniff'}});}
+   return json({...p,imagePath:undefined,sourceProvenance:inspection?sourceStatus(inspection):{status:'current_catalog',message:'Current prepared source; not proof of a historical investigation source.'},imageUrl:`/api/sources/${p.docId}/pages/${p.page}/image${inspection?'?investigationId='+encodeURIComponent(inspection.id):''}`});
  }
  if(path[0]!=='investigations')throw new ApiError(404,'Not found.');
  if(path.length===1&&method==='POST'){
    requireEnabled(env);const b=await body(req),q=question(b.question),ids=selected(b.sourceIds);
    const count=await env.DB.prepare('SELECT COUNT(*) AS n FROM investigations WHERE owner_id=?').bind(user).first<{n:number}>();if((count?.n||0)>=100)throw new ApiError(429,'This workspace has reached its 100-investigation limit. Export your investigations before requesting more capacity.');
-   const time=now(),d:Investigation={id:crypto.randomUUID(),title:q.slice(0,90),question:q,sourceIds:ids,status:'queued',createdAt:time,updatedAt:time,turns:[newTurn(q)],reviews:[]};
+   const time=now(),d:Investigation={id:crypto.randomUUID(),title:q.slice(0,90),question:q,sourceIds:ids,sourceSnapshot:await captureSources(ids,time),status:'queued',createdAt:time,updatedAt:time,turns:[newTurn(q)],reviews:[]};
    try{await env.DB.prepare('INSERT INTO investigations (id,owner_id,status,payload,engine_state,created_at,updated_at) VALUES (?,?,?,?,?,?,?)').bind(d.id,user,d.status,JSON.stringify(d),JSON.stringify(createInvestigationState({question:q,sourceIds:ids})),time,time).run();}catch(e){if(String(e).includes('UNIQUE'))throw new ApiError(409,'Finish or cancel your active investigation before starting another.');throw e;}
    return json(publicRecord(await row(env,d.id,user)),201);
  }
@@ -246,7 +253,7 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
  }
  if(path[2]==='turns'&&method==='POST'){
    requireEnabled(env);if(active(r.status)||r.lease_until>Date.now())throw new ApiError(409,'Wait for the current step to finish or expire before continuing.');if(d.turns.length>=10)throw new ApiError(429,'An investigation supports up to ten questions. Start another investigation.');
-   const q=question((await body(req)).question);const history=followUpHistory(d);d.turns.push(newTurn(q));d.status='queued';d.error=undefined;
+   await requireMatchingSources(d);const q=question((await body(req)).question);const history=followUpHistory(d);d.turns.push(newTurn(q));d.status='queued';d.error=undefined;
    try{await save(env,r,d,createInvestigationState({question:q,sourceIds:d.sourceIds,history}));}catch(e){if(String(e).includes('UNIQUE'))throw new ApiError(409,'Another investigation is already running.');throw e;}
    return json(publicRecord(await row(env,r.id,user)));
  }
@@ -272,8 +279,8 @@ export async function handle(req:Request,env:DeskEnv):Promise<Response>{try{
  if(path[2]==='export'&&method==='GET'){
    const format=new URL(req.url).searchParams.get('format');const record=publicRecord(r);
    if(format==='raw'){await archivePending(env,r.id,user);const archives=(await rawRows(env,r.id,user)).map(x=>({turnId:x.turn_id,turn:x.provider_turn,key:x.archive_key,status:x.status}));return exportRawTrace({investigation:d,ownerId:user,bucket:env.BUCKET,archives});}
-   if(format==='markdown'){const text=renderInvestigationMarkdown(d,sources,now());return new Response(text,{headers:{'Content-Type':'text/markdown; charset=utf-8','Content-Disposition':`attachment; filename="investigation-${d.id}.md"`,'Cache-Control':'private, no-store'}});}
-   return new Response(JSON.stringify({schemaVersion:1,exportedAt:now(),sources:sources.filter(s=>d.sourceIds.includes(s.id)),investigation:record},null,2),{headers:{'Content-Type':'application/json','Content-Disposition':`attachment; filename="investigation-${d.id}.json"`,'Cache-Control':'private, no-store'}});
+   if(format==='markdown'){const text=renderInvestigationMarkdown(d,capturedSources(d),now());return new Response(text,{headers:{'Content-Type':'text/markdown; charset=utf-8','Content-Disposition':`attachment; filename="investigation-${d.id}.md"`,'Cache-Control':'private, no-store'}});}
+   return new Response(JSON.stringify({schemaVersion:2,exportedAt:now(),sourceProvenance:sourceStatus(d),sources:capturedSources(d),investigation:record},null,2),{headers:{'Content-Type':'application/json','Content-Disposition':`attachment; filename="investigation-${d.id}.json"`,'Cache-Control':'private, no-store'}});
  }
  throw new ApiError(404,'Not found.');
- }catch(e){if(e instanceof ApiError)return json({error:e.message},e.status);console.error(JSON.stringify({event:'api_failure',path:new URL(req.url).pathname,error:'Unexpected execution failure'}));return json({error:'The request could not be completed. Your saved investigations are preserved. Please retry.'},500);}}
+ }catch(e){if(e instanceof SourceVersionError)return json({error:e.message},422);if(e instanceof ApiError)return json({error:e.message},e.status);console.error(JSON.stringify({event:'api_failure',path:new URL(req.url).pathname,error:'Unexpected execution failure'}));return json({error:'The request could not be completed. Your saved investigations are preserved. Please retry.'},500);}}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.3.4",
+  "version": "0.3.5",
   "files": [
     {
       "path": ".gitignore",
@@ -15,7 +15,7 @@
     {
       "path": "CITATION.cff",
       "bytes": 618,
-      "sha256": "f1b3c5d2be6c00b9dbc0cf772b28225798aa40afa69c2d069f772944d637fd73"
+      "sha256": "4d397a16f2ea5d221887c76c6ce67622a33b6183214881073dfb14fda352ae29"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -34,8 +34,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9842,
-      "sha256": "2d6e45c01e46e003fca6de06f698984cd594fb0c00af5aa3f8361b6307db9f70"
+      "bytes": 10970,
+      "sha256": "bcd05b97396651fd1f821b8fb37ae4fa654d4b5439596702befb05155d348ee7"
     },
     {
       "path": "SECURITY.md",
@@ -69,8 +69,8 @@
     },
     {
       "path": "components/evidence-desk.tsx",
-      "bytes": 47577,
-      "sha256": "7f140509229aa7f93b63608e3a5f110e9f47ef3d9784bea3ca443eb60136287a"
+      "bytes": 49687,
+      "sha256": "edf5139aa1e67a2deaa711a5bc60108335114541266a201251341a0185349f16"
     },
     {
       "path": "components/investigation-state.ts",
@@ -79,13 +79,13 @@
     },
     {
       "path": "components/review-queue.tsx",
-      "bytes": 5314,
-      "sha256": "fc7d4a0187b540e96afc5bb6cfd4cb3b5e4886b792804a011adedf811f8e13c9"
+      "bytes": 5235,
+      "sha256": "53c3801ea4f835d383af01424e257185dce18b8a68ff70e492bd42b0f569070e"
     },
     {
       "path": "components/ui-types.ts",
-      "bytes": 6004,
-      "sha256": "7e574a28bd84880e2734c8333116005e175bd425fd81051eab701ee5b843569a"
+      "bytes": 6348,
+      "sha256": "b73005b592cb18230f447e796edc1c981dea67b40b788517906f2a2ca8f43a3f"
     },
     {
       "path": "data/source-lock.json",
@@ -284,13 +284,13 @@
     },
     {
       "path": "lib/raw-export.ts",
-      "bytes": 6100,
-      "sha256": "f9509ddbef27b4b89e375e95a33406ca0e469a3d2b420905c9ee5a4705b99086"
+      "bytes": 6253,
+      "sha256": "a0f90176949643841da8b508ef922725072029b64e55bd6b21c7efbbe8ff6db4"
     },
     {
       "path": "lib/report-export.ts",
-      "bytes": 6682,
-      "sha256": "fdb0de5c2f0ec603bb93d14c4cd701488cfdeec666e5df4a88ddb412d6941aaa"
+      "bytes": 6948,
+      "sha256": "3ddc4cefc7d7c6c1f5fdfc40670f2af85eae34dbf4d58afdb4e53a8d465f8803"
     },
     {
       "path": "lib/review-queue.ts",
@@ -304,13 +304,18 @@
     },
     {
       "path": "lib/server-types.ts",
-      "bytes": 1153,
-      "sha256": "f213257db2d657e53c6177e2e78668ba941bfaa0c6472b841fc58f3e93217a2a"
+      "bytes": 1214,
+      "sha256": "d47de941f25cfa861ef9f6e966225d00f4187b2ceace4b6b2f3f969f99071914"
     },
     {
       "path": "lib/server.ts",
-      "bytes": 29920,
-      "sha256": "d0cbcad0d3148ecd6229293544a09b3120ca3de4d4c2751ec2b7e7cb90259d9a"
+      "bytes": 31129,
+      "sha256": "c27932cf9b1e80772357c988926048a20b8f0f6a4db077258241015647aafbaa"
+    },
+    {
+      "path": "lib/source-provenance.ts",
+      "bytes": 4832,
+      "sha256": "7b91abc505eec46aef56f3cb5d19897f0365e089023399189a9daf1350386c42"
     },
     {
       "path": "lib/utils.ts",
@@ -320,12 +325,12 @@
     {
       "path": "package-lock.json",
       "bytes": 345593,
-      "sha256": "bd4e8a5d166dee9be4e1645ab8d95cca0c3f1ac923a82a6d2107ccbf3b648f94"
+      "sha256": "59abfbf0250b31a5b27070a39528e69914e1785b0372972f38105f6621fc5c38"
     },
     {
       "path": "package.json",
       "bytes": 2059,
-      "sha256": "df0784717ca2e479b8fc5108188a25d7d4414f061b189d3555f9f88d30cf968e"
+      "sha256": "cd6ce196c26f4f69bdb5b3f9e6cb3405e24b6a45836d718e0ce6f70615fcaa31"
     },
     {
       "path": "postcss.config.mjs",
@@ -444,8 +449,8 @@
     },
     {
       "path": "tests/evidence-desk-dom.test.ts",
-      "bytes": 33447,
-      "sha256": "fe9e1dd78e102a595dedf2fdb5a547fae63827950129646c273b172eb129d354"
+      "bytes": 33732,
+      "sha256": "b5a2236eb965e4da41315000c07d9f103fbd37cba6d422d0607d15ff4826b62c"
     },
     {
       "path": "tests/investigation-starters.test.ts",
@@ -471,6 +476,16 @@
       "path": "tests/server.test.ts",
       "bytes": 40517,
       "sha256": "f24abea0057853f9b957250f1746b29afa23a34458114baf9dffad16a6db383d"
+    },
+    {
+      "path": "tests/source-provenance-dom.test.ts",
+      "bytes": 14938,
+      "sha256": "5b37d5ee9de0056cca4e4ea0f09ddad9a8b4222c5ffff5976ea087d0ab45e576"
+    },
+    {
+      "path": "tests/source-provenance.test.ts",
+      "bytes": 13819,
+      "sha256": "6a6bf574f2325492ccedba67a4051db1a1c050f1cbce19f78680c043bf08218b"
     },
     {
       "path": "tests/test_source_pilot_provenance.py",

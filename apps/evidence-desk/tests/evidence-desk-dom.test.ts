@@ -31,8 +31,8 @@ window.matchMedia = (query: string) => ({
   removeEventListener: (_: string, listener: () => void) => mediaListeners.delete(listener),
 }) as unknown as MediaQueryList;
 
-const source = {id:'hul_fy25_results', title:'Test filing', issuer:'Test issuer', pageCount:20};
-const saved = {id:'saved', status:'completed', title:'Completed example', sourceIds:[source.id]};
+const source = {id:'hul_fy25_results', title:'Test filing', issuer:'Test issuer', pageCount:20,url:'https://issuer.example/filing.pdf',sha256:'a'.repeat(64)};
+const saved = {id:'saved', status:'completed', title:'Completed example', sourceIds:[source.id],sourceSnapshot:{version:1,capturedAt:'2026-12-11T00:00:00Z',sources:[source]},sourceProvenance:{status:'captured',message:'Source identity captured at creation.'}};
 let root: ReturnType<typeof createRoot>;
 const unexpectedRequests: string[] = [];
 async function mount(viewportWidth: number, fixture?: (path: string, options?: RequestInit) => Response | Promise<Response> | undefined) {
@@ -47,7 +47,7 @@ async function mount(viewportWidth: number, fixture?: (path: string, options?: R
         query:'cash', totalMatches:1, matches:[{page:19,matchCount:1,snippet:'sample cash flow'}],
       });
       if (path === '/api/investigations/saved') return Response.json({...saved, turns:[{id:'first', question:'Completed example', status:'completed', summary:'Saved answer'}]});
-      if (/^\/api\/sources\/hul_fy25_results\/pages\/\d+$/.test(path)) return Response.json({text:'Filing text'});
+      if (/^\/api\/sources\/hul_fy25_results\/pages\/\d+(?:\?investigationId=[A-Za-z0-9_-]+)?$/.test(path)) return Response.json({text:'Filing text'});
     }
     unexpectedRequests.push(path);
     throw Error('Unexpected test request');
@@ -262,7 +262,7 @@ test('reviewer edits a legacy note alongside its cited page and calculation and 
   const target = element('#review-claim-2');
   assert.ok(document.activeElement === target, 'Focus should move to the selected claim (active ' + document.activeElement?.tagName + ' ' + document.activeElement?.id + ')');
   assert.equal(element('#source-inspector').tagName, 'ASIDE');
-  assert.match(element<HTMLImageElement>('#source-inspector img').src, /pages\/8\/image$/);
+  assert.match(element<HTMLImageElement>('#source-inspector img').src, /pages\/8\/image\?investigationId=saved$/);
   const calc = target.querySelector<HTMLDetailsElement>('.review-calculations')!;
   await click(calc.querySelector('summary')!);
   assert(calc.open);

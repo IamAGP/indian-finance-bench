@@ -93,3 +93,11 @@ Review drafts now survive Review queue navigation and switching saved investigat
 Recovery verifies the SHA-256 of content-addressed provider archives before using either pending database chunks or object-storage bytes. Corrupt records stay available for diagnosis, are not replayed or re-archived, and do not trigger a replacement provider request. Legacy records without a stored digest retain their explicit unverified status.
 
 These changes were reproduced and tested with local handler/React fixtures. They do not establish hosted sign-in or visual-browser acceptance, which remains unverified.
+
+## Captured source provenance in 0.3.5
+
+New investigations capture the selected filing metadata, PDF digest, prepared page-text digests and image digests. Saved source labels and exports use that captured identity. Opening a review-queue citation first loads its originating investigation and verifies that the finding still cites that page.
+
+Resuming an investigation or inspecting scoped evidence checks the prepared corpus against the captured identity. Changed or unavailable evidence stops execution or inspection with an explicit message. Original image bytes are checked before provider delivery and before serving a scoped page. The snapshot identifies evidence; it does not retain every historical source version or guarantee that an external issuer URL stays unchanged.
+
+Older investigations without a captured identity remain readable, reviewable, exportable and cancellable, with an explicit unverified status. They cannot resume with today's sources; start a new investigation instead. No historical identity is invented or backfilled. This change makes no new model calls and adds no automated semantic judgment.

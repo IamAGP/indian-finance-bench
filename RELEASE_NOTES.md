@@ -1,3 +1,11 @@
+# Release 0.3.5 — source provenance and Unicode records
+
+Evidence Desk captures source metadata and text/image digests when a new investigation is created. Scoped inspection and continued execution reject changed evidence. Review-queue citations load the originating run, and saved source labels/exports use captured metadata. Legacy records remain accessible and explicitly unverified; start a new run instead of continuing them against current sources. No historical versions are invented.
+
+The Python harness now splits JSONL records on newline instead of treating valid Unicode string characters as record delimiters. Strict duplicate-key, finite-number and size validation remains unchanged.
+
+Validation: 115 application tests, type checking and production build passed locally. Harness: 54 passed with one existing optional visual dependency skip. These tests do not establish model quality, financial correctness or semantic judge calibration. The baseline catalog and its scores are unchanged.
+
 # Public software release 0.3.4 · 11 December 2026
 
 Review drafts now survive Review queue navigation and switching between saved investigations within the same page. They remain isolated by investigation and finding, retain their concurrency revision, and are removed only by a confirmed save or explicit discard. Full page reload still clears unsaved drafts. A delayed submission response no longer erases composer text entered after the request began.

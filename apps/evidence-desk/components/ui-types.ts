@@ -7,7 +7,7 @@ export type Calculation = { id: string; expression: string; result: unknown; lab
 export type Activity = { id: string; type: string; tool?: string; message?: string; arguments?: unknown; result?: unknown; at?: string; turn?: number };
 export type Turn = { id: string; question: string; status: string; summary?: string; claims: Claim[]; calculations: Calculation[]; events: Activity[]; error?: string; startedAt?: string; completedAt?: string; rawResponses?: unknown[]; rawResponseCount?: number };
 export type Review = ReviewAnnotation & { claimId: string; updatedAt?: string };
-export type Investigation = { id: string; title: string; question: string; sourceIds: string[]; status: string; createdAt: string; updatedAt: string; turns: Turn[]; reviews: Review[]; error?: string; provider?: string; model?: string; summaryOnly?: boolean; revision?: number; turnCount?: number; reviewCount?: number };
+export type Investigation = { id: string; title: string; question: string; sourceIds: string[]; sourceSnapshot?: {version:1;capturedAt:string;sources:Source[]}; sourceProvenance?: {status:'captured'|'legacy_unverified';message:string}; status: string; createdAt: string; updatedAt: string; turns: Turn[]; reviews: Review[]; error?: string; provider?: string; model?: string; summaryOnly?: boolean; revision?: number; turnCount?: number; reviewCount?: number };
 export type Capabilities = { canInvestigate: boolean; provider?: string; model?: string; reason?: string; inputMode?: string; maxSources?: number };
 
 const object = (v: unknown): Record<string, any> => v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, any> : {};
@@ -26,7 +26,7 @@ export function normalizeInvestigation(raw: unknown): Investigation {
   const outer = object(raw), d = object(outer.investigation || raw);
   const turns = list(d.turns).length ? list(d.turns) : d.claims || d.events || d.summary ? [{ ...d, id: `${d.id}-turn-1` }] : [];
   return { id: d.id, title: d.title || d.question || 'Untitled investigation', question: d.question || turns[0]?.question || '',
-    sourceIds: list(d.sourceIds || d.source_ids), status: d.status || 'completed', createdAt: d.createdAt || d.created_at || '',
+    sourceIds: list(d.sourceIds || d.source_ids), sourceSnapshot:d.sourceSnapshot?.version===1?{version:1,capturedAt:d.sourceSnapshot.capturedAt,sources:list(d.sourceSnapshot.sources).map(normalizeSource)}:undefined, sourceProvenance:d.sourceProvenance, status: d.status || 'completed', createdAt: d.createdAt || d.created_at || '',
     updatedAt: d.updatedAt || d.updated_at || d.createdAt || '', provider: d.provider, model: d.model, error: typeof d.error === 'string' ? d.error : d.error?.message,
     summaryOnly: d.summaryOnly === true, revision: Number.isSafeInteger(d.revision) ? d.revision : undefined, turnCount:d.turnCount, reviewCount:d.reviewCount,
     reviews: Array.isArray(d.reviews) ? d.reviews : Object.entries(object(d.reviews)).map(([claimId, r]) => ({ ...object(r), claimId })) as Review[],

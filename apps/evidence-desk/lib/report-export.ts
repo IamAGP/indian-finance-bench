@@ -1,5 +1,6 @@
 import type { Citation, Investigation, Review } from './server-types';
 import { REVIEW_ISSUES } from './review-queue';
+import { sourceStatus } from './source-provenance';
 
 export interface ReportSource {
   id: string;
@@ -51,6 +52,8 @@ export function renderInvestigationMarkdown(investigation: Investigation, source
     'Model-generated analysis. Agent assessments are not independent verification. Reviewer annotations are recorded separately under their corresponding claims; the workspace does not verify reviewer credentials. Page numbers refer to physical PDF pages.',
     `Investigation ID: ${code(investigation.id)}\n\nStatus: **${prose(investigation.status)}**\n\nCreated: ${code(investigation.createdAt)}\n\nUpdated: ${code(investigation.updatedAt)}\n\nExported: ${code(exportedAt)}`,
   ];
+  const provenance=sourceStatus(investigation);
+  sections.push(`**Source identity: ${provenance.status==='captured'?'Captured at creation':'Legacy — not verified at creation'}.** ${prose(provenance.message)}`);
   if (investigation.error) sections.push(`Investigation error: ${prose(investigation.error)}`);
   investigation.turns.forEach((turn, turnIndex) => {
     const calculations = new Map(turn.calculations.map((calculation, index) => [calculation.id, `calculation-${turnIndex + 1}-${index + 1}`]));

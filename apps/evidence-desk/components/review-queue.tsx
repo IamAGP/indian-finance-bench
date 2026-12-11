@@ -2,15 +2,14 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, LoaderCircle, RotateCcw, ShieldCheck } from 'lucide-react';
 import { REVIEW_FILTERS, type ReviewFilter, type ReviewQueueItem } from '../lib/review-queue';
-import { human, type Citation, type Source } from './ui-types';
+import { human, type Citation } from './ui-types';
 import { ReviewDetails } from './claim-review';
 
 type QueuePage = {items: ReviewQueueItem[]; total: number; limit: number};
 
-export default function ReviewQueue({sources, onReview, onInspect}: {
-  sources: Source[];
+export default function ReviewQueue({onReview, onInspect}: {
   onReview: (item: ReviewQueueItem) => void;
-  onInspect: (citation: Citation) => void;
+  onInspect: (item: ReviewQueueItem, citation: Citation) => void;
 }) {
   const [filter, setFilter] = useState<ReviewFilter>('unreviewed');
   const [offset, setOffset] = useState(0);
@@ -62,8 +61,8 @@ export default function ReviewQueue({sources, onReview, onInspect}: {
           {item.claim.status && <span className="claim-assessment">Agent: {human(item.claim.status)}</span>}</div>
         <p>{item.claim.text}</p>
         <div className="citations">{item.claim.citations.map((citation, i) =>
-          <button className="citation" key={`${citation.docId}-${citation.page}-${i}`} onClick={() => onInspect(citation)}>
-            <BookOpen size={12}/>{sources.find(source => source.id === citation.docId)?.issuer || citation.docId} · p. {citation.page}
+          <button className="citation" key={`${citation.docId}-${citation.page}-${i}`} onClick={() => onInspect(item,citation)}>
+            <BookOpen size={12}/>{citation.docId} · p. {citation.page}
           </button>
         )}{!item.claim.citations.length && <span className="muted small-text">No source citation provided</span>}</div>
         <div className="review-mark"><ShieldCheck size={13}/>{item.review ? `Reviewer verdict · ${human(item.review.verdict)}` : 'Unreviewed'}</div>

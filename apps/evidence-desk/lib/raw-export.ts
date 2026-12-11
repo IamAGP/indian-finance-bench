@@ -1,4 +1,5 @@
 import type { Investigation } from './server-types';
+import { sourceStatus, capturedSources } from './source-provenance';
 import { archiveDigest, ArchiveIntegrityError, decodeArchiveBytes, MAX_ARCHIVE_BYTES } from './archive-integrity';
 
 export interface RawTraceArchive { turnId: string; turn: number; key: string; status?: string }
@@ -44,7 +45,7 @@ export function exportRawTrace({investigation,ownerId,bucket,archives}: RawTrace
   if (!ownerId || !investigation.id || archives.length > 1000) throw new Error('Invalid raw trace export request.');
   const ordered = expectedExchanges(investigation,ownerId,archives);
   async function* records() {
-    yield {type:'export_metadata',schemaVersion:1,exportedAt:new Date().toISOString(),investigationId:investigation.id,title:investigation.title,sourceIds:investigation.sourceIds,expectedArchives:ordered.length,notice:'Private provider request/response archive, including provider-exposed reasoning and image bytes when present. Authorization headers and API keys are excluded. A final export_complete record reports whether every archive was available.'};
+    yield {type:'export_metadata',schemaVersion:2,exportedAt:new Date().toISOString(),investigationId:investigation.id,title:investigation.title,sourceIds:investigation.sourceIds,sourceProvenance:sourceStatus(investigation),sources:capturedSources(investigation),expectedArchives:ordered.length,notice:'Private provider request/response archive, including provider-exposed reasoning and image bytes when present. Authorization headers and API keys are excluded. A final export_complete record reports whether every archive was available.'};
     let exported=0,failed=0,incomplete=0;
     for (const {turnId, turn, archive} of ordered) {
       if (!archive) {
