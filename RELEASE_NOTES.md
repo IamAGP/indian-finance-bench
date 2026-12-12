@@ -1,3 +1,15 @@
+# Collection 2.2.0 — unified professional investigations · 12 December 2026
+
+The public catalog now contains **2,326 tasks**, combining the original 2,295 with the 31 accepted professional development investigations. Counts are **1,806 text / 520 raw-page visual**, with **6,576 answer-schema fields**. Every original catalog field is preserved; professional task questions, schemas and source identities are copied faithfully from their frozen component.
+
+Execution metadata distinguishes the generic core text/visual profiles from the finance workbench's structured answer, calculation workpaper and decision memo. Models choose their own tool names, arguments and order. This consolidation introduces no hardcoded solution plan, model inference or scoring result. Human expert review and semantic-judge calibration remain pending.
+
+Public reference records cover **191 tasks and 645 fields** across the unchanged 60-, 100- and 31-task components. The other **2,135 catalog tasks have no public answer key in this repository**. The consolidated collection is not a complete source-backed runtime dump. Source files must still be lawfully obtained and reconstructed; evaluator materials must remain outside model inputs.
+
+The reproducible builder binds input hashes, validates source/schema membership, checks the exact public-reference partition and retains the previous catalog bytes. Per-task review metadata preserves the difference between historical mixed AI review and the reviewed component subsets. The professional component README/checksum records integration; all task, answer, rubric, source-lock and runtime bytes retain their earlier identity. Component versions remain Evidence Desk 0.3.6, core 2.0.0rc1+jsonl20261211, and workbench/provider 0.1.0.dev0.
+
+Verification commands and execution-profile contracts are in [the catalog guide](datasets/catalog/README.md). Offline checks validate identity, membership and serialization; they do not establish financial truth or contamination-resistant holdouts.
+
 # Release 0.3.5 — source provenance and Unicode records
 
 Evidence Desk captures source metadata and text/image digests when a new investigation is created. Scoped inspection and continued execution reject changed evidence. Review-queue citations load the originating run, and saved source labels/exports use captured metadata. Legacy records remain accessible and explicitly unverified; start a new run instead of continuing them against current sources. No historical versions are invented.

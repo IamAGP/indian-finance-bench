@@ -1,9 +1,47 @@
 {
-  "release": "2.1.0rc4",
-  "tasks": 2295,
-  "sha256": "8399dfb57a28f111f8c41d389e780679d2c54db43776d2aa53f1c19e1f611ecb",
-  "scope": "Public question catalog with output schemas and official source links; no answer keys or source bodies. Mixed historical review status; see hosted release provenance.",
+  "catalog_only_task_count": 2135,
+  "consolidation_manifest": "CONSOLIDATION.json",
+  "counts": {
+    "answer_field_kinds": {
+      "number": 5437,
+      "set": 64,
+      "string": 1075
+    },
+    "answer_fields": 6576,
+    "batches": {
+      "depth1": 200,
+      "depth2": 200,
+      "depth3": 300,
+      "depth4": 100,
+      "depth5": 100,
+      "depth6": 60,
+      "depth7": 100,
+      "professional31": 31,
+      "v2_corrected": 1235
+    },
+    "distinct_source_ids": 286,
+    "execution_profiles": {
+      "core_raw_page_visual": 520,
+      "core_text": 1775,
+      "finance_workbench_text_v0_1": 31
+    },
+    "issuer_comparison_labels": 321,
+    "tasks": 2326,
+    "tracks": {
+      "frozen_corpus": 1806,
+      "raw_page_visual": 520
+    }
+  },
+  "execution_profiles": "EXECUTION_PROFILES.json",
+  "human_expert_review": "pending",
+  "model_evaluation_included": false,
   "origin": "https://india-finance-task-review.helpless-silly98.chatgpt.site/",
-  "snapshot_date": "2026-12-10",
-  "model_evaluation_included": false
+  "public_reference_answer_fields": 645,
+  "public_reference_task_count": 191,
+  "release": "2.2.0",
+  "scope": "Unified public development question catalog. Complete public reference records cover 191 of 2326 tasks; source bodies are excluded. Task depth and review status vary.",
+  "semantic_judge_calibrated": false,
+  "sha256": "f5ee491cb37af4ca2f0988c6a9c2ff2122e965edbfdf50da64bb892ca328a8bd",
+  "snapshot_date": "2026-12-12",
+  "tasks": 2326
 }

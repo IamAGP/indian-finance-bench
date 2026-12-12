@@ -1,6 +1,8 @@
 # Professional finance investigations — 31 development tasks
 
-This separate development track contains **31 investigations, 142 structured checks (141 numerical and one categorical), 17 issuer labels and 31 source documents**. It does not change the existing 2,295-task benchmark catalog or establish a new model score.
+This development component contains **31 investigations, 142 structured checks (141 numerical and one categorical), 17 issuer labels and 31 source documents**. Collection **2.2.0 incorporates all 31 into the unified 2,326-task catalog**, while retaining this component's original task/reference/source-lock bytes and 0.1.0 development execution profile. Consolidation establishes no new model score.
+
+The original `PUBLIC_RELEASE.json` assembly record and `agent-input/track.json` retain their historical pre-consolidation baseline fields. Current collection membership and public reference coverage are defined by [the consolidated manifest](../catalog/CONSOLIDATION.json). This README integration notice and its entry in `SHA256SUMS` are the only changes inside this component; previously published archives remain unchanged.
 
 The tasks cover treasury and credit, valuation and transactions, reporting and governance, insurance/bank risk and operational recovery workflows. They require cited answers, a calculation workpaper and a separate memo. AI-authored references were independently blind-solved and reconciled by other AI reviewers; human finance-expert certification and a calibrated semantic judge are absent. All task/reference material is public development data, not a hidden holdout.
 

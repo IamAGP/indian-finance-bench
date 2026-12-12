@@ -1,0 +1,9 @@
+{
+  "release": "2.1.0rc4",
+  "tasks": 2295,
+  "sha256": "8399dfb57a28f111f8c41d389e780679d2c54db43776d2aa53f1c19e1f611ecb",
+  "scope": "Public question catalog with output schemas and official source links; no answer keys or source bodies. Mixed historical review status; see hosted release provenance.",
+  "origin": "https://india-finance-task-review.helpless-silly98.chatgpt.site/",
+  "snapshot_date": "2026-12-10",
+  "model_evaluation_included": false
+}

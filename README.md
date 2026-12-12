@@ -4,14 +4,14 @@ Financial research should be inspectable. This project connects questions about 
 
 Created and maintained by **Adithya Giridharan**. Built with AI assistance; reviewed task annotations are independently AI checked, not certified by financial experts.
 
-- **[Browse the task library](https://india-finance-task-review.helpless-silly98.chatgpt.site/):** 2,295 catalog tasks as of release 2.1.0rc4, including 1,775 text and 520 raw-page visual tasks. Catalog size is not the number of tasks evaluated by models.
+- **[Browse the task library](https://india-finance-task-review.helpless-silly98.chatgpt.site/):** the unified **2.2.0 collection contains 2,326 tasks**, including 1,806 text and 520 raw-page visual tasks, with 6,576 answer-schema fields. It incorporates the 31 professional investigations while preserving the previous 2,295 tasks. Catalog size is not the number of tasks evaluated by models.
 - **[Run Evidence Desk locally](apps/evidence-desk/README.md):** an investigation workspace with original-page evidence, cited findings, calculations, follow-ups, saved investigations and expert review. The maintainer's hosted workspace remains private.
-- **Inspect 160 reviewed tasks and 503 answer checks:** [60 financial-evidence tasks](datasets/depth6-60/) and [100 operating-economics and transaction tasks](datasets/depth7-100/). Each subset includes reference answers, source identities and review provenance. The [complete 2,295-question catalog](datasets/catalog/) is also included; reviewed answer keys here cover the 160-task subset.
+- **Inspect public reference records for 191 tasks and 645 answer checks:** [60 financial-evidence tasks](datasets/depth6-60/), [100 operating-economics and transaction tasks](datasets/depth7-100/) and [31 professional investigations](datasets/professional-31/). These packages include reference answers, source identities and AI-review provenance. The [complete 2,326-question catalog](datasets/catalog/) includes another 2,135 tasks whose answer keys are not published here. Original source files must be obtained separately.
 - **[Examine judge-calibration controls](datasets/judge-calibration-controls/):** 40 synthetic candidate responses across 10 real task/field anchors and five issuers. They separate answer meaning, evidence, citations and output-contract compliance. Source-based AI review and its disagreements are documented; these are development controls, not actual model runs or measured judge performance.
-- **[Use 31 professional development investigations](datasets/professional-31/):** a separate text track with 141 numerical anchors and one categorical check, source reconstruction, a [provider-independent workbench](tools/finance-workbench/) and evaluator references kept outside agent input. The 2,295-task baseline remains unchanged; no new model score or calibrated semantic judge is claimed.
+- **[Use the professional workflow batch](datasets/professional-31/):** 31 tasks within the unified catalog, with 141 numerical anchors and one categorical check, an auditable calculation workpaper and decision memo. Its [provider-independent workbench](tools/finance-workbench/) is a distinct execution profile; evaluator references remain outside agent input. The model chooses tool names, arguments and order. Consolidation adds no task-specific planner, model score or calibrated semantic judge.
 - **[Integrate a model with the workbench](tools/finance-workbench-provider/):** an optional driver accepts model-selected tools and arguments through a supervisor-supplied transport, with durable request and tool receipts. It ships a scripted offline example; no live transport, provider credentials or model evaluation is included.
 
-## Evidence Desk 0.3.5
+## Evidence Desk 0.3.6
 
 Reviewers can check a finding against its cited page and calculation, save issue types and a proposed correction, and compare conflicting edits. Unsaved reviews survive workspace navigation within the page, later composer edits survive slow submissions, and recovery verifies archived provider bytes before replaying them. The reviewer guide includes a worked accounting correction and explains how to verify a downloaded API archive. [Reviewer guide](apps/evidence-desk/docs/REVIEWER_GUIDE.md) · [20-minute finance review](apps/evidence-desk/docs/EXPERT_PILOT.md)
 
@@ -27,6 +27,7 @@ Python 3.11 or newer is sufficient for record verification and text-harness test
 python3 scripts/verify_records.py
 python3 scripts/verify_records.py --records datasets/depth7-100
 python3 scripts/verify_catalog.py
+python3 scripts/build_consolidated_catalog.py --check
 python3 -m unittest discover -s tests -v
 python3 datasets/judge-calibration-controls/validate_pack.py
 cd benchmark
@@ -35,13 +36,17 @@ python3 -m unittest discover -s tests -v
 
 The first two commands verify package hashes, task/key membership, evidence-page bounds and all 349 authored numeric derivations across the two reviewed subsets. This is an integrity and arithmetic check, not a model score or independent evidence-entailment assessment. The harness suite uses explicitly synthetic fixtures to test tool boundaries, citations, units, duplicate submissions and tampering.
 
+The catalog checks reproduce the unified collection from pinned inputs, preserve the original 2,295 row semantics, and verify the 191-task public-reference partition. [Consolidation manifest](datasets/catalog/CONSOLIDATION.json) · [Execution profiles and deliverables](datasets/catalog/EXECUTION_PROFILES.json). Collection 2.2.0 retains Evidence Desk 0.3.6, core 2.0.0rc1+jsonl20261211 and workbench/provider packages 0.1.0.dev0; this is not a new model run or a component-runtime upgrade.
+
 The calibration validator checks file integrity, case/reference structure, evidence-page provenance and six authored reference calculations. It does not run or calibrate an LLM judge. Expected verdicts and independent review records are kept separate from candidate inputs; do not include them in a judge prompt. The public labels remain fallible AI-reviewed development material, with no human financial-expert certification or hidden test split.
 
 To use the interface, follow the [Evidence Desk setup](apps/evidence-desk/README.md). Downloading its official filings is an explicit local step. Model connections and spending controls are separate from installing or testing the software.
 
 ## What the tasks probe
 
-The released sample covers liquidity restrictions, debt and covenant boundaries, acquisition accounting, reporting-perimeter changes, cash versus noncash financing, lease adjustments, segment measures, working-capital claims and reconciliations between presentations and audited statements. Across the two subsets, 23 tasks use original pages as visual input and 137 are text-track tasks. The latest 100 add operating drivers, utilization, business mix and transaction evidence across 19 companies. Every task in that batch uses one report; many are guided questions with explicit formulas. Four transaction cases are explicitly labeled thinner calibration examples, and the operating lane also contains simpler guided tasks. Multiple cited documents alone do not establish multiple reasoning hops, and an image-input track does not prove that OCR would be insufficient.
+The two earlier reference subsets cover liquidity restrictions, debt and covenant boundaries, acquisition accounting, reporting-perimeter changes, cash versus noncash financing, lease adjustments, segment measures, working-capital claims and reconciliations between presentations and audited statements. Across those 160 tasks, 23 use original pages as visual input and 137 are text-track tasks. The 100-task batch adds operating drivers, utilization, business mix and transaction evidence across 19 companies. Every task in that batch uses one report; many are guided questions with explicit formulas. Four transaction cases are explicitly labeled thinner calibration examples, and the operating lane also contains simpler guided tasks. Multiple cited documents alone do not establish multiple reasoning hops, and an image-input track does not prove that OCR would be insufficient.
+
+The integrated professional batch adds credit and treasury decisions, valuation and transaction scenarios, reporting and governance, insurance/bank risk and fund recovery/liquidity. Its structured anchors are graded separately from its workpaper and memo. All 31 remain development tasks with human finance-expert review pending. The collection deliberately exposes task-specific execution and review metadata; it does not represent all 2,326 tasks as equally deep or uniformly validated.
 
 Each task carries a question, output schema and source IDs. References add expected values, tolerances, calculations and sufficient evidence routes. The 60-task subset includes independent solution records; the 100-task subset includes final acceptance records, adjudication notes and available solve-seal hashes, rather than the full sealed solutions. Original PDFs, extracted filing text and page images are deliberately obtained separately and are not licensed by this repository.
 

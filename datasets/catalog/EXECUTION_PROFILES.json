@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "collection_release": "2.2.0",
+  "scope": "Source-free execution and review metadata; not a planner, answer key or claim of completed model runs.",
+  "model_choice": "The evaluated model chooses tool names, arguments and order. No issuer-specific solver, prescribed call sequence or stronger-model plan is supplied.",
+  "deliverables": {
+    "structured_answer": "The requested answer-schema fields with declared units and physical-page citations.",
+    "calculation_workpaper": "A separately saved, auditable calculation artifact showing inputs, assumptions, formulas and results; equivalent correct methods are allowed.",
+    "decision_memo": "A short separate memo that addresses the requested professional decision, constraints, evidence and uncertainty."
+  },
+  "profiles": {
+    "core_text": {
+      "track": "frozen_corpus",
+      "runtime_path": "benchmark",
+      "required_deliverables": ["structured_answer"],
+      "model_selected_tools": true,
+      "grading_boundary": "Core answer checks and citation locations do not establish semantic entailment. Any additional requirements stated in a task still apply."
+    },
+    "core_raw_page_visual": {
+      "track": "raw_page_visual",
+      "runtime_path": "benchmark",
+      "required_deliverables": ["structured_answer"],
+      "model_selected_tools": true,
+      "grading_boundary": "Original-page input and core answer checks; image delivery alone does not establish visual necessity or semantic correctness."
+    },
+    "finance_workbench_text_v0_1": {
+      "track": "frozen_corpus",
+      "runtime_path": "tools/finance-workbench",
+      "optional_provider_driver_path": "tools/finance-workbench-provider",
+      "runtime_version": "0.1.0.dev0",
+      "required_deliverables": ["structured_answer", "calculation_workpaper", "decision_memo"],
+      "model_selected_tools": true,
+      "grading_boundary": "Deterministic anchor checks and citation locations are separate from artifact and memo review. A calibrated semantic judge is not available.",
+      "tool_scope": "Generic source search/page reading, decimal models and sensitivity, tables, CSV/artifact operations and schema-only finish; no reference access or task-specific planning."
+    }
+  },
+  "human_expert_review": "pending",
+  "semantic_judge_calibrated": false
+}
