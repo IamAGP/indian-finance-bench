@@ -1,4 +1,4 @@
-"""Reproduce the 2.2.0 public question catalog without sources, models or network.
+"""Reproduce the 2.3.0 public question catalog without sources, models or network.
 
 Catalog metadata is not part of the strict core task schema. Evaluated models use
 the existing agent-input exporters, never evaluator files or this whole repository.
@@ -16,14 +16,17 @@ import tomllib
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = '2.2.0'
-BASE_COMMIT = 'cc9920e9adee8c714353879d23af911b6fd2288f'
+RELEASE = '2.3.0'
+BASE_COMMIT = '669259d152d14cdda9cf7c95d52b4f80da0cb1c4'
 BASELINE = 'datasets/catalog/snapshots/2.1.0rc4/tasks.jsonl'
 BASELINE_MANIFEST = 'datasets/catalog/snapshots/2.1.0rc4/MANIFEST.json'
 PRO_TASKS = 'datasets/professional-31/agent-input/tasks.jsonl'
 PRO_SOURCES = 'datasets/professional-31/agent-input/source-lock.json'
 PROFILES = 'datasets/catalog/EXECUTION_PROFILES.json'
+PREVIEW = 'datasets/catalog/snapshots/2.3.0/investigations-100.json'
+PRIOR_HASH = 'f5ee491cb37af4ca2f0988c6a9c2ff2122e965edbfdf50da64bb892ca328a8bd'
 PINNED_INPUTS = {
+    PREVIEW: '4a969700fd36c72902f34f914f9d3a32f7bb2b9aa37aaba1ce630dcbefe6928a',
     BASELINE: '8399dfb57a28f111f8c41d389e780679d2c54db43776d2aa53f1c19e1f611ecb',
     PRO_TASKS: 'bb9aefc74fa2ddc5ed8db482e6311ed8b993783ebb1e2cbb310c15bb0379c802',
     PRO_SOURCES: '33f4b21f40072500d1d8c60d66c662e76768f87c0c64a65ff974649c955586a9',
@@ -68,6 +71,24 @@ def records(raw, key):
         require(row[key] not in seen, f'Duplicate {key}: {row[key]}')
         seen.add(row[key])
     return rows
+
+
+def validate_previews(rows):
+    require(isinstance(rows, list) and len(rows) == 100, 'Expected 100 investigation previews')
+    allowed = set('answer_schema batch_id batch_label catalog_metadata family group_id issuer question source_ids sources split task_id track'.split())
+    for row in rows:
+        require(set(row) == allowed and row['batch_id'] == 'investigations_100' and row['split'] == 'dev', 'Invalid preview row')
+        meta = row['catalog_metadata']
+        require(set(meta) == set('availability collection_release execution_profile exposure_status human_expert_review model_evaluation_status model_selected_tools public_reference_package required_deliverables review_status'.split()), 'Invalid preview metadata')
+        require(meta['public_reference_package'] is None and meta['execution_profile'] == 'professional_workbench_text'
+                and meta['model_evaluation_status'] == 'not_established_by_catalog'
+                and meta['review_status'] == 'ai_reviewed_adjudication_pending', 'Invalid preview status')
+        require(row['source_ids'] == [s['id'] for s in row['sources']], 'Unexpected preview sources')
+        for source in row['sources']:
+            require(set(source) == set('id page_count pages period publication_date sha256 title url'.split())
+                    and not source['pages'] and '.invalid' not in source['url'], 'Invalid preview filing')
+        for field in row['answer_schema']:
+            require(set(field) <= {'description', 'field', 'kind', 'unit'}, 'Invalid preview schema')
 
 
 def validate_rows(rows, profiles):
@@ -200,8 +221,15 @@ def build(root=ROOT):
             'exposure_status': 'public_development',
         }
         rows.append(row)
+    prior = deepcopy(rows)
+    for row in prior:
+        row['catalog_metadata']['collection_release'] = '2.2.0'
+    require(hashlib.sha256(jsonl_bytes(prior)).hexdigest() == PRIOR_HASH, 'Previous catalog changed')
+    previews = strict_json(read(PREVIEW))
+    validate_previews(previews)
+    rows.extend(previews)
     validate_rows(rows, profiles)
-    require(len(rows) == 2326, 'Wrong consolidated membership')
+    require(len(rows) == 2426, 'Wrong consolidated membership')
     require(len({t['task_id'] for t in baseline} & {t['task_id'] for t in professional}) == 0, 'Task IDs overlap')
     require(set(reference_map) <= {r['task_id'] for r in rows}, 'Reference outside catalog')
     raw = jsonl_bytes(rows)
@@ -214,12 +242,13 @@ def build(root=ROOT):
         'execution_profiles': dict(sorted(Counter(t['catalog_metadata']['execution_profile'] for t in rows).items())),
         'batches': dict(sorted(Counter(t['batch_id'] for t in rows).items())),
     }
-    require(counts['answer_fields'] == 6576 and counts['tracks'] == {'frozen_corpus': 1806, 'raw_page_visual': 520}, 'Unexpected schema/modality counts')
+    require(counts['answer_fields'] == 7074 and counts['tracks'] == {'frozen_corpus': 1906, 'raw_page_visual': 520}, 'Unexpected schema/modality counts')
     require(len(reference_map) == 191 and sum(p['answer_field_count'] for p in coverage) == 645, 'Unexpected public reference coverage')
     manifest = {
         'release': RELEASE, 'tasks': len(rows), 'sha256': hashlib.sha256(raw).hexdigest(),
-        'scope': 'Unified public development question catalog. Complete public reference records cover 191 of 2326 tasks; source bodies are excluded. Task depth and review status vary.',
-        'origin': baseline_manifest['origin'], 'snapshot_date': '2026-12-12',
+        'unscored_investigation_previews': len(previews),
+        'scope': 'Includes 100 unscored development previews without schedules or keys. Unified public development question catalog. Complete public reference records cover 191 of 2426 tasks; source bodies are excluded. Task depth and review status vary.',
+        'origin': baseline_manifest['origin'], 'snapshot_date': '2026-12-19',
         'model_evaluation_included': False, 'counts': counts,
         'public_reference_task_count': len(reference_map), 'public_reference_answer_fields': 645,
         'catalog_only_task_count': len(rows) - len(reference_map),
@@ -230,6 +259,8 @@ def build(root=ROOT):
         'schema_version': 1, 'collection_release': RELEASE, 'parent_public_commit': BASE_COMMIT,
         'inputs': dict(sorted(inputs.items())), 'counts': counts,
         'baseline_preservation': {'tasks': 2295, 'original_fields_unchanged': True, 'only_added_field': 'catalog_metadata', 'snapshot_path': BASELINE},
+        'previous_catalog': {'release': '2.2.0', 'tasks': len(prior), 'sha256': PRIOR_HASH, 'only_changed_field': 'catalog_metadata.collection_release'},
+        'investigation_addition': {'tasks': len(previews), 'status': 'unscored_development_preview', 'schedules_included': False, 'keys_included': False},
         'professional_addition': {'tasks': 31, 'original_agent_input_fields_unchanged': True, 'source_page_hints': 'empty; not derived from references', 'component_dataset_version': public_release['dataset_version']},
         'component_versions': component_versions,
         'public_reference_coverage': {'tasks': len(reference_map), 'answer_fields': 645, 'catalog_only_tasks': len(rows)-len(reference_map), 'packages': coverage, 'complete_for_catalog': False},
@@ -249,7 +280,7 @@ def verify(root=ROOT):
     manifest = strict_json(expected['MANIFEST.json'])
     return {'release': RELEASE, 'catalog_tasks': manifest['tasks'], 'answer_fields': manifest['counts']['answer_fields'],
             'tracks': manifest['counts']['tracks'], 'public_reference_tasks': 191, 'public_reference_fields': 645,
-            'catalog_only_tasks': 2135, 'reference_membership_and_schema_checked': True,
+            'catalog_only_tasks': 2235, 'reference_membership_and_schema_checked': True,
             'answers_solved': False, 'source_bodies_included': False, 'model_evaluation_performed': False,
             'baseline_original_fields_unchanged': True}
 

@@ -29,16 +29,16 @@ class ConsolidatedCatalogTests(unittest.TestCase):
 
     def test_membership_counts_and_public_reference_partition(self):
         result = catalog.verify(ROOT)
-        self.assertEqual(result['catalog_tasks'], 2326)
-        self.assertEqual(result['answer_fields'], 6576)
-        self.assertEqual(result['tracks'], {'frozen_corpus': 1806, 'raw_page_visual': 520})
+        self.assertEqual(result['catalog_tasks'], 2426)
+        self.assertEqual(result['answer_fields'], 7074)
+        self.assertEqual(result['tracks'], {'frozen_corpus': 1906, 'raw_page_visual': 520})
         consolidation = json.loads(self.outputs['CONSOLIDATION.json'])
         packages = consolidation['public_reference_coverage']['packages']
         covered = {i for p in packages for i in p['task_ids']}
         self.assertEqual(len(covered), 191)
         self.assertEqual(sum(p['answer_field_count'] for p in packages), 645)
         self.assertEqual({r['task_id'] for r in self.rows if r['catalog_metadata']['public_reference_package']}, covered)
-        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2135)
+        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2235)
         self.assertFalse(result['model_evaluation_performed'])
 
     def test_all_baseline_fields_and_order_are_preserved(self):
@@ -50,7 +50,7 @@ class ConsolidatedCatalogTests(unittest.TestCase):
     def test_professional_fields_and_source_identity_are_preserved_without_key_hints(self):
         original = catalog.records((ROOT/catalog.PRO_TASKS).read_bytes(), 'task_id')
         sources = {s['doc_id']: s for s in json.loads((ROOT/catalog.PRO_SOURCES).read_text())['sources']}
-        for before, after in zip(original, self.rows[2295:]):
+        for before, after in zip(original, self.rows[2295:2326], strict=True):
             self.assertEqual({k: after[k] for k in before}, before)
             self.assertEqual(after['batch_id'], 'professional31')
             self.assertEqual(after['catalog_metadata']['execution_profile'], 'finance_workbench_text_v0_1')
@@ -68,6 +68,21 @@ class ConsolidatedCatalogTests(unittest.TestCase):
             elif isinstance(value, list):
                 for child in value: walk(child)
         walk(self.rows[2295:])
+
+    def test_previews_exclude_answers_and_schedules(self):
+        rows = deepcopy(self.rows[2326:])
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(sum(len(t['answer_schema']) for t in rows), 498)
+        catalog.validate_previews(rows)
+        for row in rows:
+            self.assertIsNone(row['catalog_metadata']['public_reference_package'])
+        rows[0]['answer_schema'][0]['expected'] = 1
+        with self.assertRaisesRegex(ValueError, 'preview schema'):
+            catalog.validate_previews(rows)
+        del rows[0]['answer_schema'][0]['expected']
+        rows[0]['sources'][0]['url'] = 'https://desk.invalid/schedule.csv'
+        with self.assertRaisesRegex(ValueError, 'preview filing'):
+            catalog.validate_previews(rows)
 
     def test_generated_catalog_drift_rejected_even_with_updated_checksum(self):
         with tempfile.TemporaryDirectory() as tmp:

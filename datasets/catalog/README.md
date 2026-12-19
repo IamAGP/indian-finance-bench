@@ -1,8 +1,10 @@
-# Unified public task catalog — 2.2.0
+# Unified public task catalog — 2.3.0
 
-This unified collection contains **2,326 public development tasks, 6,576 answer-schema fields, 1,806 text tasks and 520 raw-page visual tasks**. It combines the previous 2,295-question snapshot with the 31 professional investigations. Original task IDs, questions, schemas, modalities and source selections are preserved; consolidation changes membership and browsing metadata, not answers or task difficulty.
+This unified collection contains **2,426 public development tasks, 7,074 answer-schema fields, 1,906 text tasks and 520 raw-page visual tasks**. It combines the previous 2,326 questions with 100 investigation previews. Original task IDs, questions, schemas, modalities and source selections are preserved; consolidation changes membership and browsing metadata, not answers or task difficulty.
 
-Public reference records cover **191 tasks / 645 answer checks**: [depth6-60](../depth6-60/), [depth7-100](../depth7-100/) and [professional-31](../professional-31/). The remaining **2,135 tasks are question/schema/source-link catalog entries; their answer keys are not included here**. These counts describe public availability, not an evaluation score. Original reports, extracted filing text and page images are excluded.
+The 100 new investigations are **unscored development previews**. Their questions, answer schemas and filing links are public. Simulated desk schedules and answer keys are withheld, so these cases cannot be run or scored from this catalog alone. AI review is provisional; adjudication and human finance-expert review are pending.
+
+Public reference records cover **191 tasks / 645 answer checks**: [depth6-60](../depth6-60/), [depth7-100](../depth7-100/) and [professional-31](../professional-31/). The remaining **2,235 tasks are question/schema/source-link catalog entries; their answer keys are not included here**. These counts describe public availability, not an evaluation score. Original reports, extracted filing text and page images are excluded.
 
 `catalog_metadata` distinguishes historical mixed AI review, the two independently AI-reviewed reference subsets, and the professional batch's independent AI blind review. Human finance-expert review remains pending. Review labels do not establish uniform correctness, equal reasoning depth or independent issuer/report samples. All questions and published references are exposed development material, not a hidden holdout.
 
@@ -16,7 +18,7 @@ python3 scripts/verify_catalog.py
 python3 -B -m unittest discover -s tests -p test_consolidated_catalog.py -v
 ```
 
-Run these commands from the repository root. Without `--check`, the builder rewrites only the three generated catalog files from the pinned baseline snapshot and component inputs. `snapshots/2.1.0rc4/` retains the prior catalog bytes and manifest. `CONSOLIDATION.json` binds input hashes, component versions, execution counts and exact public-reference task membership. `MANIFEST.json` binds the final catalog bytes. Component task/reference/source-lock/rubric data and runtime versions are unchanged. The professional README's integration notice and its checksum are updated; the original published component archives remain historical artifacts.
+Run these commands from the repository root. Without `--check`, the builder rewrites only the three generated catalog files from the pinned baseline snapshot and component inputs. `snapshots/2.1.0rc4/` retains the prior catalog bytes and manifest. `CONSOLIDATION.json` binds input hashes, component versions, execution counts and exact public-reference task membership. `MANIFEST.json` binds the final catalog bytes. Component task/reference/source-lock/rubric data and runtime versions are unchanged. `snapshots/2.3.0/` contains the pinned public preview input.
 
 New professional sources have empty `pages` hints; no answer-key evidence locations are injected into the browsing catalog. Hashes and page counts come from the public source lock. Baseline source fields retain their original values. A source URL or valid checksum does not by itself establish citation entailment or source redistribution permission.
 

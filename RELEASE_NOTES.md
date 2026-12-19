@@ -1,3 +1,9 @@
+# Collection 2.3.0 — investigation previews · 19 December 2026
+
+The catalog retains all 2,326 previous questions and adds 100 text investigations with 498 schema fields. The new totals are **2,426 tasks (1,906 text / 520 raw-page visual) and 7,074 schema fields**. Public reference coverage remains 191 tasks and 645 checks. There are no new model scores or runtime changes.
+
+The 100 new investigations are **unscored development previews**. Their questions, answer schemas and filing links are public. Simulated desk schedules and answer keys are withheld, so these cases cannot be run or scored from this catalog alone. AI review is provisional; adjudication and human finance-expert review are pending.
+
 # Collection 2.2.0 — unified professional investigations · 12 December 2026
 
 The public catalog now contains **2,326 tasks**, combining the original 2,295 with the 31 accepted professional development investigations. Counts are **1,806 text / 520 raw-page visual**, with **6,576 answer-schema fields**. Every original catalog field is preserved; professional task questions, schemas and source identities are copied faithfully from their frozen component.
