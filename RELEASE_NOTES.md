@@ -1,3 +1,16 @@
+# Collection 2.4.0 · Finance practice · 20 December 2026
+
+The development catalog now contains **2,526 tasks** and **7,571 answer fields**. It preserves all 2,426 earlier tasks and adds 100 text cases with 497 fields.
+
+| Area | Cases | Example |
+| --- | ---: | --- |
+| Treasury and risk | 25 | Size a currency hedge against an exact loss limit |
+| Procurement and supply | 25 | Reconcile invoices to accepted goods and outstanding order ceilings |
+| Workforce and governance | 25 | Bound training demand when employee lists overlap |
+| Revenue assurance | 25 | Stress a sales return accrual using a simulated claim schedule |
+
+Each new case combines two historical disclosures and a fictional desk file. The public previews include questions, source identities and output schemas. The desk files, solution keys, source bodies and private audit traces are excluded. **These previews cannot be scored from this download.** Public reference coverage remains 191 tasks with 645 checks. The release has no new model scores or human expert certification.
+
 # Collection 2.3.0 — investigation previews · 19 December 2026
 
 The catalog retains all 2,326 previous questions and adds 100 text investigations with 498 schema fields. The new totals are **2,426 tasks (1,906 text / 520 raw-page visual) and 7,074 schema fields**. Public reference coverage remains 191 tasks and 645 checks. There are no new model scores or runtime changes.

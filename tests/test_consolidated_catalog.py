@@ -29,16 +29,16 @@ class ConsolidatedCatalogTests(unittest.TestCase):
 
     def test_membership_counts_and_public_reference_partition(self):
         result = catalog.verify(ROOT)
-        self.assertEqual(result['catalog_tasks'], 2426)
-        self.assertEqual(result['answer_fields'], 7074)
-        self.assertEqual(result['tracks'], {'frozen_corpus': 1906, 'raw_page_visual': 520})
+        self.assertEqual(result['catalog_tasks'], 2526)
+        self.assertEqual(result['answer_fields'], 7571)
+        self.assertEqual(result['tracks'], {'frozen_corpus': 2006, 'raw_page_visual': 520})
         consolidation = json.loads(self.outputs['CONSOLIDATION.json'])
         packages = consolidation['public_reference_coverage']['packages']
         covered = {i for p in packages for i in p['task_ids']}
         self.assertEqual(len(covered), 191)
         self.assertEqual(sum(p['answer_field_count'] for p in packages), 645)
         self.assertEqual({r['task_id'] for r in self.rows if r['catalog_metadata']['public_reference_package']}, covered)
-        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2235)
+        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2335)
         self.assertFalse(result['model_evaluation_performed'])
 
     def test_all_baseline_fields_and_order_are_preserved(self):
@@ -70,7 +70,7 @@ class ConsolidatedCatalogTests(unittest.TestCase):
         walk(self.rows[2295:])
 
     def test_previews_exclude_answers_and_schedules(self):
-        rows = deepcopy(self.rows[2326:])
+        rows = deepcopy(self.rows[2326:2426])
         self.assertEqual(len(rows), 100)
         self.assertEqual(sum(len(t['answer_schema']) for t in rows), 498)
         catalog.validate_previews(rows)
@@ -83,6 +83,16 @@ class ConsolidatedCatalogTests(unittest.TestCase):
         rows[0]['sources'][0]['url'] = 'https://desk.invalid/schedule.csv'
         with self.assertRaisesRegex(ValueError, 'preview filing'):
             catalog.validate_previews(rows)
+
+    def test_practice_preview_boundaries(self):
+        rows = deepcopy(self.rows[2426:])
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(sum(len(t['answer_schema']) for t in rows), 497)
+        catalog.validate_previews(rows, 'practice_100')
+        self.assertTrue(all(len(t['sources']) == 2 and t['catalog_metadata']['public_reference_package'] is None for t in rows))
+        rows[0]['source_ids'][0] = rows[0]['sources'][0]['id'] = 'desk_private'
+        with self.assertRaisesRegex(ValueError, 'Private schedule'):
+            catalog.validate_previews(rows, 'practice_100')
 
     def test_generated_catalog_drift_rejected_even_with_updated_checksum(self):
         with tempfile.TemporaryDirectory() as tmp:

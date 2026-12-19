@@ -5,8 +5,8 @@
     "snapshot_path": "datasets/catalog/snapshots/2.1.0rc4/tasks.jsonl",
     "tasks": 2295
   },
-  "catalog_sha256": "d75c02f438e42d2b96bed2bda59d55d3ad60410eccb67abf1528c77012d425ac",
-  "collection_release": "2.3.0",
+  "catalog_sha256": "feded65faf5aa33867797975e4465486e2f4e33892259c16372dd5053004c63e",
+  "collection_release": "2.4.0",
   "component_versions": {
     "core": "2.0.0rc1+jsonl20261211",
     "evidence_desk": "0.3.6",
@@ -16,11 +16,11 @@
   },
   "counts": {
     "answer_field_kinds": {
-      "number": 5935,
+      "number": 6432,
       "set": 64,
       "string": 1075
     },
-    "answer_fields": 7074,
+    "answer_fields": 7571,
     "batches": {
       "depth1": 200,
       "depth2": 200,
@@ -30,6 +30,7 @@
       "depth6": 60,
       "depth7": 100,
       "investigations_100": 100,
+      "practice_100": 100,
       "professional31": 31,
       "v2_corrected": 1235
     },
@@ -38,16 +39,16 @@
       "core_raw_page_visual": 520,
       "core_text": 1775,
       "finance_workbench_text_v0_1": 31,
-      "professional_workbench_text": 100
+      "professional_workbench_text": 200
     },
-    "issuer_comparison_labels": 354,
-    "tasks": 2426,
+    "issuer_comparison_labels": 409,
+    "tasks": 2526,
     "tracks": {
-      "frozen_corpus": 1906,
+      "frozen_corpus": 2006,
       "raw_page_visual": 520
     }
   },
-  "execution_profiles_sha256": "d61812ff8ca7397d4cb5b8b4f8a7af9037ba65f1634e3a4f987bcd18cd1f1f5a",
+  "execution_profiles_sha256": "6fd3b2c59b15354625962c9c31cfa19f023e90f7a9a2f65daa5c29e3ac864928",
   "human_expert_review": "pending",
   "independence_boundary": "Catalog membership does not establish independent issuer/report/mechanism samples or a hidden holdout.",
   "input_boundary": "This is a browsing catalog, not the strict core task schema. Use component agent-input exporters and do not expose evaluator packages to solvers.",
@@ -62,7 +63,7 @@
     },
     "datasets/catalog/EXECUTION_PROFILES.json": {
       "bytes": 2842,
-      "sha256": "d61812ff8ca7397d4cb5b8b4f8a7af9037ba65f1634e3a4f987bcd18cd1f1f5a"
+      "sha256": "6fd3b2c59b15354625962c9c31cfa19f023e90f7a9a2f65daa5c29e3ac864928"
     },
     "datasets/catalog/snapshots/2.1.0rc4/MANIFEST.json": {
       "bytes": 457,
@@ -75,6 +76,10 @@
     "datasets/catalog/snapshots/2.3.0/investigations-100.json": {
       "bytes": 413778,
       "sha256": "4a969700fd36c72902f34f914f9d3a32f7bb2b9aa37aaba1ce630dcbefe6928a"
+    },
+    "datasets/catalog/snapshots/2.4.0/practice-100.json": {
+      "bytes": 424131,
+      "sha256": "f18ee0f77129e52971ffee18a7e4d32cf0fd51648b706a51c3ee320925b7a1dc"
     },
     "datasets/depth6-60/data/gold/dev.jsonl": {
       "bytes": 244207,
@@ -138,18 +143,19 @@
     }
   },
   "investigation_addition": {
+    "batch_id": "practice_100",
     "keys_included": false,
     "schedules_included": false,
     "status": "unscored_development_preview",
     "tasks": 100
   },
   "model_evaluation_performed": false,
-  "parent_public_commit": "669259d152d14cdda9cf7c95d52b4f80da0cb1c4",
+  "parent_public_commit": "ecf194ecbdbfb9b864c6cd445cf1b24a091d66b8",
   "previous_catalog": {
     "only_changed_field": "catalog_metadata.collection_release",
-    "release": "2.2.0",
-    "sha256": "f5ee491cb37af4ca2f0988c6a9c2ff2122e965edbfdf50da64bb892ca328a8bd",
-    "tasks": 2326
+    "release": "2.3.0",
+    "sha256": "d75c02f438e42d2b96bed2bda59d55d3ad60410eccb67abf1528c77012d425ac",
+    "tasks": 2426
   },
   "professional_addition": {
     "component_dataset_version": "professional-31-20261211-dev",
@@ -159,7 +165,7 @@
   },
   "public_reference_coverage": {
     "answer_fields": 645,
-    "catalog_only_tasks": 2235,
+    "catalog_only_tasks": 2335,
     "complete_for_catalog": false,
     "packages": [
       {
