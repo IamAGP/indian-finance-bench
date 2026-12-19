@@ -1,16 +1,20 @@
-# Unified public task catalog — 2.4.0
+# Unified public task catalog · 2.5.0
 
-This unified collection contains **2,526 public development tasks, 7,571 answer-schema fields, 2,006 text tasks and 520 raw-page visual tasks**. It combines the previous 2,426 questions with 100 practice previews. Original task IDs, questions, schemas, modalities and source selections are preserved; consolidation changes membership and browsing metadata, not answers or task difficulty.
+This release contains **2,626 development tasks** with **8,168 answer fields**. The 2,106 text tasks and 520 raw-page visual tasks include all 2,526 earlier records in order. Only `catalog_metadata.collection_release` changed in those records.
 
-The 100 new cases are **unscored development previews**. Browse questions, filing links and required fields for treasury, procurement, workforce governance and revenue assurance. Each case calls for a cited calculation, an auditable workpaper and a decision memo. The fictional schedules and answer keys remain private. Human financial review is pending.
+[Browse the new finance operations cases](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=operations_100). The 100 additions each combine two existing filings with one fictional desk schedule. The questions ask for 597 numerical fields across financial close, operating plans, capital projects and resilience costs. The cases also require workpapers and recommendations. These public previews lack the private schedules and keys required to run or grade the exercises.
 
-Public reference records cover **191 tasks / 645 answer checks**: [depth6-60](../depth6-60/), [depth7-100](../depth7-100/) and [professional-31](../professional-31/). The remaining **2,335 tasks are question/schema/source-link catalog entries; their answer keys are not included here**. These counts describe public availability, not an evaluation score. Original reports, extracted filing text and page images are excluded.
+Public reference records cover **191 tasks with 645 answer checks** across [depth6-60](../depth6-60/), [depth7-100](../depth7-100/) and [professional-31](../professional-31/). The other **2,435 tasks** include questions, output schemas and source links. Their answer keys remain private. Source documents, extracted filing text and page images are excluded.
 
-`catalog_metadata` distinguishes historical mixed AI review, the two independently AI-reviewed reference subsets, and the professional batch's independent AI blind review. Human finance-expert review remains pending. Review labels do not establish uniform correctness, equal reasoning depth or independent issuer/report samples. All questions and published references are exposed development material, not a hidden holdout.
+## Execution and review
 
-`EXECUTION_PROFILES.json` defines display-level deliverables and runtime routes. Text/visual modalities remain in `track`; the professional batch retains text modality while requiring a separate workpaper and memo through the generic finance workbench. The evaluated model chooses tool names, arguments and order. These metadata neither implement a planner nor supply a solution. Extra catalog fields are **not** accepted by the strict core task loader: use the component agent-input exporters and keep evaluator files outside the model's filesystem and tool scope.
+`EXECUTION_PROFILES.json` separates the 1,775 core text tasks and 520 visual tasks from 331 professional text tasks. The latter include the original 31 workbench tasks and 300 unscored previews. The model chooses tool names, arguments and order. Only the original professional profile links to the public workbench. The preview profile has no public runtime path.
 
-Reproduce or verify locally without network, source downloads or model calls:
+`catalog_metadata` records exposure, deliverables, review status and reference availability. Review depth varies. Human financial review remains pending. Public questions and references are exposed development material and can share issuers or reports. Use component agent-input exporters for execution. The strict core loader rejects extra catalog fields. Keep evaluator files outside the model’s filesystem and tool scope.
+
+## Offline verification
+
+Run the following from the repository root with Python 3.11 or newer.
 
 ```sh
 python3 scripts/build_consolidated_catalog.py --check
@@ -18,8 +22,8 @@ python3 scripts/verify_catalog.py
 python3 -B -m unittest discover -s tests -p test_consolidated_catalog.py -v
 ```
 
-Run these commands from the repository root. Without `--check`, the builder rewrites only the three generated catalog files from the pinned baseline snapshot and component inputs. `snapshots/2.1.0rc4/` retains the prior catalog bytes and manifest. `CONSOLIDATION.json` binds input hashes, component versions, execution counts and exact public-reference task membership. `MANIFEST.json` binds the final catalog bytes. Component task/reference/source-lock/rubric data and runtime versions are unchanged. `snapshots/2.3.0/` and `snapshots/2.4.0/` contain the two pinned preview batches.
+Without `--check`, the builder rewrites only the three generated catalog files from the pinned baseline snapshot and component inputs. `snapshots/2.1.0rc4/` retains the prior catalog bytes and manifest. `CONSOLIDATION.json` binds input hashes, component versions, execution counts and exact public-reference task membership. `MANIFEST.json` binds the final catalog bytes. Component task/reference/source-lock/rubric data and runtime versions are unchanged. `snapshots/2.3.0/`, `snapshots/2.4.0/` and `snapshots/2.5.0/` contain the three pinned preview batches.
 
-New professional sources have empty `pages` hints; no answer-key evidence locations are injected into the browsing catalog. Hashes and page counts come from the public source lock. Baseline source fields retain their original values. A source URL or valid checksum does not by itself establish citation entailment or source redistribution permission.
+The professional previews include filing hashes and page counts. Their `pages` lists are empty to avoid revealing reference citations. Baseline source fields retain their original values. A source URL or valid checksum does not by itself establish citation entailment or source redistribution permission.
 
 Catalog annotations are maintainer-owned CC BY 4.0 material. Third-party source rights are excluded. This release includes no new comparative scores. Human expert review and judge calibration remain pending.

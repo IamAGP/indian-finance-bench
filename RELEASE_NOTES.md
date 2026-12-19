@@ -1,3 +1,18 @@
+# Collection 2.5.0 · Finance operations · 20 December 2026
+
+The development catalog now contains **2,626 tasks** and **8,168 answer fields**. This release preserves all 2,526 earlier tasks and adds 100 text cases with 597 numeric fields.
+
+| Area | Cases | Fields | Example decision |
+| --- | ---: | ---: | --- |
+| Financial close | 25 | 150 | Decide whether a ledger discrepancy can be cleared after reconciling three years of cash flows to a bank confirmation |
+| Operating plans | 25 | 162 | Reserve relief staff before demand is known and reassess the commitment when the probability of stress doubles |
+| Capital projects | 25 | 145 | Set a provisional refit budget when two disclosures disagree on store counts |
+| Resilience costs | 25 | 140 | Check whether recycled material can meet both the quantity and purity terms of a proposed order |
+
+Each exercise pairs two historical disclosures with a hypothetical desk schedule. The new cases reuse 58 filing documents. A complete submission requires cited calculations, an auditable workpaper and a decision memo.
+
+**The additions are unscored question previews.** The catalog includes prompts, filing identities and required output fields. It excludes fictional schedules, evaluator keys, source bodies and private audit traces. The new exercises cannot be run or scored from this download alone. Public reference coverage remains 191 tasks with 645 checks. Human expert review and judge calibration are pending. This release adds no comparative model scores.
+
 # Collection 2.4.0 · Finance practice · 20 December 2026
 
 The development catalog now contains **2,526 tasks** and **7,571 answer fields**. It preserves all 2,426 earlier tasks and adds 100 text cases with 497 fields.
