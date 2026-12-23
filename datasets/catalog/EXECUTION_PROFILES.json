@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "collection_release": "2.5.0",
+  "collection_release": "2.6.0",
   "scope": "Source-free execution and review metadata; not a planner, answer key or claim of completed model runs.",
   "model_choice": "The evaluated model chooses tool names, arguments and order. No issuer-specific solver, prescribed call sequence or stronger-model plan is supplied.",
   "deliverables": {

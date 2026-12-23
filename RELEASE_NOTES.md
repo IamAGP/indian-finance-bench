@@ -1,3 +1,22 @@
+# Collection 2.6.0 · Finance mandates and assignments · 23 December 2026
+
+The development catalog now contains **2,826 tasks** and **9,363 answer fields**. We preserved all 2,626 earlier tasks and added 200 text cases with 1,195 numerical fields across two batches. Browse [Finance mandates](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=mandates_100) and [Finance assignments](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=assignments_100).
+
+| Area | Cases | Fields | Example decision |
+| --- | ---: | ---: | --- |
+| Credit | 25 | 135 | Decide whether a bid for security receipts meets a recovery hurdle after commission |
+| Transactions | 25 | 138 | Check whether escrow covers a purchase price adjustment after correcting duplicate balances |
+| Claims | 25 | 141 | Determine whether a service outage claim exceeds the handler’s authority |
+| Valuation | 25 | 154 | Restore a portfolio’s small-cap exposure limit with the smallest transfer |
+| Capital markets | 25 | 158 | Replicate an index within trading lot constraints and decide whether to reinvest residual cash |
+| Workforce finance | 25 | 166 | Hedge a gratuity obligation against two discount rate shocks |
+| Procurement | 25 | 154 | Minimise subcontract expense while respecting an invoice concentration limit |
+| Tax and reporting | 25 | 149 | Decide if an audit can meet its coverage target while a reconciliation remains open |
+
+Each case combines two historical disclosures with a fictional desk schedule. The cases reuse 67 documents already represented in the catalog. A complete submission includes cited calculations, an auditable workpaper and a decision memo.
+
+**The additions are unscored question previews.** The public catalog includes prompts, source identities and required fields. The schedules and evaluator records needed to run and grade the exercises remain private. Public reference coverage remains 191 tasks with 645 checks in the repository. The release excludes document bodies and adds no comparative model scores. Human expert review and judge calibration are pending.
+
 # Collection 2.5.0 · Finance operations · 20 December 2026
 
 The development catalog now contains **2,626 tasks** and **8,168 answer fields**. This release preserves all 2,526 earlier tasks and adds 100 text cases with 597 numeric fields.

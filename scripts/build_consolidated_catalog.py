@@ -1,4 +1,4 @@
-"""Reproduce the 2.5.0 public question catalog without sources, models or network.
+"""Reproduce the 2.6.0 public question catalog without sources, models or network.
 
 Catalog metadata is not part of the strict core task schema. Evaluated models use
 the existing agent-input exporters, never evaluator files or this whole repository.
@@ -16,8 +16,8 @@ import tomllib
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-RELEASE = '2.5.0'
-BASE_COMMIT = '0270ab0df4849209e9d561b92e81325a6aeb06d5'
+RELEASE = '2.6.0'
+BASE_COMMIT = '100446af97294d8521a84ac1a1c3e8e744bfcfcb'
 BASELINE = 'datasets/catalog/snapshots/2.1.0rc4/tasks.jsonl'
 BASELINE_MANIFEST = 'datasets/catalog/snapshots/2.1.0rc4/MANIFEST.json'
 PRO_TASKS = 'datasets/professional-31/agent-input/tasks.jsonl'
@@ -26,8 +26,12 @@ PROFILES = 'datasets/catalog/EXECUTION_PROFILES.json'
 PREVIEW = 'datasets/catalog/snapshots/2.3.0/investigations-100.json'
 PRACTICE = 'datasets/catalog/snapshots/2.4.0/practice-100.json'
 OPERATIONS = 'datasets/catalog/snapshots/2.5.0/operations-100.json'
-PRIOR_HASH = 'feded65faf5aa33867797975e4465486e2f4e33892259c16372dd5053004c63e'
+MANDATES = 'datasets/catalog/snapshots/2.6.0/mandates-100.json'
+ASSIGNMENTS = 'datasets/catalog/snapshots/2.6.0/assignments-100.json'
+PRIOR_HASH = 'b9f10d9220f4deec50853a633533ee7a00ccfba99da98476868cf9393a10ef0e'
 PINNED_INPUTS = {
+    MANDATES: '33f4f1e326be8e5c7e957c8b1179c021f170f72ea5456583d783c14243fc5092',
+    ASSIGNMENTS: 'a69b826cbe256dce26a3f44faf34510767894ca30653f72c773c4a53deb46715',
     OPERATIONS: '2d1aeb611f5b2e541fb97f7230f6dbeaa143a87fec942ee43ecc5b4c385539ab',
     PRACTICE: 'f18ee0f77129e52971ffee18a7e4d32cf0fd51648b706a51c3ee320925b7a1dc',
     PREVIEW: '4a969700fd36c72902f34f914f9d3a32f7bb2b9aa37aaba1ce630dcbefe6928a',
@@ -90,10 +94,11 @@ def validate_previews(rows, batch='investigations_100'):
         require(all(not d.startswith('desk_') for d in row['source_ids']), 'Private schedule identifier')
         if batch == 'practice_100':
             require(len(row['source_ids']) == 2 and row['task_id'].startswith('prx_'), 'Invalid practice case')
-        if batch == 'operations_100':
-            require(len(row['source_ids']) == 2 and row['task_id'].startswith('ops_'), 'Invalid operations case')
+        prefixes = {'operations_100': 'ops_', 'mandates_100': 'mnd_', 'assignments_100': 'asn_'}
+        if batch in prefixes:
+            require(len(row['source_ids']) == 2 and row['task_id'].startswith(prefixes[batch]), 'Invalid batch case')
             require(row['group_id'] in row['source_ids'], 'Unknown primary filing')
-            require(all(field.get('kind') == 'number' for field in row['answer_schema']), 'Invalid operations field')
+            require(all(field.get('kind') == 'number' for field in row['answer_schema']), 'Invalid numeric preview field')
         require(row['source_ids'] == [s['id'] for s in row['sources']], 'Unexpected preview sources')
         for source in row['sources']:
             require(set(source) == set('id page_count pages period publication_date sha256 title url'.split())
@@ -233,7 +238,7 @@ def build(root=ROOT):
         }
         rows.append(row)
     historical_count = 0
-    for path, batch in [(PREVIEW, 'investigations_100'), (PRACTICE, 'practice_100')]:
+    for path, batch in [(PREVIEW, 'investigations_100'), (PRACTICE, 'practice_100'), (OPERATIONS, 'operations_100')]:
         historical = strict_json(read(path))
         validate_previews(historical, batch)
         for row in historical:
@@ -242,13 +247,16 @@ def build(root=ROOT):
         historical_count += len(historical)
     prior = deepcopy(rows)
     for row in prior:
-        row['catalog_metadata']['collection_release'] = '2.4.0'
+        row['catalog_metadata']['collection_release'] = '2.5.0'
     require(hashlib.sha256(jsonl_bytes(prior)).hexdigest() == PRIOR_HASH, 'Previous catalog changed')
-    previews = strict_json(read(OPERATIONS))
-    validate_previews(previews, 'operations_100')
-    rows.extend(previews)
+    additions = {}
+    for path, batch in [(MANDATES, 'mandates_100'), (ASSIGNMENTS, 'assignments_100')]:
+        previews = strict_json(read(path))
+        validate_previews(previews, batch)
+        rows.extend(previews)
+        additions[batch] = len(previews)
     validate_rows(rows, profiles)
-    require(len(rows) == 2626, 'Wrong consolidated membership')
+    require(len(rows) == 2826, 'Wrong consolidated membership')
     require(len({t['task_id'] for t in baseline} & {t['task_id'] for t in professional}) == 0, 'Task IDs overlap')
     require(set(reference_map) <= {r['task_id'] for r in rows}, 'Reference outside catalog')
     raw = jsonl_bytes(rows)
@@ -261,13 +269,13 @@ def build(root=ROOT):
         'execution_profiles': dict(sorted(Counter(t['catalog_metadata']['execution_profile'] for t in rows).items())),
         'batches': dict(sorted(Counter(t['batch_id'] for t in rows).items())),
     }
-    require(counts['answer_fields'] == 8168 and counts['tracks'] == {'frozen_corpus': 2106, 'raw_page_visual': 520}, 'Unexpected schema/modality counts')
+    require(counts['answer_fields'] == 9363 and counts['tracks'] == {'frozen_corpus': 2306, 'raw_page_visual': 520}, 'Unexpected schema/modality counts')
     require(len(reference_map) == 191 and sum(p['answer_field_count'] for p in coverage) == 645, 'Unexpected public reference coverage')
     manifest = {
         'release': RELEASE, 'tasks': len(rows), 'sha256': hashlib.sha256(raw).hexdigest(),
-        'unscored_investigation_previews': historical_count + len(previews),
-        'scope': 'Includes 300 unscored development previews without schedules or keys. Unified public development question catalog. Complete public reference records cover 191 of 2626 tasks. Source bodies are excluded. Task depth and review status vary.',
-        'origin': baseline_manifest['origin'], 'snapshot_date': '2026-12-20',
+        'unscored_investigation_previews': historical_count + sum(additions.values()),
+        'scope': 'Includes 500 unscored development previews without schedules or keys. Unified public development question catalog. Complete public reference records cover 191 of 2826 tasks. Source bodies are excluded. Task depth and review status vary.',
+        'origin': baseline_manifest['origin'], 'snapshot_date': '2026-12-23',
         'model_evaluation_included': False, 'counts': counts,
         'public_reference_task_count': len(reference_map), 'public_reference_answer_fields': 645,
         'catalog_only_task_count': len(rows) - len(reference_map),
@@ -278,8 +286,8 @@ def build(root=ROOT):
         'schema_version': 1, 'collection_release': RELEASE, 'parent_public_commit': BASE_COMMIT,
         'inputs': dict(sorted(inputs.items())), 'counts': counts,
         'baseline_preservation': {'tasks': 2295, 'original_fields_unchanged': True, 'only_added_field': 'catalog_metadata', 'snapshot_path': BASELINE},
-        'previous_catalog': {'release': '2.4.0', 'tasks': len(prior), 'sha256': PRIOR_HASH, 'only_changed_field': 'catalog_metadata.collection_release'},
-        'investigation_addition': {'batch_id': 'operations_100', 'tasks': len(previews), 'status': 'unscored_development_preview', 'schedules_included': False, 'keys_included': False},
+        'previous_catalog': {'release': '2.5.0', 'tasks': len(prior), 'sha256': PRIOR_HASH, 'only_changed_field': 'catalog_metadata.collection_release'},
+        'investigation_addition': {'batches': additions, 'tasks': sum(additions.values()), 'status': 'unscored_development_preview', 'schedules_included': False, 'keys_included': False},
         'professional_addition': {'tasks': 31, 'original_agent_input_fields_unchanged': True, 'source_page_hints': 'empty; not derived from references', 'component_dataset_version': public_release['dataset_version']},
         'component_versions': component_versions,
         'public_reference_coverage': {'tasks': len(reference_map), 'answer_fields': 645, 'catalog_only_tasks': len(rows)-len(reference_map), 'packages': coverage, 'complete_for_catalog': False},

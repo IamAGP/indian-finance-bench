@@ -5,8 +5,8 @@
     "snapshot_path": "datasets/catalog/snapshots/2.1.0rc4/tasks.jsonl",
     "tasks": 2295
   },
-  "catalog_sha256": "b9f10d9220f4deec50853a633533ee7a00ccfba99da98476868cf9393a10ef0e",
-  "collection_release": "2.5.0",
+  "catalog_sha256": "d7d4a1e4e437ece6e98283496194e863bc5dcdf14d1af3f59600531b9b5311d8",
+  "collection_release": "2.6.0",
   "component_versions": {
     "core": "2.0.0rc1+jsonl20261211",
     "evidence_desk": "0.3.6",
@@ -16,12 +16,13 @@
   },
   "counts": {
     "answer_field_kinds": {
-      "number": 7029,
+      "number": 8224,
       "set": 64,
       "string": 1075
     },
-    "answer_fields": 8168,
+    "answer_fields": 9363,
     "batches": {
+      "assignments_100": 100,
       "depth1": 200,
       "depth2": 200,
       "depth3": 300,
@@ -30,6 +31,7 @@
       "depth6": 60,
       "depth7": 100,
       "investigations_100": 100,
+      "mandates_100": 100,
       "operations_100": 100,
       "practice_100": 100,
       "professional31": 31,
@@ -40,16 +42,16 @@
       "core_raw_page_visual": 520,
       "core_text": 1775,
       "finance_workbench_text_v0_1": 31,
-      "professional_workbench_text": 300
+      "professional_workbench_text": 500
     },
-    "issuer_comparison_labels": 460,
-    "tasks": 2626,
+    "issuer_comparison_labels": 556,
+    "tasks": 2826,
     "tracks": {
-      "frozen_corpus": 2106,
+      "frozen_corpus": 2306,
       "raw_page_visual": 520
     }
   },
-  "execution_profiles_sha256": "0d13b423ff7019676464a5a9e8d4aab3685d9f8e7cc49523b7e3d3e0e15e6b49",
+  "execution_profiles_sha256": "13d791c74146dd7a0dd79eee14f9f4938d674de6e12e994c8527d917f09b67cf",
   "human_expert_review": "pending",
   "independence_boundary": "Catalog membership does not establish independent issuer/report/mechanism samples or a hidden holdout.",
   "input_boundary": "This is a browsing catalog, not the strict core task schema. Use component agent-input exporters and do not expose evaluator packages to solvers.",
@@ -64,7 +66,7 @@
     },
     "datasets/catalog/EXECUTION_PROFILES.json": {
       "bytes": 2842,
-      "sha256": "0d13b423ff7019676464a5a9e8d4aab3685d9f8e7cc49523b7e3d3e0e15e6b49"
+      "sha256": "13d791c74146dd7a0dd79eee14f9f4938d674de6e12e994c8527d917f09b67cf"
     },
     "datasets/catalog/snapshots/2.1.0rc4/MANIFEST.json": {
       "bytes": 457,
@@ -85,6 +87,14 @@
     "datasets/catalog/snapshots/2.5.0/operations-100.json": {
       "bytes": 458164,
       "sha256": "2d1aeb611f5b2e541fb97f7230f6dbeaa143a87fec942ee43ecc5b4c385539ab"
+    },
+    "datasets/catalog/snapshots/2.6.0/assignments-100.json": {
+      "bytes": 469159,
+      "sha256": "a69b826cbe256dce26a3f44faf34510767894ca30653f72c773c4a53deb46715"
+    },
+    "datasets/catalog/snapshots/2.6.0/mandates-100.json": {
+      "bytes": 477463,
+      "sha256": "33f4f1e326be8e5c7e957c8b1179c021f170f72ea5456583d783c14243fc5092"
     },
     "datasets/depth6-60/data/gold/dev.jsonl": {
       "bytes": 244207,
@@ -148,19 +158,22 @@
     }
   },
   "investigation_addition": {
-    "batch_id": "operations_100",
+    "batches": {
+      "assignments_100": 100,
+      "mandates_100": 100
+    },
     "keys_included": false,
     "schedules_included": false,
     "status": "unscored_development_preview",
-    "tasks": 100
+    "tasks": 200
   },
   "model_evaluation_performed": false,
-  "parent_public_commit": "0270ab0df4849209e9d561b92e81325a6aeb06d5",
+  "parent_public_commit": "100446af97294d8521a84ac1a1c3e8e744bfcfcb",
   "previous_catalog": {
     "only_changed_field": "catalog_metadata.collection_release",
-    "release": "2.4.0",
-    "sha256": "feded65faf5aa33867797975e4465486e2f4e33892259c16372dd5053004c63e",
-    "tasks": 2526
+    "release": "2.5.0",
+    "sha256": "b9f10d9220f4deec50853a633533ee7a00ccfba99da98476868cf9393a10ef0e",
+    "tasks": 2626
   },
   "professional_addition": {
     "component_dataset_version": "professional-31-20261211-dev",
@@ -170,7 +183,7 @@
   },
   "public_reference_coverage": {
     "answer_fields": 645,
-    "catalog_only_tasks": 2435,
+    "catalog_only_tasks": 2635,
     "complete_for_catalog": false,
     "packages": [
       {

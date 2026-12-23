@@ -1,14 +1,15 @@
 {
-  "catalog_only_task_count": 2435,
+  "catalog_only_task_count": 2635,
   "consolidation_manifest": "CONSOLIDATION.json",
   "counts": {
     "answer_field_kinds": {
-      "number": 7029,
+      "number": 8224,
       "set": 64,
       "string": 1075
     },
-    "answer_fields": 8168,
+    "answer_fields": 9363,
     "batches": {
+      "assignments_100": 100,
       "depth1": 200,
       "depth2": 200,
       "depth3": 300,
@@ -17,6 +18,7 @@
       "depth6": 60,
       "depth7": 100,
       "investigations_100": 100,
+      "mandates_100": 100,
       "operations_100": 100,
       "practice_100": 100,
       "professional31": 31,
@@ -27,12 +29,12 @@
       "core_raw_page_visual": 520,
       "core_text": 1775,
       "finance_workbench_text_v0_1": 31,
-      "professional_workbench_text": 300
+      "professional_workbench_text": 500
     },
-    "issuer_comparison_labels": 460,
-    "tasks": 2626,
+    "issuer_comparison_labels": 556,
+    "tasks": 2826,
     "tracks": {
-      "frozen_corpus": 2106,
+      "frozen_corpus": 2306,
       "raw_page_visual": 520
     }
   },
@@ -42,11 +44,11 @@
   "origin": "https://india-finance-task-review.helpless-silly98.chatgpt.site/",
   "public_reference_answer_fields": 645,
   "public_reference_task_count": 191,
-  "release": "2.5.0",
-  "scope": "Includes 300 unscored development previews without schedules or keys. Unified public development question catalog. Complete public reference records cover 191 of 2626 tasks. Source bodies are excluded. Task depth and review status vary.",
+  "release": "2.6.0",
+  "scope": "Includes 500 unscored development previews without schedules or keys. Unified public development question catalog. Complete public reference records cover 191 of 2826 tasks. Source bodies are excluded. Task depth and review status vary.",
   "semantic_judge_calibrated": false,
-  "sha256": "b9f10d9220f4deec50853a633533ee7a00ccfba99da98476868cf9393a10ef0e",
-  "snapshot_date": "2026-12-20",
-  "tasks": 2626,
-  "unscored_investigation_previews": 300
+  "sha256": "d7d4a1e4e437ece6e98283496194e863bc5dcdf14d1af3f59600531b9b5311d8",
+  "snapshot_date": "2026-12-23",
+  "tasks": 2826,
+  "unscored_investigation_previews": 500
 }
