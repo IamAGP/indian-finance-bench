@@ -29,16 +29,16 @@ class ConsolidatedCatalogTests(unittest.TestCase):
 
     def test_membership_counts_and_public_reference_partition(self):
         result = catalog.verify(ROOT)
-        self.assertEqual(result['catalog_tasks'], 2826)
-        self.assertEqual(result['answer_fields'], 9363)
-        self.assertEqual(result['tracks'], {'frozen_corpus': 2306, 'raw_page_visual': 520})
+        self.assertEqual(result['catalog_tasks'], 3000)
+        self.assertEqual(result['answer_fields'], 10463)
+        self.assertEqual(result['tracks'], {'frozen_corpus': 2480, 'raw_page_visual': 520})
         consolidation = json.loads(self.outputs['CONSOLIDATION.json'])
         packages = consolidation['public_reference_coverage']['packages']
         covered = {i for p in packages for i in p['task_ids']}
         self.assertEqual(len(covered), 191)
         self.assertEqual(sum(p['answer_field_count'] for p in packages), 645)
         self.assertEqual({r['task_id'] for r in self.rows if r['catalog_metadata']['public_reference_package']}, covered)
-        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2635)
+        self.assertEqual(sum(r['catalog_metadata']['public_reference_package'] is None for r in self.rows), 2809)
         self.assertFalse(result['model_evaluation_performed'])
 
     def test_all_baseline_fields_and_order_are_preserved(self):
@@ -127,16 +127,34 @@ class ConsolidatedCatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, message):
                 catalog.validate_previews(changed, batch)
 
-    def test_two_batch_publication_and_previous_catalog_digest(self):
+    def test_frontier_preview_boundaries(self):
+        rows = self.rows[2826:]
+        catalog.validate_previews(rows, 'frontier_174')
+        self.assertTrue(all(t['catalog_metadata']['review_status']=='draft' for t in rows))
+        mislabelled = deepcopy(rows)
+        mislabelled[0]['catalog_metadata']['review_status'] = 'ai_reviewed_adjudication_pending'
+        with self.assertRaisesRegex(ValueError, 'Invalid preview status'):
+            catalog.validate_previews(mislabelled, 'frontier_174')
+        self.assert_preview_rejections(rows, 'frontier_174')
+        for area, count, fields in [('planning', 24, 143), ('treasury', 50, 318), ('assurance', 50, 321), ('transition', 50, 318)]:
+            group = [r for r in rows if r['task_id'].startswith('fnt_' + area + '_')]
+            self.assertEqual(len(group), count)
+            self.assertEqual(sum(len(r['answer_schema']) for r in group), fields)
+        known = {(s['id'], s['url'], s.get('sha256')) for r in self.rows[:2826] for s in r['sources']}
+        used = {(s['id'], s['url'], s['sha256']) for r in rows for s in r['sources']}
+        self.assertEqual(len(used), 55)
+        self.assertTrue(used <= known)
+
+    def test_frontier_publication_and_previous_catalog_digest(self):
         consolidation = json.loads(self.outputs['CONSOLIDATION.json'])
         update = consolidation['investigation_addition']
-        self.assertEqual(update['batches'], {'mandates_100': 100, 'assignments_100': 100})
-        self.assertEqual(update['tasks'], 200)
+        self.assertEqual(update['batches'], {'frontier_174': 174})
+        self.assertEqual(update['tasks'], 174)
         self.assertFalse(update['keys_included'] or update['schedules_included'])
-        self.assertEqual(json.loads(self.outputs['MANIFEST.json'])['unscored_investigation_previews'], 500)
+        self.assertEqual(json.loads(self.outputs['MANIFEST.json'])['unscored_investigation_previews'], 674)
         previous = consolidation['previous_catalog']
-        self.assertEqual(previous['tasks'], 2626)
-        self.assertEqual(previous['release'], '2.5.0')
+        self.assertEqual(previous['tasks'], 2826)
+        self.assertEqual(previous['release'], '2.6.0')
         rows = deepcopy(self.rows[:previous['tasks']])
         for row in rows:
             row['catalog_metadata']['collection_release'] = previous['release']

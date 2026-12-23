@@ -1,3 +1,18 @@
+# Collection 2.7.0 · Finance Frontiers · 23 December 2026
+
+[Finance Frontiers · 174](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=frontier_174) adds 174 text cases with 1,100 numeric fields. The development catalog now contains **3,000 tasks** and **10,463 answer fields**. The first 2,826 records retain their content and order. Only the collection version changed in those records.
+
+| Area | Cases | Fields | Example decision |
+| --- | ---: | ---: | --- |
+| Commercial planning | 24 | 143 | Decide whether an alert contract covers the cost of messages beyond a prepaid block |
+| Treasury | 50 | 318 | Size a reusable credit line for two payment deadlines with a cash inflow between them |
+| Assurance | 50 | 321 | Decide whether to escalate a warranty expense discrepancy after separating acquisition and currency effects |
+| Transition finance | 50 | 318 | Find the smallest renewable power bid that meets a coverage target after delivery losses |
+
+Each case pairs two historical disclosures with a fictional desk schedule. The batch draws on 55 documents already represented in the catalog. Analysts must cite each field, compare limits before rounding and submit a reproducible workpaper and a decision memo.
+
+**All 174 additions are unscored, AI-authored drafts awaiting human expert review.** The [catalog](datasets/catalog/) includes questions, source identities and answer schemas. It excludes source documents, fictional schedules and evaluator keys for the new cases. These previews cannot be run or scored from this download alone. Public reference coverage remains 191 tasks with 645 checks. Judge calibration is pending. This release adds no model scores.
+
 # Collection 2.6.0 · Finance mandates and assignments · 23 December 2026
 
 The development catalog now contains **2,826 tasks** and **9,363 answer fields**. We preserved all 2,626 earlier tasks and added 200 text cases with 1,195 numerical fields across two batches. Browse [Finance mandates](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=mandates_100) and [Finance assignments](https://india-finance-task-review.helpless-silly98.chatgpt.site/?batch=assignments_100).
